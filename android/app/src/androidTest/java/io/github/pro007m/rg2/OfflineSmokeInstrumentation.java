@@ -244,6 +244,48 @@ public final class OfflineSmokeInstrumentation extends Instrumentation {
                 return {sizes:[6,7,10],layers:true,paint:true,solver:true,blind:true,practice:true};
                 """, 85000);
             screenshot("01-nxn-course");
+            runJs("""
+                const app=window.RG2App,q=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
+                const wait=async s=>{for(let i=0;i<320;i++){if(q(s))return q(s);await new Promise(r=>setTimeout(r,60))}throw Error('Pyramid missing '+s+' '+location.hash+' '+q('#content').innerText.slice(0,200))};
+                const click=async s=>(await wait(s)).click();
+                app.navigate({type:'phase',id:'MAIN_PYRAMINX'});
+                await click('[data-py="n:3"]');
+                await click('[data-py="phase:PY_L4E"]');
+                await wait('.py-set article');
+                if(all('.py-set article').length!==35)throw Error('L4E catalog');
+                await click('article [data-py="lesson:PY_L4E-0"]');
+                await wait('[data-media] .fv-canvas');
+                await click('[data-fv=next]');
+                await wait('[data-fv=prev]:enabled');
+                await click('[data-solve]');
+                await click('[data-pyr-action=solve]');
+                await wait('[data-pyr-stage]');
+                await click('[data-pyr-action=reset]');
+                await click('[data-pyr-action=paint]');
+                await wait('[data-pyr-cell]');
+                await wait('[data-pyr-action=camera]');
+                return {pyramidInput:true};
+                """, 65000);
+            if ("true".equals(testArguments.getString("emulatedCamera"))) {
+                runJs("document.querySelector('[data-pyr-action=camera]').click();return {opened:true};", 3500);
+                waitFor("pyramid camera video", "document.querySelector('.py-camera video')?.videoWidth>0", 14000);
+                screenshot("01-pyramid-camera");
+                runJs("document.querySelector('[data-pyr-scan=close]').click();return {closed:true};", 4000);
+            }
+            runJs("""
+                const app=window.RG2App,q=s=>document.querySelector(s);
+                const wait=async s=>{for(let i=0;i<320;i++){if(q(s))return q(s);await new Promise(r=>setTimeout(r,60))}throw Error('Pyramid course missing '+s)};
+                const click=async s=>(await wait(s)).click();
+                app.navigate({type:'phase',id:'MAIN_PYRAMINX',size:4});
+                await click('[data-py=map]');
+                await wait('[data-board] polygon');
+                app.navigate({type:'phase',id:'MAIN_PYRAMINX',size:5,source:'blind'});
+                await wait('.pbl');
+                app.navigate({type:'phase',id:'MAIN_PYRAMINX',size:3});
+                await wait('[data-py="phase:PYRAMINX"]');
+                return {pyramid:true,l4e:35,player:true,paint:true,solver:true,master:true,blind:true};
+                """, 105000);
+            screenshot("01-pyramid-course");
             if (expectGithubUpdater) {
                 waitFor("GitHub update capability", "RG2Mobile.nativeInfo?.githubUpdates === true", 5000);
                 runJs("RG2App.navigate({type:'settings'});return { opened:true };", 4000);
@@ -324,8 +366,8 @@ public final class OfflineSmokeInstrumentation extends Instrumentation {
                 const a=RG2App,c=a.catalog;
                 const pairs=c.phases.some(p=>p.id==='F2L_CASES');
                 const coll=c.phases.some(p=>p.id==='COLL_CASES');
-                const phaseCount=71+Number(pairs)+Number(coll);
-                const itemCount=745+(pairs?42:0)+(coll?40:0);
+                const phaseCount=75+Number(pairs)+Number(coll);
+                const itemCount=797+(pairs?42:0)+(coll?40:0);
                 if(c.phases.length!==phaseCount||a.items.size!==itemCount)throw Error('catalog counts '+c.phases.length+'/'+a.items.size);
                 const checked=[];
                 for(const asset of sample){
@@ -1001,7 +1043,7 @@ public final class OfflineSmokeInstrumentation extends Instrumentation {
 
     private void runReviewChecks() throws Exception {
         String appLabel = getTargetContext().getPackageManager().getApplicationLabel(getTargetContext().getApplicationInfo()).toString();
-        require((PACKAGE.endsWith(".preview") ? "TwistForge · Большие кубы Preview" : "TwistForge").equals(appLabel), "Visible Android application name was not renamed");
+        require((PACKAGE.endsWith(".preview") ? "TwistForge · Пирамидки Preview" : "TwistForge").equals(appLabel), "Visible Android application name was not renamed");
         waitFor("review controller", "Boolean(window.TwistForgeReview)", 10000);
         runJs("await TwistForgeReview.ready;return {ready:true};", 10000);
         reviewDatabaseBackup = runJs("const db=await new Promise((ok,bad)=>{const r=indexedDB.open('twistforge-review',1);r.onupgradeneeded=()=>r.result.createObjectStore('workspace');r.onsuccess=()=>ok(r.result);r.onerror=()=>bad(r.error)});const entries=await new Promise((ok,bad)=>{const entries=[],r=db.transaction('workspace').objectStore('workspace').openCursor();r.onsuccess=()=>{const c=r.result;if(c){entries.push({key:c.key,value:c.value});c.continue()}else ok(entries)};r.onerror=()=>bad(r.error)});db.close();return {entries};", 10000);

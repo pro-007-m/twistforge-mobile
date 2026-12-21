@@ -7,6 +7,7 @@ param(
     [ValidateRange(1536,8192)][int]$Memory = 3072,
     [ValidateRange(2,8)][int]$Cores = 4,
     [switch]$EmulatedCamera,
+    [switch]$ShowWindow,
     [string]$ImageDirectory = ''
 )
 $ErrorActionPreference = 'Stop'
@@ -93,8 +94,10 @@ $rearCamera = if ($EmulatedCamera) { 'emulated' } else { 'none' }
 $emulatorArguments = @('-avd', $name, '-no-window', '-no-audio', '-no-boot-anim', '-no-snapshot',
     '-no-metrics', '-camera-back', $rearCamera, '-camera-front', 'none', '-gpu', 'swiftshader_indirect',
     '-port', [string]$Port, '-memory', [string]$Memory, '-cores', [string]$Cores)
+if ($ShowWindow) { $emulatorArguments = @($emulatorArguments | Where-Object { $_ -ne '-no-window' }) }
+$visibility = if ($ShowWindow) { 'Normal' } else { 'Hidden' }
 $process = Start-Process -FilePath (Join-Path $SdkDirectory 'emulator/emulator.exe') -ArgumentList $emulatorArguments `
-    -WindowStyle Hidden -PassThru -RedirectStandardOutput $stdout -RedirectStandardError $stderr
+    -WindowStyle $visibility -PassThru -RedirectStandardOutput $stdout -RedirectStandardError $stderr
 $metadata = [pscustomobject]@{pid=$process.Id;serial=('emulator-'+$Port);adbServerPort=$AdbServerPort;apiLevel=$ApiLevel;memory=$Memory;cores=$Cores;image=$image;avd=$avdRoot;stdout=$stdout;stderr=$stderr}
 $metadata | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $cacheRoot ($logStem + '.json')) -Encoding utf8
 $metadata | ConvertTo-Json

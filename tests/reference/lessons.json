@@ -620,12 +620,6 @@
         "images/main3x3/main_6.png"
       ]
     },
-    "MAIN_OTHER-0": {
-      "sha256": "ca10ef901ea88d55eef03aaf6dc1728e40415be58a841f9137b17db76aef3b67",
-      "assets": [
-        "images/main_other/pyraminx.png"
-      ]
-    },
     "MAIN_OTHER-1": {
       "sha256": "729f274a4da7d2bca8f80ee862051df0f14e645f34825a4afe49cc356a686cb5",
       "assets": [
@@ -710,192 +704,6 @@
         "images/main_other/cuboid_2x2x3/cub_2x2x3_5_4.png"
       ],
       "visibleTextSha256": "1a75efe711aed44b70cf7526793e8b61231fb36c591ccfbccf875a9cb7c5c296"
-    },
-    "MAIN_PYRAMINX-0": {
-      "sha256": "1b634a81abbe06b8ae7e13d9b67caaeb0fc719d1c1c622984555744c5200937d",
-      "assets": [
-        "images/main_other/pyraminx.png"
-      ]
-    },
-    "MAIN_PYRAMINX-1": {
-      "sha256": "a244f3c4673833fef080430c76d17a44984ba2c99a695385570a54d13cb47b0f",
-      "assets": [
-        "images/main_other/main_pyraminx/keyhole.png"
-      ]
-    },
-    "MAIN_PYRAMINX-2": {
-      "sha256": "4ca35f925d56dca16b22fcc854533ab559017e9fbb377c941afe79b6febc9bd2",
-      "assets": [
-        "images/main_other/main_pyraminx/pyraminx_4x4.png"
-      ]
-    },
-    "KEYHOLE-0": {
-      "sha256": "efedacd2b9fbba0a5658485e706f79d0c40faaf1b7fe02336faaad1b1e267764",
-      "assets": [
-        "images/main_other/keyhole/keyhole_1.png",
-        "images/main_other/keyhole/keyhole_1_1.png",
-        "images/main_other/keyhole/keyhole_1_2.png",
-        "images/main_other/keyhole/keyhole_1_3.png"
-      ],
-      "visibleTextSha256": "467112e385885b3d44026c9270b9271ea4390ee87156a193988bce7377689aee"
-    },
-    "KEYHOLE-1": {
-      "sha256": "c35062dfbc69a47286d5df0d009290756bcf6fd5b2c3396e57c475447902be94",
-      "assets": [
-        "images/main_other/keyhole/keyhole_2.png"
-      ],
-      "visibleTextSha256": "f91f884423e1bc7527a3b1c9a9b84041d2a188e02ce78107123e513bc0ce734b"
-    },
-    "KEYHOLE-2": {
-      "sha256": "923f4c7dad1cb45562726891a75ab28353e8de48d8586905eb933297930d6f8f",
-      "assets": [
-        "images/main_other/keyhole/keyhole_2.png",
-        "images/main_other/keyhole/keyhole_3.png",
-        "images/main_other/keyhole/keyhole_3_1.png",
-        "images/main_other/keyhole/keyhole_3_2.png"
-      ],
-      "visibleTextSha256": "b004791a099a4fdfd292e9809648a2b8a45205850e8d3ee07e7ae39b3dbada45"
-    },
-    "KEYHOLE-3": {
-      "sha256": "e68956d259e803e2f91a607ce4a5fa1f24bbe2e94f4e56c9658231a9c1908b49",
-      "assets": [
-        "images/main_other/keyhole/keyhole_4.png",
-        "images/main_other/keyhole/keyhole_4_1.png",
-        "images/main_other/keyhole/keyhole_4_2.png",
-        "images/main_other/keyhole/keyhole_4_3.png",
-        "images/main_other/keyhole/keyhole_4_4.png",
-        "images/main_other/keyhole/keyhole_4_5.png",
-        "images/main_other/keyhole/keyhole_4_6.png",
-        "images/main_other/keyhole/keyhole_4_7.png"
-      ],
-      "visibleTextSha256": "52befe560ca0c054af694963229ce290d2d4a3e3a3ca943a20bd9fed418645ec"
-    },
-    "KEYHOLE-4": {
-      "sha256": "7a4f28e21681a3b1f1414a1668bd9ec4483539bc6382991ef848540051756bf1",
-      "assets": [
-        "images/main_other/keyhole/keyhole_5.png",
-        "images/main_other/keyhole/keyhole_5_1.png",
-        "images/main_other/keyhole/keyhole_5_2.png",
-        "images/main_other/keyhole/keyhole_5_3.png",
-        "images/main_other/keyhole/keyhole_5_4.png",
-        "images/main_other/keyhole/keyhole_5_5.png"
-      ],
-      "visibleTextSha256": "fc72749af0dbe10c13ef015ba063e653c184bcaea7b7af63220a67d85daab6b4"
-    },
-    "PYRAMINX-0": {
-      "sha256": "62ea66644a52da53c219e0ff6bdc7376f868843a5dc4764b9a808bd890dc5a26",
-      "assets": [
-        "images/main_other/pyraminx/pyraminx_1.png",
-        "images/main_other/pyraminx/pyraminx_1_1.png",
-        "images/main_other/pyraminx/pyraminx_1_2.png",
-        "images/main_other/pyraminx/pyraminx_1_3.png",
-        "images/main_other/pyraminx/pyraminx_1_4.png",
-        "images/main_other/pyraminx/pyraminx_1_5.png",
-        "images/main_other/pyraminx/pyraminx_1_6.png",
-        "images/main_other/pyraminx/pyraminx_1_7.png"
-      ],
-      "visibleTextSha256": "aebb3daa9c6121098141fb0e219145200db9a422149b55c14aa625f4d33cd27e"
-    },
-    "PYRAMINX-1": {
-      "sha256": "fa0407a35a5b01102bfed25b90a8b9a3289f84aa63c008d34a7d10436a7cd76e",
-      "assets": [
-        "images/main_other/pyraminx/pyraminx_2.png",
-        "images/main_other/pyraminx/pyraminx_2_1.png",
-        "images/main_other/pyraminx/pyraminx_2_2.png",
-        "images/main_other/pyraminx/pyraminx_2_3.png",
-        "images/main_other/pyraminx/pyraminx_2_4.png"
-      ],
-      "visibleTextSha256": "1038ec31aa9130b6c030fa37f38d73b97dedd12099d9df3614044338c3e093f0"
-    },
-    "PYRAMINX-2": {
-      "sha256": "0c3a7312549d6ae310377fbf0674fd81efd27e02e47e80273fd06b26d4c82160",
-      "assets": [
-        "images/main_other/pyraminx/pyraminx_3.png",
-        "images/main_other/pyraminx/pyraminx_3_1.png",
-        "images/main_other/pyraminx/pyraminx_3_2.png",
-        "images/main_other/pyraminx/pyraminx_3_3.png"
-      ],
-      "visibleTextSha256": "fbe399e6df099cdbd038e9342e665425ad91330ad8478baf441974e6d93440f1"
-    },
-    "PYRAMINX-3": {
-      "sha256": "c23fec6cd1f04a06bb9c8daa77d57d97715b5c4737e50d04648a4412c6395544",
-      "assets": [
-        "images/main_other/pyraminx/pyraminx_4.png",
-        "images/main_other/pyraminx/pyraminx_4_1.png",
-        "images/main_other/pyraminx/pyraminx_4_2.png",
-        "images/main_other/pyraminx/pyraminx_4_3.png",
-        "images/main_other/pyraminx/pyraminx_4_4.png",
-        "images/main_other/pyraminx/pyraminx_4_5.png",
-        "images/main_other/pyraminx/pyraminx_4_6.png"
-      ],
-      "visibleTextSha256": "e7feaf0d33e2d1e704c324879df16dec5f6b80492690fc8170c389eafb791b24"
-    },
-    "PYRAMINX_4X4-0": {
-      "sha256": "86918e52802fd283d3a3a88d390841afedee7ddd7cb16fbbb5acc7fdb2b44bc3",
-      "assets": [
-        "images/main_other/pyraminx_4x4/pyraminx_4x4_1.png",
-        "images/main_other/pyraminx_4x4/pyraminx_4x4_1_1.png",
-        "images/main_other/pyraminx_4x4/pyraminx_4x4_1_2.png",
-        "images/main_other/pyraminx_4x4/pyraminx_4x4_1_3.png",
-        "images/main_other/pyraminx_4x4/pyraminx_4x4_1_4.png",
-        "images/main_other/pyraminx_4x4/pyraminx_4x4_1_5.png"
-      ],
-      "visibleTextSha256": "235c8663810404222497c63bb1e5350cc5ddaa792c13c1de66a406584f96fa57"
-    },
-    "PYRAMINX_4X4-1": {
-      "sha256": "907f24607585476ae4bf72d98f1f6b686000e30e5db813231dcf5837888cb94d",
-      "assets": [
-        "images/main_other/pyraminx_4x4/pyraminx_4x4_2.png",
-        "images/main_other/pyraminx_4x4/pyraminx_4x4_2_2.png",
-        "images/main_other/pyraminx_4x4/pyraminx_4x4_2_3.png"
-      ],
-      "visibleTextSha256": "d55c1c3abb79ed1463f7919ffd9d83b1eb6b380b41ecd408b1d5af227182fdb7"
-    },
-    "PYRAMINX_4X4-2": {
-      "sha256": "90f330ccc0b20b277c9bb21a7087a094d6f980b130db6658f541b4251ad92af2",
-      "assets": [
-        "images/main_other/pyraminx_4x4/pyraminx_4x4_3.png",
-        "images/main_other/pyraminx_4x4/pyraminx_4x4_3_1.png",
-        "images/main_other/pyraminx_4x4/pyraminx_4x4_3_2.png",
-        "images/main_other/pyraminx_4x4/pyraminx_4x4_3_3.png",
-        "images/main_other/pyraminx_4x4/pyraminx_4x4_3_4.png",
-        "images/main_other/pyraminx_4x4/pyraminx_4x4_3_5.png",
-        "images/main_other/pyraminx_4x4/pyraminx_4x4_3_6.png",
-        "images/main_other/pyraminx_4x4/pyraminx_4x4_3_7.png"
-      ],
-      "visibleTextSha256": "b38269ae65f5986534be7ed24973b6f2082a8ba76dd5000f2e1cc0d03ffa8975"
-    },
-    "PYRAMINX_4X4-3": {
-      "sha256": "d59c0bfa9b08e2096ecd28a2b9b557c8786c1bf1c533e24af65516b55d9bfc27",
-      "assets": [
-        "images/main_other/pyraminx_4x4/pyraminx_4x4_4.png",
-        "images/main_other/pyraminx_4x4/pyraminx_4x4_4_1.png"
-      ],
-      "visibleTextSha256": "af42470f84707da68dd82d70cdb83da8114075525d770c94a7fa3d8a33960700"
-    },
-    "PYRAMINX_4X4-4": {
-      "sha256": "a6fa82123bf809124b6fefc4a43970eee1a095f9599937af08ed207f4dd93444",
-      "assets": [
-        "images/main_other/pyraminx_4x4/pyraminx_4x4_5.png",
-        "images/main_other/pyraminx_4x4/pyraminx_4x4_5_1.png",
-        "images/main_other/pyraminx_4x4/pyraminx_4x4_5_2.png"
-      ],
-      "visibleTextSha256": "7348206dc56e0a9698cd7eabb4493e69de222324ff4ab6dcac181a5f63a81b6a"
-    },
-    "PYRAMINX_4X4-5": {
-      "sha256": "86da0a6c77eb00a899457d99b877e227f7240e20e84b832770e303c44ae611f0",
-      "assets": [
-        "images/main_other/pyraminx_4x4/pyraminx_4x4_6.png",
-        "images/main_other/pyraminx_4x4/pyraminx_4x4_6_1.png"
-      ],
-      "visibleTextSha256": "cd6805be1490d7a85192b6e2cebabe500012206263a8af29d70376f4b9bacb54"
-    },
-    "PYRAMINX_4X4-6": {
-      "sha256": "e91bfb2699374c0c983af0c3d1ccc191cfa322ecb894f9ab6336106926b96376",
-      "assets": [
-        "images/main_other/pyraminx_4x4/pyraminx_4x4_7.png"
-      ],
-      "visibleTextSha256": "42864c6e85b090fce2c0d1170a319a8decae88f53c8fc40dbf848a545f3d8af5"
     },
     "MEGAMINX-0": {
       "sha256": "d008e4e3e567a62be93a4de6c20962e796e310869ae5b478474ff83c7dfa3902",
@@ -2606,6 +2414,26 @@
     "BLIND_4X4-3",
     "BLIND_4X4-4",
     "BLIND_4X4-5",
+    "KEYHOLE-0",
+    "KEYHOLE-1",
+    "KEYHOLE-2",
+    "KEYHOLE-3",
+    "KEYHOLE-4",
+    "MAIN_OTHER-0",
+    "MAIN_PYRAMINX-0",
+    "MAIN_PYRAMINX-1",
+    "MAIN_PYRAMINX-2",
+    "PYRAMINX-0",
+    "PYRAMINX-1",
+    "PYRAMINX-2",
+    "PYRAMINX-3",
+    "PYRAMINX_4X4-0",
+    "PYRAMINX_4X4-1",
+    "PYRAMINX_4X4-2",
+    "PYRAMINX_4X4-3",
+    "PYRAMINX_4X4-4",
+    "PYRAMINX_4X4-5",
+    "PYRAMINX_4X4-6",
     "YAU_4X4-0",
     "YAU_4X4-1",
     "YAU_4X4-2"

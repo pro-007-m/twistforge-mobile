@@ -1,0 +1,79 @@
+.pyr{scroll-margin-top:94px;--py-text:color-mix(in srgb,var(--ink) 76%,var(--surface))}
+.py-switch{display:inline-flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:14px;background:var(--surface);margin-bottom:20px}
+.py-switch button{color:var(--ink);font:600 16px var(--body-font,inherit);padding:11px 20px;min-height:44px;background:none;border:0;border-radius:10px}
+.py-switch button[aria-pressed=true]{background:var(--accent);color:var(--accent-contrast);opacity:1}
+.pyr .py-art{flex:none;width:clamp(72px,9cqw,102px);height:auto;filter:drop-shadow(0 6px 6px #10162a16)}
+.pyr .fc-hero .py-art{width:clamp(130px,21cqw,220px);filter:drop-shadow(0 16px 13px #10162a22)}
+.pyr .fc-page{padding:clamp(14px,2.1cqw,24px);min-width:0}
+.pyr .fc-heading h1{font-size:clamp(29px,4cqw,44px)}
+.pyr .fc-page h2{margin-bottom:10px}
+.pyr .fc-actions{gap:9px}
+.pyr .fc-actions button{white-space:normal;overflow-wrap:anywhere;min-height:42px}
+.pyr :is(.fc-heading,.fc-page) .fc-actions,.pyr .py-links{margin-block:14px}
+.pyr .py-steps,.pyr [data-order]{margin-bottom:18px}
+.pyr .fc-actions.py-foot{justify-content:space-between;margin-top:22px}
+.py-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:18px}
+.py-pair>div{min-width:0}
+.py-stack{display:grid;gap:14px}
+.py-stack>div{min-width:0}
+.py-set{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(224px,100%),1fr));gap:14px}
+.py-set .fc-tile>button:first-child{display:flex;flex-direction:column;align-items:stretch;text-align:center;padding:24px 12px 10px;gap:4px}
+.py-set .fc-tile b{font-size:18px}
+.py-faces{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:end;gap:8px;max-width:470px;margin:6px auto}
+.py-faces>div{display:grid;text-align:center;min-width:0}
+.py-faces svg{width:100%;height:auto;max-height:230px}
+.py-faces span,.pyr .fc-tile .py-faces span{color:var(--py-text);font-size:13px;font-weight:550}
+.py-set .py-faces{gap:4px}
+.py-flat .py-faces{max-width:295px;width:100%}
+.pyr .py-how{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.pyr summary{cursor:pointer;color:var(--accent);font-weight:600}
+.pyr .py-how b{display:block;color:var(--ink);font-size:15px;margin-top:9px}
+.pyr .py-copy small{font-size:14px;letter-spacing:0}
+.pyr .py-copy .fc-actions{margin-bottom:0}
+.pyr :is(.py-copy,[data-algs],[data-results]) code{font:600 17px/1.6 ui-monospace,Consolas,monospace;overflow-wrap:anywhere;display:block;margin-top:4px;color:var(--ink)}
+.pyr [data-alg],.pyr [data-starting],.pyr [data-answer]{border:1px solid var(--line);border-radius:12px;display:grid;align-items:center;text-align:left;width:100%;background:var(--surface);padding:12px 15px;margin-top:8px;color:var(--ink);line-height:1.55}
+.pyr :is([data-alg],[data-starting])[aria-pressed=true]{border-color:var(--accent);background:var(--soft)}
+.pyr :is([data-alg],[data-starting]) b{color:var(--accent)}
+.pyr [data-base] i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:7px}
+.pyr .py-meta{font-size:14px;line-height:1.48}
+.pyr [data-time]{font:600 23px ui-monospace,monospace}
+.pyr [data-custom]{border-top:1px solid var(--line);margin-top:16px;padding-top:16px}
+.pyr :is([data-custom],[data-order],.py-pair) label{display:block;font-weight:600}
+.pyr :is([data-personal],[data-scramble],[data-order] input,[data-grip]){display:block;background:var(--surface);border:1px solid var(--line);padding:11px;border-radius:10px;font-size:16px;color:var(--ink);min-width:0;width:100%;margin-block:6px 14px}
+.py-hold{display:flex;align-items:center;justify-content:space-around;gap:10px;margin-bottom:12px}
+.py-hold .py-faces{max-width:240px}
+.py-answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.py-answers [data-answer]{padding:6px;margin:0}
+.py-answers .py-faces{width:100%;margin:0;gap:3px}
+.py-answers .py-faces span{font-size:12px}
+.py-answers [data-answer].py-ok{box-shadow:inset 0 0 0 3px #30b87a}
+.py-answers [data-answer].py-no{box-shadow:inset 0 0 0 3px #f35e63}
+.pyr [data-board] polygon{cursor:pointer}
+.pyr .py-selected{stroke:white;stroke-width:2;filter:drop-shadow(0 0 2px black)}
+@container(min-width:861px){
+ .py-pair>div:first-child{position:sticky;top:96px}
+ .py-sizes{grid-template-columns:repeat(auto-fit,minmax(350px,1fr))}
+}
+@container(max-width:860px){
+ .py-pair{grid-template-columns:minmax(0,1fr)}
+ .pyr .py-pair .fv-canvas{height:clamp(220px,58cqw,330px)}
+ .pyr .py-pair .fv-canvas.py-flat{min-height:305px}
+}
+@container(max-width:590px){
+ .pyr .fc-hero{position:relative;display:block}
+ .pyr .fc-hero .py-art{width:24%;position:absolute;top:13px;right:13px}
+ .pyr .fc-hero h1{width:78%;font-size:clamp(24px,7.3cqw,32px);min-height:11cqw}
+ .pyr .fc-hero p{margin-top:18px}
+ .pyr .fc-tile>button:first-child{padding:15px 32px 15px 12px;gap:10px}
+ .pyr .fc-tile .py-art{width:21%}
+ .pyr .fc-tile b{font-size:18px}
+ .pyr .py-set{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .pyr .py-set .fc-tile>button:first-child{padding:26px 6px 8px;gap:2px}
+ .pyr .py-set .py-faces span,.py-answers .py-faces span{font-size:11px}
+ .pyr .py-set .fc-tile b{font-size:15px}
+ .pyr .py-steps{display:flex;flex-wrap:nowrap;overflow-x:auto;padding-block:4px}
+ .pyr .py-steps button{flex:none}
+ .pyr .py-pair{gap:13px}
+ .pyr .py-links button{flex:1}
+ .py-switch button{padding-inline:13px}
+}

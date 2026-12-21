@@ -52,6 +52,19 @@ export function mount(container,{initialSpec=null,initialState=null,lesson=null,
       const lessonFrame=lesson&&(setup||paint)&&next.kind==='cube'&&Number(next.size)>=4;
       const replacement=restore?next:await createGame(normalizeSpec(next),{crossColor:lessonFrame?3:prefs.crossColor,...(initialState&&next.kind==='cube'&&Number(next.size)===3?{initialState}:{} )});initialState=null;
       if(disposed||token!==epoch)return;
+      if(lesson&&replacement.spec.kind==='pyramid'){
+        const p=replacement.adapter.puzzle;
+        if(paint){
+          if(paint.length!==p.faceletCount||/[^0-3]/.test(paint))throw Error('Неверные цвета пирамидки.');
+          const state=Uint32Array.from(paint,Number);
+          if([0,1,2,3].some(c=>state.filter(v=>v===c).length!==p.order**2))throw Error('Проверьте количество наклеек.');
+          replacement.initial=state;replacement.state=state.slice();
+        }else if(setup){
+          const moves=replacement.applyInstant(setup,{source:'scramble',stage:'Установка из урока'});
+          replacement.markScramble(moves);
+        }
+        setup=null;paint=null;
+      }
       if(paint&&replacement.spec.kind==='cube'&&replacement.spec.size>=6){
         const {checkNx}=await import('../nxn/solver-engine.mjs');
         if(disposed||token!==epoch)return;
@@ -86,7 +99,7 @@ export function mount(container,{initialSpec=null,initialState=null,lesson=null,
       const field=$('[data-setting=method]');field.innerHTML=methods.map(([value,label])=>`<option value="${value}">${esc(label)}</option>`).join('');if(spec.kind==='cube'&&spec.size===2&&methods.some(([id])=>id===prefs.pocketMethod))field.value=prefs.pocketMethod;
       $('[data-role=cross-row]').firstChild.data=spec.size===2?'Цвет снизу':'Цвет креста снизу';
       if(spec.kind==='cube'&&spec.size>=4&&methods.some(([id])=>id===prefs.nxnMethod))field.value=prefs.nxnMethod;$('[data-role=method-badge]').textContent=field.selectedOptions[0].textContent;
-      $('[data-role=cross-row]').hidden=spec.kind!=='cube';$('[data-action=old-solver]').hidden=!(spec.kind==='cube'&&spec.size===3);
+      $('[data-role=cross-row]').hidden=spec.kind!=='cube';$('[data-action=old-solver]').hidden=!(spec.kind==='cube'&&spec.size===3||spec.kind==='pyramid');
       renderAxes();render();scheduleSave();resolveReady(true);message(lesson&&game.scramble?'Позиция из урока. Решите её самостоятельно или запросите подсказку.':'Головоломка готова. Перемешай её или начни с собственных ходов.');return true;
     }catch(error){if(token!==epoch||disposed)return;$('[data-role=loading]').hidden=true;message('Не удалось открыть головоломку: '+error.message);resolveReady(false);}
   }
@@ -205,7 +218,7 @@ export function mount(container,{initialSpec=null,initialState=null,lesson=null,
       else if(name==='more'){decisionLimit+=12;renderChoices();}
       else if(name==='copy-history')await copy(historyText());
       else if(name==='copy-scramble')await copy(game.scramble||'');
-      else if(name==='old-solver'){game.stop();await persist();localStorage.setItem('rg2.cfop.input',JSON.stringify([...game.state]));onOpenSolver?.();}
+      else if(name==='old-solver'){game.stop();await persist();if(game.spec.kind==='pyramid'){onOpenSolver?.(game.spec,game.state.slice());return;}localStorage.setItem('rg2.cfop.input',JSON.stringify([...game.state]));onOpenSolver?.();}
       else if(name==='export'){
         game.stop();const text=JSON.stringify(game.toJSON(),null,2);await persist();
         if(!nativePost('export-puzzle',{text,name:`TwistForge-${game.spec.kind}-${game.spec.size}.json`})){

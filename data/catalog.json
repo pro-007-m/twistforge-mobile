@@ -20,6 +20,10 @@
    "target_phase": "BIG_MAIN"
   },
   {
+   "title": "Пирамидки",
+   "target_phase": "MAIN_PYRAMINX"
+  },
+  {
    "title": "Скьюбы",
    "target_phase": "MAIN_SKEWB"
   },
@@ -4148,13 +4152,13 @@
     {
      "id": "MAIN_OTHER-0",
      "index": 0,
-     "title": "Пирамидка Мефферта (Pyraminx)",
-     "icon": "assets/images/main_other/pyraminx.png",
+     "title": "Пирамидки",
      "kind": "submenu",
-     "source_title_offset": 2588926,
-     "source_offset": 211844,
-     "source_html_sha256": "6fac49c1e1da54a9bffa20016944d1f3d42cf26375611754e50aee1679673a0e",
-     "videoId": "",
+     "summary": "Открыть все размеры и способы сборки.",
+     "module": "TwistForge",
+     "pyramid": true,
+     "pyrSize": 0,
+     "topic": "menu",
      "target_phase": "MAIN_PYRAMINX"
     },
     {
@@ -4301,283 +4305,294 @@
   },
   {
    "id": "MAIN_PYRAMINX",
-   "title": "Пирамидка Мефферта (Pyraminx)",
+   "title": "Пирамидки",
+   "pyramid": true,
    "items": [
     {
      "id": "MAIN_PYRAMINX-0",
      "index": 0,
-     "title": "Послойный метод от Максима (LBL)",
-     "icon": "assets/images/main_other/pyraminx.png",
+     "title": "Послойный метод · LBL",
      "kind": "submenu",
-     "source_title_offset": 1201944,
-     "source_offset": 1246430,
-     "source_html_sha256": "ebe806ca5f55ae90a931ac55a746aa15c5e9178fcbe9b99ff0432021014824d0",
-     "videoId": "",
+     "summary": "Совместите по цвету кончик и три наклейки под ним. Поверните только маленький треугольник.",
+     "module": "TwistForge",
+     "pyramid": true,
+     "pyrSize": 3,
+     "topic": "group",
      "target_phase": "PYRAMINX"
     },
     {
      "id": "MAIN_PYRAMINX-1",
      "index": 1,
-     "title": "Быстрый метод Кейхол (Keyhole)",
-     "icon": "assets/images/main_other/main_pyraminx/keyhole.png",
+     "title": "Keyhole · Свободное место",
      "kind": "submenu",
-     "source_title_offset": 1672861,
-     "source_offset": 2679069,
-     "source_html_sha256": "51cd7751a42bfd790e6caade3ae89e8f61a3665a1751d73d341d90e0edfe6722",
-     "videoId": "",
+     "summary": "К одной оси присоедините два ребра. Третье место понадобится для ориентации соседних деталей.",
+     "module": "TwistForge",
+     "pyramid": true,
+     "pyrSize": 3,
+     "topic": "group",
      "target_phase": "KEYHOLE"
     },
     {
      "id": "MAIN_PYRAMINX-2",
      "index": 2,
-     "title": "Пирамидка 4х4",
-     "icon": "assets/images/main_other/main_pyraminx/pyraminx_4x4.png",
+     "title": "Master Pyraminx · 4×4",
      "kind": "submenu",
-     "source_title_offset": 1175785,
-     "source_offset": 2480482,
-     "source_html_sha256": "4f7d3904defb7ee62a66606cf6e84c2b6b5bdd3e2562a99df2690f84bc651ec5",
-     "videoId": "",
+     "summary": "Различайте кончики, осевые детали, середины рёбер, парные крылья и подвижные центры граней.",
+     "module": "TwistForge",
+     "pyramid": true,
+     "pyrSize": 4,
+     "topic": "group",
      "target_phase": "PYRAMINX_4X4"
+    },
+    {
+     "id": "MAIN_PYRAMINX-3",
+     "index": 3,
+     "title": "Скоростная сборка",
+     "kind": "submenu",
+     "summary": "Соберите две соседние кромки основания и ориентируйте оси. Третье место оставьте свободным.",
+     "module": "TwistForge",
+     "pyramid": true,
+     "pyrSize": 3,
+     "topic": "group",
+     "target_phase": "PY_METHODS"
+    },
+    {
+     "id": "MAIN_PYRAMINX-4",
+     "index": 4,
+     "title": "L4E · Последние четыре ребра",
+     "kind": "submenu",
+     "summary": "Проверьте свободное место в основании и направление трёх верхних рёбер. Повторите по схеме и сравните хваты.",
+     "module": "TwistForge",
+     "pyramid": true,
+     "pyrSize": 3,
+     "topic": "group",
+     "target_phase": "PY_L4E"
+    },
+    {
+     "id": "MAIN_PYRAMINX-5",
+     "index": 5,
+     "title": "Пирамидка 2×2",
+     "kind": "submenu",
+     "summary": "Найдите сторону, на которой маленький треугольник отличается от центрального. Согласуйте все три цвета вершины.",
+     "module": "TwistForge",
+     "pyramid": true,
+     "pyrSize": 2,
+     "topic": "group",
+     "target_phase": "PY_MINI"
+    },
+    {
+     "id": "MAIN_PYRAMINX-6",
+     "index": 6,
+     "title": "Большие пирамидки",
+     "kind": "submenu",
+     "summary": "Найдите слой по расстоянию от вершины. Выберите часть ребра и проследите за ней на модели.",
+     "module": "TwistForge",
+     "pyramid": true,
+     "pyrSize": 5,
+     "topic": "group",
+     "target_phase": "PY_BIG"
     }
-   ],
-   "source_arrays": {
-    "titles": 3677735,
-    "icons": 3679732,
-    "descriptions": 3681327,
-    "urls": 3686638
-   },
-   "source_order": "Current APK constant arrays; original reference IDs and bytes retained in migration evidence."
+   ]
   },
   {
    "id": "KEYHOLE",
-   "title": "Быстрый метод Кейхол (Keyhole)",
+   "title": "Keyhole · Свободное место",
+   "pyrSize": 3,
+   "pyramid": true,
    "items": [
     {
      "id": "KEYHOLE-0",
      "index": 0,
-     "title": "Особенности головоломки. Метод кратко",
-     "icon": "assets/images/main_other/keyhole/keyhole_1.png",
+     "title": "Что оставить открытым",
      "kind": "article",
-     "source_title_offset": 763078,
-     "source_offset": 1472008,
-     "source_html_sha256": "670dbe6d66ef5e65fc997235848880ee6175b79878dd8909b2bf2b11ece85008",
-     "videoId": "n7siuMZuvVk",
-     "html": "    <p><a href=\"rg2://ytplay?time=1:43&link=n7siuMZuvVk\">Пирамидка,</a> довольно простая головоломка,\n    ”число бога”, т.е. максимальное количество ходов для ее сборки из любой ситуации всего 11. Если\n    учесть, что 4 хода это вращения уголков, то получается, что ребра и центры можно\n    собрать из любой позиции всего за 7 ходов. Метод кейхол (keyhole) является скоростным методом сборки\n    пирамидки, хотя и не гарантирует того, что вы соберете головоломку за 11 ходов, но даже в самой\n    сложной ситуации вам понадобится сделать не на много больше вращений для ее сборки. Несмотря на\n    то что метод быстрый, он еще и очень простой в освоении и запоминании, т.к. в нем используются\n    только простые четырехходовые алгоритмы и их совсем немного, более того, они очень интуитивны и\n    понятны.</p>\n\n    <p>Для начала несколько слов о самой головоломке и о том, <a href=\"rg2://ytplay?time=0:34&link=n7siuMZuvVk\">из чего она состоит.</a> В ней есть:</p>\n\n    <p>1. <a href=\"rg2://ytplay?time=0:34&link=n7siuMZuvVk\">Четыре уголка</a></p>\n\n    <p style=\"text-align:center\"><img src=\"assets/images/main_other/keyhole/keyhole_1_1.png\" width=\"20%%\"></p>\n\n    <p>элементы с тремя наклейками, которые вращаются независимо от других элементов пирамидки.</p>\n\n    <p>2. <a href=\"rg2://ytplay?time=0:48&link=n7siuMZuvVk\">Шесть ребер</a></p>\n\n    <p style=\"text-align:center\"><img src=\"assets/images/main_other/keyhole/keyhole_1_2.png\" width=\"20%%\"></p>\n\n    <p>элементы с двумя наклейками.</p>\n\n    <p>3. <a href=\"rg2://ytplay?time=1:03&link=n7siuMZuvVk\">И четыре центра или радиатора</a></p>\n\n    <p style=\"text-align:center\"><img src=\"assets/images/main_other/keyhole/keyhole_1_3.png\" width=\"20%%\"></p>\n\n    <p>Центры, как и углы, - элементы с тремя наклейками, но в отличие от углов, это не крайние элементы\n    пирамидки. Как и ребра, три таких элемента на одной стороне образуют знак “радиации”, поэтому их\n    довольно легко с ними перепутать, но центры примыкают к уголкам, а ребра нет. Для сборки головоломки\n    очень важно научиться не путать ребра с центрами.</p>\n\n    <p><a href=\"rg2://ytplay?time=2:34&link=n7siuMZuvVk\">Кратко</a> последовательность сборки пирамидки\n    методом кейхол выглядит так:</p>\n\n    <p>0. Ориентация уголков.<br/>\n    1. Сборка блока, состоящего из одного центра и двух ребер;<br/>\n    2. Сборка креста на противоположной блоку грани;<br/>\n    3. Дополнение собранного блока еще одним ребром;<br/>\n    4. И последний, заключительный этап - это перестановка последних 3 ребер.</p>\n\n    <p>Я не зря ориентацию уголков обозначил <a href=\"rg2://ytplay?time=3:28&link=n7siuMZuvVk\">как нулевой этап.</a>\n    Ведь чтобы поставить уголки правильно, не нужно знать никаких алгоритмов и во всех методиках этот\n    этап абсолютно одинаков. Надо просто повернуть все четыре уголка так, чтобы они “дружили” по\n    цвету со своими центрами (радиаторами). Для этого просто крутим уголок, который\n    “не дружит” со своим центром в любую сторону, пока он с ним не “подружится”, т.е. по сути, этот\n    этап не имеет отношения непосредственно к методу кейхол.</p>\n    "
+     "summary": "К одной оси присоедините два ребра. Третье место понадобится для ориентации соседних деталей.",
+     "module": "TwistForge",
+     "pyramid": true,
+     "pyrSize": 3,
+     "topic": "keyhole"
     },
     {
      "id": "KEYHOLE-1",
      "index": 1,
      "title": "Первый блок",
-     "icon": "assets/images/main_other/keyhole/keyhole_2.png",
      "kind": "article",
-     "source_title_offset": 212254,
-     "source_offset": 2864801,
-     "source_html_sha256": "6a1853f0e753f250b59b804991bcd9c8eb5ec01365ad6a30380ba641e2dbbaa3",
-     "videoId": "n7siuMZuvVk",
-     "html": "    <p>Кейхол (Keyhole) - в переводе с английского означает “замочная скважина”, т.е. место под ключ,\n    а почему методика так называется, надеюсь, станет понятно на следующем этапе сборки.</p>\n\n    <p>Итак, первый этап: <a href=\"rg2://ytplay?time=4:11&link=n7siuMZuvVk\">сборка блока</a> состоящего\n    из центра и двух ребер.</p>\n\n    <p>Ищем любой центр, на который мы будем ориентироваться, и два ребра с такими же цветами, которые\n    должны стоять рядом с ним. Собираем из них вот такой блок.</p>\n\n    <p style=\"text-align:center\"><img src=\"assets/images/main_other/keyhole/keyhole_2.png\" width=\"20%%\"></p>\n\n    <p>Если есть какое-то ребро, которое уже стоит рядом со своим центром, то лучше начать сборку именно\n    с такой пары, т.к. в этом случае для сборки блока необходимо будет добавить к уже существующему\n    блоку всего лишь одно ребро. Важно понимать, что любое ребро можно поставить рядом с центром на\n    свое место максимум за три хода, но в большинстве случаев достаточно двух или даже одного вращения.</p>\n\n    <p>Тут все интуитивно и поскольку свободы действий еще довольно много, то сложностей с установкой\n    ребер не должно возникнуть. Ну а если что-то не получается, то вы можете\n    <a href=\"rg2://ytplay?time=4:17&link=n7siuMZuvVk\">посмотреть в видео,</a> как нужно собирать такой блок.</p>\n    "
+     "summary": "Начните с готовой пары. Посмотрите, какое из двух соседних рёбер можно добавить быстрее.",
+     "module": "TwistForge",
+     "pyramid": true,
+     "pyrSize": 3,
+     "topic": "block"
     },
     {
      "id": "KEYHOLE-2",
      "index": 2,
-     "title": "Крест на противоположной стороне",
-     "icon": "assets/images/main_other/keyhole/keyhole_3.png",
+     "title": "Противоположная сторона",
      "kind": "article",
-     "source_title_offset": 2142433,
-     "source_offset": 2143082,
-     "source_html_sha256": "ee8f2154d0b3fef166441480e4d9aa1b3ff6aa06cfb2bf275389dd149c8c9a36",
-     "videoId": "n7siuMZuvVk",
-     "html": "    <p>Чтобы собрать <a href=\"rg2://ytplay?time=6:40&link=n7siuMZuvVk\">крест на противоположной грани,</a>\n    первым делом, надо определиться c цветом этого креста. Для этого достаточно посмотреть на цвета\n    нашего собранного блока и понять, какого цвета из четырех в нем нет. В нашем случае – желтого.\n    Соответственно, нам нужно собрать желтый крест на противоположной блоку грани, а чтобы было проще\n    это сделать, возьмем головоломку так, чтобы наш собранный блок был снизу слева, а крест в таком\n    случае будем собирать на правой грани. <a href=\"rg2://ytplay?time=7:30&link=n7siuMZuvVk\">Вот так:</a></p>\n\n    <p style=\"text-align:center\"><img src=\"assets/images/main_other/keyhole/keyhole_2.png\" width=\"15%%\"> => <img src=\"assets/images/main_other/keyhole/keyhole_3_1.png\" width=\"15%%\"></p>\n\n    <p>А для того, чтобы развернуть все центры как нам надо, мы как раз и будем использовать третье,\n    незанятое ребро, примыкающее к центру нашего блока сверху, т.е. благодаря тому, что это место у\n    нас не занято, мы можем свободно вращать правую и верхнюю грани. Это и есть \"ключевой\" момент\n    сборки головоломки, точнее замочная скважина (keyhole) к ключику, который мы установим на следующем\n    этапе.</p>\n\n    <p>Смотрим на правую грань и ищем <a href=\"rg2://ytplay?time=7:53&link=n7siuMZuvVk\">“не желтые” центры.</a>\n    Если какой-то из центров “не желтый”, то поворачиваем правую грань так, чтобы он оказался сверху\n    и крутим верхнюю грань так, чтобы верхний центр стал смотреть желтой наклейкой вправо.</p>\n\n    <p style=\"text-align:center\"><img src=\"assets/images/main_other/keyhole/keyhole_3_2.png\" width=\"20%%\"></p>\n\n    <p>Повторяем для всех “не желтых” центров. Ставим их сверху и разворачиваем центр как надо. Должна\n    получиться вот такая ситуация:</p>\n\n    <p style=\"text-align:center\"><img src=\"assets/images/main_other/keyhole/keyhole_3.png\" width=\"20%%\"></p>\n    "
+     "summary": "Найдите цвет, которого нет на осевой детали блока. Через свободное место совместите три наклейки этого цвета.",
+     "module": "TwistForge",
+     "pyramid": true,
+     "pyrSize": 3,
+     "topic": "opposite"
     },
     {
      "id": "KEYHOLE-3",
      "index": 3,
-     "title": "Третье ребро блока",
-     "icon": "assets/images/main_other/keyhole/keyhole_4.png",
+     "title": "Третье ребро",
      "kind": "article",
-     "source_title_offset": 2792560,
-     "source_offset": 1532565,
-     "source_html_sha256": "07f82be0f54a535b3bb4ec266d7cf42a59c6ced4987ebad21c5d444e6fde4700",
-     "videoId": "n7siuMZuvVk",
-     "html": "    <p>Теперь смотрим на собранный на первом этапе блок сверху,\n    <a href=\"rg2://ytplay?time=8:31&link=n7siuMZuvVk\">какого по цвету элемента</a> там не хватает:</p>\n\n    <p style=\"text-align:center\"><img src=\"assets/images/main_other/keyhole/keyhole_4_1.png\" width=\"20%%\"></p>\n\n    <p>В нашем случае, не хватает красно-зелёного ребра. Вот его и надо установить на свое место на\n    этом этапе. И тут возможны две основные ситуации:</p>\n    <p>1. Нужное нам ребро на правой грани.<br/>\n    2. Ребро стоит на своем месте, но перевернуто.</p>\n\n    <p>Ну и третья, когда ребро стоит на своем месте как надо, но в этом случае просто переходим к\n    следующему этапу.</p>\n\n    <p>1. <a href=\"rg2://ytplay?time=9:00&link=n7siuMZuvVk\">Ребро на правой грани.</a></p>\n\n    <p>Все очень просто, ставим его так, чтобы оно НЕ дружило по цвету с блоком, т.е. так:</p>\n\n    <p style=\"text-align:center\"><img src=\"assets/images/main_other/keyhole/keyhole_4_2.png\" width=\"20%%\"></p>\n\n    <p>или так</p>\n\n    <p style=\"text-align:center\"><img src=\"assets/images/main_other/keyhole/keyhole_4_3.png\" width=\"20%%\"></p>\n\n    <p>И теперь переворачиваем головоломку так, чтобы блок находился сверху, а ребро смотрело прямо\n    на нас, т.е. так:</p>\n\n    <p style=\"text-align:center\"><img src=\"assets/images/main_other/keyhole/keyhole_4_4.png\" width=\"15%%\"> или <img src=\"assets/images/main_other/keyhole/keyhole_4_5.png\" width=\"15%%\"></p>\n\n    <p>Смотрим на то, с какой стороны оказалось место этого ребра, и сначала отводим само ребро в\n    другую сторону наверх, опускаем его место на нижнюю грань и возвращаем все назад, т.е. для ситуации,\n    когда место ребра справа:</p>\n\n    <p style=\"text-align:center\"><img src=\"assets/images/main_other/keyhole/keyhole_4_4.png\" width=\"20%%\"></p>\n\n    <p><a href=\"rg2://ytplay?time=11:30&link=n7siuMZuvVk&alg=L’_R’_L_R\">Алгоритм:</a> <b>L’ R’ L R</b></p>\n\n    <p>А для ситуации, когда место ребра слева:</p>\n\n    <p style=\"text-align:center\"><img src=\"assets/images/main_other/keyhole/keyhole_4_5.png\" width=\"20%%\"></p>\n\n    <p><a href=\"rg2://ytplay?time=10:06&link=n7siuMZuvVk&alg=R_L_R’_L’\">Алгоритм:</a> <b>R L R’ L’</b></p>\n\n    <p>2. Если же ребро стоит на своем месте, <a href=\"rg2://ytplay?time=10:35&link=n7siuMZuvVk\">но перевернуто.</a></p>\n\n    <p style=\"text-align:center\"><img src=\"assets/images/main_other/keyhole/keyhole_4_6.png\" width=\"15%%\">=><img src=\"assets/images/main_other/keyhole/keyhole_4_7.png\" width=\"15%%\"></p>\n\n    <p>То опять же берем головоломку блоком вверх и при помощи соответствующего алгоритма из вышеприведенной\n    ситуации, ставим вместо этого неверно стоящего ребра любое другое, тем самым выгнав нужное нам ребро\n    на нижний слой. Далее, крутим нижнюю грань так, чтобы ребро встало под противоположным ему центром,\n    берем головоломку этим ребром к себе и ставим его на место при помощи этого же алгоритма, которым\n    его выгоняли на нижний слой.</p>\n\n    <p><a href=\"rg2://ytplay?time=10:56&link=n7siuMZuvVk&alg=(L’_R’_L_R)_D_(L’_R’_L_R)\">Алгоритм:</a> <b>(L’ R’ L R) D (L’ R’ L R)</b></p>\n    "
+     "summary": "Найдите недостающую пару цветов. Вставьте ребро справа или слева, проверьте его ориентацию.",
+     "module": "TwistForge",
+     "pyramid": true,
+     "pyrSize": 3,
+     "topic": "insert"
     },
     {
      "id": "KEYHOLE-4",
      "index": 4,
-     "title": "Последние три ребра",
-     "icon": "assets/images/main_other/keyhole/keyhole_5.png",
+     "title": "Финиш двумя связками",
      "kind": "article",
-     "source_title_offset": 471732,
-     "source_offset": 508838,
-     "source_html_sha256": "ad692cc711c32be9a5f6a9bf61ee39cebd0722c55eb3b6256754bc921e41a314",
-     "videoId": "n7siuMZuvVk",
-     "html": "    <p><a href=\"rg2://ytplay?time=11:44&link=n7siuMZuvVk\">Перехватываем головоломку</a> так, чтобы\n    крест (знак радиации), который мы собирали на втором этапе, был прямо перед нами. И тут мы видим\n    одну из пяти ситуаций, для решения которых нам будет достаточно двух алгоритмов – правого и левого\n    пиф-пафов. Соответственно у нас будут две базовые ситуации, которые решаются одним из пиф-пафов и\n    три чуть более сложные ситуации, которые при помощи все тех же пиф-пафов сначала приводятся к одной\n    из базовых.</p>\n\n    <p><a href=\"rg2://ytplay?time=12:38&link=n7siuMZuvVk\">Базовые ситуации:</a></p>\n\n    <p>Отличительная особенность – два ребра перевернуты и ни одно из ребер не стоит на своем месте.\n    В этом случае смотрим на вторую наклейку неперевернутого (правильно ориентированного) ребра. И теперь\n    надо взять головоломку так, чтобы это неперевернутое ребро было одним из верхних, но при этом другая\n    боковая сторона головоломки была цвета второй наклейки этого ребра. Ну и чтобы решить ситуацию -\n    сделать противоположный нашему правильно ориентированному ребру пиф-паф.</p>\n\n    <p><a href=\"rg2://ytplay?time=14:42&link=n7siuMZuvVk\">Первая(базовая) ситуация,</a> правильно\n    ориентированное ребро справа.</p>\n\n    <p style=\"text-align:center\"><img src=\"assets/images/main_other/keyhole/keyhole_5_2.png\" width=\"20%%\"></p>\n\n    <p>в этой ситуации нам надо сделать всем знакомый левый пирамидный пиф-паф.<br/>\n    <a href=\"rg2://ytplay?time=15:07&link=n7siuMZuvVk&alg=L_R’_L’_R\">Алгоритм:</a> <b>L R’ L’ R</b></p>\n\n    <p><a href=\"rg2://ytplay?time=15:18&link=n7siuMZuvVk\">Вторая(базовая) ситуация,</a> правильно\n    ориентированное ребро слева.</p>\n\n    <p style=\"text-align:center\"><img src=\"assets/images/main_other/keyhole/keyhole_5_1.png\" width=\"20%%\"></p>\n\n    <p>в этой ситуации делаем правый пирамидный пиф-паф.<br/>\n    <a href=\"rg2://ytplay?time=15:49&link=n7siuMZuvVk&alg=R’_L_R_L’\">Алгоритм:</a> <b>R’ L R L’</b></p>\n\n    <p><a href=\"rg2://ytplay?time=15:57&link=n7siuMZuvVk\">Третья ситуация</a> похожа на две предыдущие,\n    но в ней правильно ориентированное ребро стоит на своем месте.</p>\n\n    <p style=\"text-align:center\"><img src=\"assets/images/main_other/keyhole/keyhole_5_3.png\" width=\"20%%\"></p>\n\n    <p>Более того, в этой ситуации все три ребра стоят на своих местах, но два перевернуты, а третье нет.\n    В этом случае берем головоломку так, чтобы это третье ребро было на верхнем слое, но делаем\n    пиф-паф с той стороны, с которой это ребро. Получаем противоположную базовую ситуацию, делаем соответствующий\n    перехват и решаем ее.</p>\n\n    <p><a href=\"rg2://ytplay?time=16:37&link=n7siuMZuvVk&alg=(R’_L_R_L’)_z_(L_R’_L’_R)\">Алгоритм:</a> <b>(R’ L R L’) z (L R’ L’ R)</b></p>\n\n    <p>Или если взять таким ребром сверху слева, то <a href=\"rg2://ytplay?time=17:16&link=n7siuMZuvVk&alg=(L_R’_L’_R)_z’_(R’_L_R_L’)\">Алгоритм:</a> <b>(L R’ L’ R) z’ (R’ L R L’)</b></p>\n\n    <p><a href=\"rg2://ytplay?time=17:33&link=n7siuMZuvVk\">Четвертая и пятая ситуации</a> - когда все\n    ребра ориентированы правильно, но стоят не на своих местах. Можно назвать эти ситуации “пирамидный\n    PLL”. В этом случае нам нужно будет сделать два одинаковых пиф-пафа, с перехватом из любой позиции.\n    А чтобы определить, какие пиф-пафы надо сделать, посмотрите на боковые наклейки верхних ребер. И\n    начните с той стороны, наклейка ребра которой совпадает с цветом другой боковой грани. Затем делаем\n    перехват так, чтобы правильно ориентированное ребро осталось сверху, но встало на другую сторону\n    и делаем такой же пиф-паф еще раз.</p>\n\n    <p>Совпадающее по цвету с противоположной гранью <a href=\"rg2://ytplay?time=18:24&link=n7siuMZuvVk\">ребро слева</a></p>\n\n    <p style=\"text-align:center\"><img src=\"assets/images/main_other/keyhole/keyhole_5_4.png\" width=\"20%%\"></p>\n\n    <p>Значит делаем левый пиф-паф, перехват и еще один левый пиф-паф</p>\n    <p><a href=\"rg2://ytplay?time=18:34&link=n7siuMZuvVk&alg=(L_R’_L’_R)_z_(L_R’_L’_R)\">Алгоритм:</a> <b>(L R’ L’ R) z (L R’ L’ R)</b></p>\n\n    <p>Совпадающее по цвету с противоположной гранью <a href=\"rg2://ytplay?time=18:49&link=n7siuMZuvVk\">ребро справа</a></p>\n\n    <p style=\"text-align:center\"><img src=\"assets/images/main_other/keyhole/keyhole_5_5.png\" width=\"20%%\"></p>\n\n    <p>Значит делаем правый пиф-паф, перехват и еще один правый пиф-паф</p>\n    <p><a href=\"rg2://ytplay?time=19:19&link=n7siuMZuvVk&alg=(R’_L_R_L’)_z’_(R’_L_R_L’)\">Алгоритм:</a> <b>(R’ L R L’) z’ (R’ L R L’)</b></p>\n    "
+     "summary": "Распознайте один из пяти рисунков. Для каждого сравните базовые связки и прямую формулу.",
+     "module": "TwistForge",
+     "pyramid": true,
+     "pyrSize": 3,
+     "topic": "last"
     }
-   ],
-   "source_arrays": {
-    "titles": 3677746,
-    "icons": 3679745,
-    "descriptions": 3681339,
-    "urls": 3686651
-   },
-   "source_order": "Current APK constant arrays; original reference IDs and bytes retained in migration evidence."
+   ]
   },
   {
    "id": "PYRAMINX",
-   "title": "Послойный метод от Максима (LBL)",
+   "title": "Послойный метод · LBL",
+   "pyrSize": 3,
+   "pyramid": true,
    "items": [
     {
      "id": "PYRAMINX-0",
      "index": 0,
-     "title": "Этап 1. Ориентация уголков.",
-     "icon": "assets/images/main_other/pyraminx/pyraminx_1.png",
+     "title": "Кончики и оси",
      "kind": "article",
-     "source_title_offset": 2683417,
-     "source_offset": 744090,
-     "source_html_sha256": "0c10ba9cc314ac33977fee95fcc0b8e4022cbcd5581367056aac7f411e4d2b48",
-     "videoId": "Tcg2BMHxFY8",
-     "html": "        <p>Пирамидка довольно простая головоломка и очень многие ее могут собрать интуитивно.\n        На кубик Рубика она мало чем похожа, но все же сходства есть.\n        Обе эти головоломки имеют три группы деталей. Давайте их рассмотрим, так как они не\n        совсем такие, как в кубике.</p>\n        <p>Первая группа деталей - <b>Уголки</b>. Как и в кубике у них три стороны.</p>\n\n        <p style=\"text-align:center\"><img src=\"assets/images/main_other/pyraminx/pyraminx_1_1.png\"></p>\n\n        <p>Вторая группа - <b>Ребра</b>, опять же как и в кубике - у них две стороны.</p>\n\n        <p style=\"text-align:center\"><img src=\"assets/images/main_other/pyraminx/pyraminx_1_2.png\"></p>\n\n        <p>А вот третья группа - <b>Радиаторы</b>. Чем-то похожа на центры, причем скорее кубика 4х4,\n        а не 3х3. Данные элементы так же как и в кубике 4х4 имеют одну сторону и не фиксированы на\n        своих местах, но их тут всего лишь по три штуки каждого цвета.</p>\n        <p style=\"text-align:center\"><img src=\"assets/images/main_other/pyraminx/pyraminx_1_3.png\"></p>\n\n        <p>Ну а почему называются <a href=\"rg2://ytplay?time=3:38&link=Tcg2BMHxFY8\"><b>Радиаторы</b> думаю понятно.</a></p>\n\n        <p style=\"text-align:center\"><img src=\"assets/images/main_other/pyraminx/pyraminx_1_4.png\"></p>\n\n        <p>Теперь перейдем непосредственно к сборке. И на первом этапе мы будем работать с уголками.\n        Задача этого этапа  - совместить уголки с их радиаторами. Сделать это очень просто:\n        Ставим пирамидку любой <a href=\"rg2://ytplay?time=6:20&link=Tcg2BMHxFY8\">гранью к себе</a>\n        и смотрим на верхний уголок и радиатор.</p>\n\n        <p style=\"text-align:center\"><img src=\"assets/images/main_other/pyraminx/pyraminx_1_5.png\"> => <img src=\"assets/images/main_other/pyraminx/pyraminx_1_6.png\"></p>\n\n        <p>И крутим верхний уголок, пока он не совпадёт с радиатором по цвету. Далее переворачиваем\n        пирамидку так, чтобы наверху был другой уголок не совпадающий с радиатором по цвету и крутим его,\n        чтобы он с радиатором совпал.</p>\n        <p>Повторить данные действия для всех оставшихся несовпадающих уголков. Должна\n        получится приблизительно <a href=\"rg2://ytplay?time=8:11&link=Tcg2BMHxFY8\">такая ситуация.</a></p>\n\n        <p style=\"text-align:center\"><img src=\"assets/images/main_other/pyraminx/pyraminx_1_7.png\"></p>\n\n        <p>Вот и весь первый этап.</p>\n    "
+     "summary": "Совместите по цвету кончик и три наклейки под ним. Поверните только маленький треугольник.",
+     "module": "TwistForge",
+     "pyramid": true,
+     "pyrSize": 3,
+     "topic": "tips"
     },
     {
      "id": "PYRAMINX-1",
      "index": 1,
-     "title": "Этап 2. Расстановка радиаторов.",
-     "icon": "assets/images/main_other/pyraminx/pyraminx_2.png",
+     "title": "Выбор основания",
      "kind": "article",
-     "source_title_offset": 2362706,
-     "source_offset": 1085915,
-     "source_html_sha256": "60912c411c7f0e1e8818bbbfd870b59454a24b7d19fa7c8c171bed13aaedae54",
-     "videoId": "Azxl2S_FVpk",
-     "html": "        <p>На этом этапе, как уже многие догадались, мы будем расставлять радиаторы, а вместе с ними и уголки,\n        на свои места. У нас должно получится\n        <a href=\"rg2://ytplay?time=7:42&link=Azxl2S_FVpk\">некое подобие креста</a> кубика 3х3.\n        <p style=\"text-align:center\"><img src=\"assets/images/main_other/pyraminx/pyraminx_2_1.png\"></p>\n\n        <p>Для начала выберем цвет грани с которой начнем сборку.\n        <a href=\"rg2://ytplay?time=0:52&link=Azxl2S_FVpk\">Например красный.</a>\n        Теперь найдем три радиатора с углами выбранного цвета,\n        т.к. углы у нас уже совмещены со своими радиаторами. Теперь поставьте пальцы\n        <a href=\"rg2://ytplay?time=1:05&link=Azxl2S_FVpk\">на эти уголки.</a>\n        Нам это нужно чтобы найти сторону, на которой будут находится наши радиаторы.\n        Т.к. в отличие от центров кубика 4х4, радиатор нельзя поставить на абсолютно\n        любую сторону, т.е. расположение сторон в\n        <a href=\"rg2://ytplay?time=2:43&link=Azxl2S_FVpk\">пирамидке фиксировано.</a></p>\n\n        <p style=\"text-align:center\"><img src=\"assets/images/main_other/pyraminx/pyraminx_2_2.png\"></p>\n\n        <p>Желтыми точками отмечены места для пальцев. Сторона на которой стоят все три пальца\n        и будет <a href=\"rg2://ytplay?time=3:41&link=Azxl2S_FVpk\">нужной нам стороной.</a></p>\n\n        <p>Теперь все что нам осталось сделать -\n        <a href=\"rg2://ytplay?time=4:40&link=Azxl2S_FVpk\">повернуть большие углы</a> с радиаторами так, чтобы каждый\n        радиатор стоял на своём месте <a href=\"rg2://ytplay?time=5:13&link=Azxl2S_FVpk\">(встал на свою сторону).</a>\n\n        <p style=\"text-align:center\"><img src=\"assets/images/main_other/pyraminx/pyraminx_2_3.png\"> => <img src=\"assets/images/main_other/pyraminx/pyraminx_2_4.png\"></p>\n\n        <p>На этом второй этап окончен.</p>\n    "
+     "summary": "Найдите три осевые детали с общим цветом. Они задают сторону, которую нужно направить вниз.",
+     "module": "TwistForge",
+     "pyramid": true,
+     "pyrSize": 3,
+     "topic": "base"
     },
     {
      "id": "PYRAMINX-2",
      "index": 2,
-     "title": "Этап 3. Сборка основания",
-     "icon": "assets/images/main_other/pyraminx/pyraminx_3.png",
+     "title": "Установка рёбер",
      "kind": "article",
-     "source_title_offset": 875760,
-     "source_offset": 287967,
-     "source_html_sha256": "01a1621a5d071192c5f7266e8c125887c94c134adeae8466fdf4e3033060a275",
-     "videoId": "nAT6_FdZF3w",
-     "html": "        <p>Продолжаем работать с той стороной пирамидки, на которой на прошлом этапе поставили на свое место\n        радиаторы. На этом этапе нашей задачей является сборка основания или\n        <a href=\"rg2://ytplay?time=10:30&link=nAT6_FdZF3w\">нижнего слоя пирамидки.</a></p>\n        <p style=\"text-align:center\"><img src=\"assets/images/main_other/pyraminx/pyraminx_3_1.png\"></p>\n\n        <p>Как наверно уже понятно из картинки, ставим пирамидку так, чтобы собираемая\n        <a href=\"rg2://ytplay?time=1:57&link=nAT6_FdZF3w\">сторона была внизу.</a><br/><br/>\n\n        Для сборки основания нам осталось собрать только ребра на нижнем слое, поэтому нам\n        нужно найти хотя бы одно такое ребро. Сначала ищем ребро с цветом нижней стороны (в данном случае красной)\n        <a href=\"rg2://ytplay?time=2:12&link=nAT6_FdZF3w\">на втором этаже.</a>\n        Если находим, то ставим пирамидку так, чтобы это ребро смотрело цветом нижней стороны не на нас,\n        а вбок, т.е. вправо или <a href=\"rg2://ytplay?time=2:20&link=nAT6_FdZF3w\">влево от нас.</a><br/>\n        Теперь крутим нижнюю грань так, чтобы она совпала с цветом наклейки ребра,\n        <a href=\"rg2://ytplay?time=5:35&link=nAT6_FdZF3w\">смотрящей на нас.</a>\n        Должна получиться одна из этих ситуаций:</p>\n        <p style=\"text-align:center\"><img src=\"assets/images/main_other/pyraminx/pyraminx_3_2.png\"> или <img src=\"assets/images/main_other/pyraminx/pyraminx_3_3.png\"></p>\n\n        <p>Ну и теперь поставим это ребро <a href=\"rg2://ytplay?time=4:48&link=nAT6_FdZF3w\">на свое место.</a>\n        Для этого поднимаем большой угол с противоположной\n        стороны от ребра, крутим верхние два слоя в сторону поднятого угла и возвращаем\n        <a href=\"rg2://ytplay?time=4:57&link=nAT6_FdZF3w\">угол на место.</a><br/><br/>\n\n        Если <a href=\"rg2://ytplay?time=3:15&link=TGUNoe8Bt_w\">записывать формулами</a>\n        то, для ситуации, когда наше ребро стоит справа:</p>\n        <p style=\"text-align:center\"><img src=\"assets/images/main_other/pyraminx/pyraminx_3_2.png\"></p>\n\n        <b><a href=\"rg2://ytplay?time=5:58&link=nAT6_FdZF3w&alg=L'_U_L\">Алгоритм:</a> L' U L</b><br/><br/>\n\n        А для ситуации, когда ребро слева:\n        <p style=\"text-align:center\"><img src=\"assets/images/main_other/pyraminx/pyraminx_3_3.png\"></p>\n\n        <b><a href=\"rg2://ytplay?time=4:57&link=nAT6_FdZF3w&alg=R_U'_R'\">Алгоритм:</a> R U' R'</b>\n\n        Повторяем для всех ребер цвета нижней стороны находящихся на втором этаже.\n\n        <p>Ну и если нижний слой еще не весь собран, а нужных ребер на\n        <a href=\"rg2://ytplay?time=8:51&link=nAT6_FdZF3w\">втором этаже нет,</a> то значит\n        они находятся на первом этаже или в подвале. В этом случае загоняем на место нужного нам\n        ребра любое другое, тем самым подняв нужное ребро на второй этаж, т.е.\n        <a href=\"rg2://ytplay?time=9:05&link=nAT6_FdZF3w\">выкорчевываем его.</a>\n        А что делать с ребром когда оно на втором этаже, мы уже знаем.\n        </p>\n\n    "
+     "summary": "Выберите правую или левую вставку. Если нужное ребро зажато снизу, сначала освободите его.",
+     "module": "TwistForge",
+     "pyramid": true,
+     "pyrSize": 3,
+     "topic": "edges"
     },
     {
      "id": "PYRAMINX-3",
      "index": 3,
-     "title": "Этап 4. Ребра среднего слоя ",
-     "icon": "assets/images/main_other/pyraminx/pyraminx_4.png",
+     "title": "Последние три ребра · L3E",
      "kind": "article",
-     "source_title_offset": 401544,
-     "source_offset": 358169,
-     "source_html_sha256": "985e868093e8e113b50509ed2e72e16d3a715f2b765959beea12d6acd5015762",
-     "videoId": "jwg4-0rwQyw",
-     "html": "        Осталось поставить на свои места только ребра среднего слоя (второго этажа). А чтобы\n        это сделать, надо понять какие из них находятся не на своем месте. Для этого надо\n        поставить верхние радиаторы и уголок (ромбики) <a href=\"rg2://ytplay?time=0:59&link=jwg4-0rwQyw\"> на места.</a>\n        Сделать это очень просто - покрутить\n        два верхних слоя так, чтобы на любой из сторон все радиаторы\n        <a href=\"rg2://ytplay?time=1:14&link=jwg4-0rwQyw\">оказались одного цвета.</a>\n        Остальные встанут на свои места <a href=\"rg2://ytplay?time=1:26&link=jwg4-0rwQyw\">автоматически.</a>\n        <p style=\"text-align:center\"><img src=\"assets/images/main_other/pyraminx/pyraminx_4_1.png\"></p>\n\n        <p>И теперь должна быть четко видна ситуация с ребрами. Этих ситуаций 3 основных вида:</p>\n\n        <p><b>1. Все три ребра стоят не на своем месте,\n        <a href=\"rg2://ytplay?time=2:25&link=jwg4-0rwQyw\">но нет глазок.</a></b></p>\n\n        В этом случае нужно поставить пирамидку так, чтобы она смотрела ребром, которое\n        <a href=\"rg2://ytplay?time=3:00&link=jwg4-0rwQyw\">не сходится с обеих сторон</a>\n        со сторонами пирамидки, от себя.\n        <p style=\"text-align:center\"><img src=\"assets/images/main_other/pyraminx/pyraminx_4_2.png\"><br/>\n        <a href=\"rg2://ytplay?time=3:39&link=jwg4-0rwQyw\">вот таким ребром от себя</a></p>\n\n        <p>И теперь посмотреть на переднюю сторону и найти там предателя (наклейку отличную от\n        других) справа или слева.<br/><br/>\n\n        <b>1.1 <a href=\"rg2://ytplay?time=3:57&link=jwg4-0rwQyw\">Правый предатель.</a></b></p>\n        <p style=\"text-align:center\"><img src=\"assets/images/main_other/pyraminx/pyraminx_4_3.png\"></p>\n\n        <p>Стреляем в предателя. Делаем <a href=\"rg2://ytplay?time=4:20&link=TGUNoe8Bt_w\">пирамидный пиф-паф.</a>\n        И поскольку у нас предатель справа, то и <a href=\"rg2://ytplay?time=4:33&link=jwg4-0rwQyw\">пиф-паф справа.</a>\n        после которого, у нас на второй этаж\n        <a href=\"rg2://ytplay?time=4:48&link=jwg4-0rwQyw\">вылезает ребро нижней грани,</a>\n        которое ставим на место, <a href=\"rg2://ytplay?time=5:06&link=jwg4-0rwQyw\">как на 3-ем этапе.</a>\n        Profit!<br/><br/>\n\n        <b>Алгоритм: (R' L R L') U' (L' U L)</b></p>\n\n        <b>1.2 <a href=\"rg2://ytplay?time=7:19&link=jwg4-0rwQyw\">Левый предатель.</a></b></p>\n        <p style=\"text-align:center\"><img src=\"assets/images/main_other/pyraminx/pyraminx_4_4.png\"></p>\n\n        <p><a href=\"rg2://ytplay?time=7:46&link=jwg4-0rwQyw\">Аналогично</a> правому предателю.\n        Но поскольку он слева, то и стреляем в него\n        <a href=\"rg2://ytplay?time=4:54&link=TGUNoe8Bt_w\">левым пирамидным пиф-пафом,</a>\n        после которого, у нас опять же на второй этаж\n\n        <a href=\"rg2://ytplay?time=7:58&link=jwg4-0rwQyw\">вылезает ребро нижней грани,</a>\n        которое ставим на место, <a href=\"rg2://ytplay?time=8:04&link=jwg4-0rwQyw\">как на 3-ем этапе.</a>\n        Profit!<br/><br/>\n\n        <b>Алгоритм: (L R' L' R) U (R U' R')</b></p>\n\n        <p><b>2. <a href=\"rg2://ytplay?time=12:00&link=jwg4-0rwQyw\">Глазки со всех сторон.</a></b><p>\n        Еще одна ситуация, когда все три ребра находятся не на своем месте, но отличить ее от других\n        не составляет труда. С любой стороны глазки, соответственно и как держать пирамидку на данном\n        этапе не имеет значения, главное собранной гранью вниз.\n        <p style=\"text-align:center\"><img src=\"assets/images/main_other/pyraminx/pyraminx_4_5.png\"></p>\n\n        Очень простой алгоритм. Крутим попеременно правую и верхнюю грани пирамидки. Причем правую крутим попеременно\n        <a href=\"rg2://ytplay?time=12:14&link=jwg4-0rwQyw\">то вниз, то вверх.</a>\n        А верхнюю <a href=\"rg2://ytplay?time=12:44&link=jwg4-0rwQyw\">только против часовой</a>.\n        Начинаем с правой. И как всегда на данном этапе - с движения вниз.<br/>\n        Если пирамидка не собралась\n        <a href=\"rg2://ytplay?time=13:33&link=jwg4-0rwQyw\">с первого раза,</a> то значит\n        <a href=\"rg2://ytplay?time=13:42&link=jwg4-0rwQyw\">соберется со второго.</a><br/><br/>\n\n        <b><a href=\"rg2://ytplay?time=12:52&link=jwg4-0rwQyw&alg=R'_U'_R_U'_R'_U'_R\">Алгоритм:</a> R' U' R U' R' U' R</b></p>\n\n        <p><b>3. <a href=\"rg2://ytplay?time=9:20&link=jwg4-0rwQyw\">Два предателя.</a></b><p>\n\n        Если только одно из ребер\n        <a href=\"rg2://ytplay?time=9:29&link=jwg4-0rwQyw\">правильно ориентировано,</a>\n        значит оно опять же отличается от остальных и поставить его надо как и в первом случае -\n        <a href=\"rg2://ytplay?time=9:40&link=jwg4-0rwQyw\">от себя подальше.</a>\n        Спереди в этом случае будут <b>Два предателя</b>.\n        <p style=\"text-align:center\"><img src=\"assets/images/main_other/pyraminx/pyraminx_4_6.png\"></p>\n\n        <p>Ситуация очень похожа на ситуацию с одним предателем.\n        <a href=\"rg2://ytplay?time=10:38&link=jwg4-0rwQyw\">Стреляем</a> в любого из предателей\n        любым пиф-пафом,\n        <a href=\"rg2://ytplay?time=4:20&link=TGUNoe8Bt_w\">хоть правым</a>,\n        <a href=\"rg2://ytplay?time=4:54&link=TGUNoe8Bt_w\">хоть левым.</a>\n        Тем самым поднимая ребро с нижнего слоя, а вот\n        устанавливаем это ребро на свое место уже другим алгоритмом. Сначала отводим верх в другую сторону,\n        т.е. ставим элемент цветом нижнего слоя\n        <a href=\"rg2://ytplay?time=10:48&link=jwg4-0rwQyw\">не вбок, а назад.</a>\n        А потом как и раньше: поднимаем, загоняем, отпускаем.<br/><br/>\n\n        <b><a href=\"rg2://ytplay?time=11:14&link=jwg4-0rwQyw&alg=(R'_L_R_L')_U_(L'_U'_L)\">Алгоритм:</a> (R' L R L') U (L' U' L)</b></p>\n\n        Profit!!\n\n    "
+     "summary": "Проверьте положение и ориентацию каждого ребра. У пяти ситуаций разные признаки.",
+     "module": "TwistForge",
+     "pyramid": true,
+     "pyrSize": 3,
+     "topic": "l3e"
     }
-   ],
-   "source_arrays": {
-    "titles": 3677762,
-    "icons": 3679761,
-    "descriptions": 3681355,
-    "urls": 3686670
-   },
-   "source_order": "Current APK constant arrays; original reference IDs and bytes retained in migration evidence."
+   ]
   },
   {
    "id": "PYRAMINX_4X4",
-   "title": "Пирамидка 4х4",
+   "title": "Master Pyraminx · 4×4",
+   "pyrSize": 4,
+   "pyramid": true,
    "items": [
     {
      "id": "PYRAMINX_4X4-0",
      "index": 0,
-     "title": "Обзор головоломки",
-     "icon": "assets/images/main_other/pyraminx_4x4/pyraminx_4x4_1.png",
+     "title": "Устройство Master",
      "kind": "article",
-     "source_title_offset": 1778632,
-     "source_offset": 1734290,
-     "source_html_sha256": "ffa4c4096279a808193e9be85b83091ea96c9665627da64e6e17da79e5973d24",
-     "videoId": "1KZvwTK-PHg",
-     "html": "  <p><a href=\"rg2://ytplay?time=0:34&link=1KZvwTK-PHg\">На первый взгляд</a> \n  пирамидка 4х4 выглядит так, как будто к пирамидке 3х3 просто добавили ещё один слой, \n  и надо только научиться собирать его, но если вы уже крутили какую пирамидку, \n  то наверно понимаете, что всё не так просто. Отличия этой пирамидки от обычной, \n  примерно такие же, как и отличия кубика четыре на четыре от кубика три на три.</p> \n  \n  <p>Рассмотрим основные элементы этой головоломки:</p>\n  \n  <p><a href=\"rg2://ytplay?time=1:08&link=1KZvwTK-PHg\">1.\tУголки</a></p>\n  <p style=\"text-align:center\"><img src=\"assets/images/main_other/pyraminx_4x4/pyraminx_4x4_1_1.png\"></p>\n       \n  <p>Как и у обычной пирамидки, тут есть 4 уголка. Это элементы с тремя наклейками, \n  находящиеся в вершинах нашего многогранника. Отличительной особенностью уголков \n  является то, что вращаются они абсолютно независимо от других элементов головоломки.</p>\n  \n  <p><a href=\"rg2://ytplay?time=1:27&link=1KZvwTK-PHg\">2.\tРебра</a></p>\n  <p style=\"text-align:center\"><img src=\"assets/images/main_other/pyraminx_4x4/pyraminx_4x4_1_2.png\"></p>\n  \n  <p>Как и в пирамидке 3х3 — это элементы, имеющие две наклейки и находящиеся по центру каждого ребра, \n  а значит их, как и ребер в пирамидке - 6 штук. Но в отличие от обычной пирамидки \n  к ребру они примыкают не основанием, а вершиной наклейки. Переставляются \n  по три штуки, переворачиваются на своем месте парой.</p>\n  \n  <p><a href=\"rg2://ytplay?time=2:10&link=1KZvwTK-PHg\">3.\tРадиаторы</a></p>\n  <p style=\"text-align:center\"><img src=\"assets/images/main_other/pyraminx_4x4/pyraminx_4x4_1_3.png\"></p>\n  \n  <p>Опять же, как и в трешке – это элементы, которые одним из оснований примыкают к уголкам и, \n  как и уголки имеют 3 наклейки, хотя на первый взгляд только одну, т.к. визуально, стороны \n  одного радиатора разделены между собой другими элементами. Их положение в головоломке \n  фиксировано, т.е. именно они образуют крестовину головоломки.</p>\n  \n  <p>А вот дальше начинается самое интересное. В пирамидке 4х4 есть еще сразу целых \n  2 новых типа элементов, которых нет в трешке.</p>\n  \n  <p><a href=\"rg2://ytplay?time=3:01&link=1KZvwTK-PHg\">4.\tВинги</a></p>\n  <p style=\"text-align:center\"><img src=\"assets/images/main_other/pyraminx_4x4/pyraminx_4x4_1_4.png\"></p>\n  \n  <p>По бокам от ребра есть парные элементы с двумя наклейками, которые принято \n  называть вингами, от английского Wings – крылья. Как и в больших кубиках винги \n  в паре хоть и выглядят одинаково, но НЕ являются взаимозаменяемыми, т.е. если \n  поменять два «одинаковых» винга местами, то ребро пирамидки будет выглядеть \n  перевернутым (более подробно об этом рассказано в моем видео, посвященном паритетам \n  в больших кубах).</p>\n\n  <p><a href=\"rg2://ytplay?time=4:04&link=1KZvwTK-PHg\">5.\tЦентры</a></p>\n  <p style=\"text-align:center\"><img src=\"assets/images/main_other/pyraminx_4x4/pyraminx_4x4_1_5.png\"></p>\n  \n  <p>Как не сложно догадаться – это элементы, находящиеся в центре каждой грани и \n  соответственно имеющие только одну наклейку.</p>\n  \n  <p>Надеюсь, что используя эту информацию и самостоятельно поискав алгоритмы для\n  сборки, вы сможете собрать головоломку самостоятельно. А о том как \n  <a href=\"rg2://ytplay?time=4:20&link=1KZvwTK-PHg\">искать алгоритмы,</a> \n  расскзано в соответствующем разделе моего видео. Ну а если какой-то из этапов у вас \n  не получится самостоятельно, вы всегда можете найти его в обучалке.</p>\n  "
+     "summary": "Различайте кончики, осевые детали, середины рёбер, парные крылья и подвижные центры граней.",
+     "module": "TwistForge",
+     "pyramid": true,
+     "pyrSize": 4,
+     "topic": "parts"
     },
     {
      "id": "PYRAMINX_4X4-1",
      "index": 1,
-     "title": "Этап 1.\tРасстановка уголков и радиаторов",
-     "icon": "assets/images/main_other/pyraminx_4x4/pyraminx_4x4_2.png",
+     "title": "Подготовка основания",
      "kind": "article",
-     "source_title_offset": 287331,
-     "source_offset": 233092,
-     "source_html_sha256": "70e3d223219dcc03da53bd97d7f7c2883a47a8df87edebf617438db6bc73f624",
-     "videoId": "1KZvwTK-PHg",
-     "html": "  <p><a href=\"rg2://ytplay?time=16:04&link=1KZvwTK-PHg\">Первым делом,</a> \n  совместим уголки со своими радиаторами, т.е. развернем их так, чтобы они образовывали \n  как бы один элемент. Сделать это очень просто, берем пирамидку любой гранью к \n  себе и смотрим на три уголка. Если они не совпадают по цвету с элементом под ними, \n  то крутим уголок до тех пор, пока он не станет такого же цвета. И теперь еще смотрим \n  на последний четвертый уголок, который остался сзади и поворачиваем его тоже так, \n  чтобы он «подружился» со своим радиатором.</p>\n  \n  <p style=\"text-align:center\"><img src=\"assets/images/main_other/pyraminx_4x4/pyraminx_4x4_2.png\"></p>\n  \n  <p>Теперь наша задача правильно \n  <a href=\"rg2://ytplay?time=16:42&link=1KZvwTK-PHg\">развернуть радиаторы.</a> А для этого надо определиться \n  с цветом грани, которую будем собирать первой. Пусть, например, это будет желтая грань. \n  Значит нам надо три радиатора с уголками, у которых есть желтая наклейка и \n  <a href=\"rg2://ytplay?time=17:04&link=1KZvwTK-PHg\">поставить пальцы на эти три угла.</a></p> \n  \n  <p style=\"text-align:center\"><img src=\"assets/images/main_other/pyraminx_4x4/pyraminx_4x4_2_2.png\"></p>\n  \n  <p>Грань, к которой относятся все эти три угла и должна быть желтой именно в эту \n  сторону и нужно развернуть все три радиатора желтой наклейкой. Ни с какой другой \n  стороны это сделать не получится.</p>\n\n  <p style=\"text-align:center\"><img src=\"assets/images/main_other/pyraminx_4x4/pyraminx_4x4_2_3.png\"></p>\n  "
+     "summary": "Совместите кончики с осями и выберите общую грань. Подвижные центры пока не задают её цвет.",
+     "module": "TwistForge",
+     "pyramid": true,
+     "pyrSize": 4,
+     "topic": "masterbase"
     },
     {
      "id": "PYRAMINX_4X4-2",
      "index": 2,
-     "title": "Этап 2. Сборка больших ребер основания",
-     "icon": "assets/images/main_other/pyraminx_4x4/pyraminx_4x4_3.png",
+     "title": "Составные рёбра",
      "kind": "article",
-     "source_title_offset": 2138085,
-     "source_offset": 340846,
-     "source_html_sha256": "8e617059a9a9f458b31f2ea453849ce92d542a58acefe9e910577bc24d883e24",
-     "videoId": "1KZvwTK-PHg",
-     "html": "  <p>Теперь соберем выбранную на предыдущем этапе <a href=\"rg2://ytplay?time=17:46&link=1KZvwTK-PHg\">сторону</a> \n  целиком. Точнее пока только её большие ребра, т.е. ребра вместе с их вингами. \n  А вот цвет центра этой грани нам пока не важен, поэтому на него мы пока не будем \n  обращать внимания (центрами мы займемся в последнюю очередь).</p>\n  \n  <p>Сначала ставим на свои места <a href=\"rg2://ytplay?time=18:53&link=1KZvwTK-PHg\">ребра.</a> \n  Разворачиваем пирамидку выбранной стороной вниз и для начала начинаем искать \n  «желтые» ребра на втором слое. Если находим такое ребро, то поворотом верхних \n  трех слоев, ставим его на свою грань желтой наклейкой.<br/> \n  Например, вы нашли желто-зеленое ребро, значит его надо поставить так, чтобы оно \n  смотрело на зеленую грань своей желтой наклейкой. Напомню, что для определения \n  цвета боковой грани в пирамидке надо смотреть на цвет нижних радиаторов и уголков, \n  а не на цвет верхнего радиатора или цвет центров.</p> \n  \n  <p style=\"text-align:center\"><img src=\"assets/images/main_other/pyraminx_4x4/pyraminx_4x4_3_1.png\"></p>\n  \n  <p>Поставили, взяли этой стороной к себе и делаем <a href=\"rg2://ytplay?time=19:51&link=1KZvwTK-PHg\">жирный пиф-паф,</a> \n  начиная с той стороны, с которой располагается желтая наклейка нашего ребра. Ребро должно встать на свое место.</p>\n  \n  <p style=\"text-align:center\"><img src=\"assets/images/main_other/pyraminx_4x4/pyraminx_4x4_3_2.png\"></p>\n  \n  <p><a href=\"rg2://ytplay?time=20:37&link=1KZvwTK-PHg&alg=Rw'_Lw_Rw_Lw'\">Алгоритм:</a> <b>Rw’ Lw Rw Lw’</b></p>\n\n  <p style=\"text-align:center\"><img src=\"assets/images/main_other/pyraminx_4x4/pyraminx_4x4_3_3.png\"></p>\n  \n  <p><a href=\"rg2://ytplay?time=20:05&link=1KZvwTK-PHg&alg=Lw_Rw'_Lw'_Rw\">Алгоритм:</a> <b>Lw Rw’ Lw’ Rw</b></p>\n\n  <p>Если желтых ребер на <a href=\"rg2://ytplay?time=21:02&link=1KZvwTK-PHg\">втором слое нет,</a> \n  а на нижнем не все желтые ребра на своих местах, то значит, что либо два желтых ребра \n  находятся на месте друг друга, либо находятся на своем месте, но перевернуты. \n  В этом случае, просто ставим на место такого желтого ребра любое другое, тем самым \n  выгнав желтое ребро на второй слой. А что делать с ребром на втором слое уже знаем. \n  Подогнать на свою грань желтой наклейкой и загнать на свое место пиф-пафом.</p>\n  \n  <p><a href=\"rg2://ytplay?time=22:06&link=1KZvwTK-PHg\">Только после того,</a> как \n  все ребра окажутся на своих местах, переходим к установке их вингов. Тут все \n  абсолютно аналогично, отличие только в том, что винги могут быть как на втором \n  слое, так и на третьем и для их установки нужно использовать простые, а не \n  жирные пиф-пафы. Т.е. находим винг, подгоняем его свою сторону желтой наклейкой \n  и делаем соответствующий пиф-паф. Что значит соответствующий:</p>\n  \n  <p>Начинать выполнять пиф-паф нужно с той стороны, с которой расположена «желтая» \n  наклейка. А вот жирно крутить эту сторону или нет зависит от того на каком она слое. \n  Если на втором, то эту сторону крутим просто, а противоположную жирно. А если \n  «желтая» наклейка на третьем слое, то сначала крутим жирно, а потом просто. Т.е.\n  получается вот так:</p>\n  \n  <p style=\"text-align:center\"><img src=\"assets/images/main_other/pyraminx_4x4/pyraminx_4x4_3_4.png\"></p>\n  <p><a href=\"rg2://ytplay?time=23:04&link=1KZvwTK-PHg&alg=R'_Lw_R_Lw'\">Алгоритм:</a> <b>R' Lw R Lw'</b></p>\n  \n  <p style=\"text-align:center\"><img src=\"assets/images/main_other/pyraminx_4x4/pyraminx_4x4_3_5.png\"></p>\n  <p><a href=\"rg2://ytplay?time=23:34&link=1KZvwTK-PHg&alg=L_Rw'_L'_Rw\">Алгоритм:</a> <b>L Rw' L' Rw</b></p>\n  \n  <p style=\"text-align:center\"><img src=\"assets/images/main_other/pyraminx_4x4/pyraminx_4x4_3_6.png\"></p>\n  <p><a href=\"rg2://ytplay?time=24:31&link=1KZvwTK-PHg&alg=Rw'_L_Rw_L'\">Алгоритм:</a> <b>Rw' L Rw L'</b></p>\n  \n  <p style=\"text-align:center\"><img src=\"assets/images/main_other/pyraminx_4x4/pyraminx_4x4_3_7.png\"></p>\n  <p><a href=\"rg2://ytplay?time=25:46&link=1KZvwTK-PHg&alg=Lw_R'_Lw'_R\">Алгоритм:</a> <b>Lw R' Lw'R</b></p>\n\n  <p>Ну и аналогично ситуации с ребрами, если на верхних слоях <a href=\"rg2://ytplay?time=25:00&link=1KZvwTK-PHg\">вингов нет,</a>\n  а на нижнем слое не все винги стоят на своих местах, значит какие-то винги стоят\n  на месте друг друга (помним, что перевернуты они быть не могут). В этом случае,\n  надо поставить любой винг на место неправильно стоящего винга на нижнем слое,\n  тем самым выгнав его наверх, а потом уже установить этот винг на его место. А\n  как это сделать, смотрите выше.</p>\n  "
+     "summary": "Сначала установите середину, затем подберите к ней оба крыла. Сравните узкие и широкие вставки.",
+     "module": "TwistForge",
+     "pyramid": true,
+     "pyrSize": 4,
+     "topic": "triples"
     },
     {
      "id": "PYRAMINX_4X4-3",
      "index": 3,
-     "title": "Этап 3.\tРасстановка оставшихся трех ребер",
-     "icon": "assets/images/main_other/pyraminx_4x4/pyraminx_4x4_4.png",
+     "title": "Переворот двух рёбер",
      "kind": "article",
-     "source_title_offset": 1886646,
-     "source_offset": 1888075,
-     "source_html_sha256": "72468e0fc54bb272db771eb6bd66a288c88a451ea4d4c31bb39731efe4db1d3d",
-     "videoId": "1KZvwTK-PHg",
-     "html": "  <p>После сборки нижней стороны, смотрим \n  <a href=\"rg2://ytplay?time=26:10&link=1KZvwTK-PHg\">на оставшиеся три ребра</a> \n  на втором слое и вращением этого второго слоя, подводим любое из ребер к его месту. \n  Два оставшихся ребра, тоже встанут на свои места.</p> \n  \n  <p>Проблема на этом этапе может быть только одна, одно из ребер встало правильно, \n  а два других перевернуты. А значит нужно сделать два пиф-пафа с перехватом.</p>\n\n  <p>Берем головоломку так, чтобы два перевернутых ребра оказались <a href=\"rg2://ytplay?time=27:05&link=1KZvwTK-PHg\">на передней грани</a></p>\n  \n  <p style=\"text-align:center\"><img src=\"assets/images/main_other/pyraminx_4x4/pyraminx_4x4_4_1.png\"></p>\n  \n  <p>и делаем любой жирный пиф-паф, затем перехват в ту сторону куда у нас ушло \n  желтое ребро и жирный пиф-паф противоположный первому. Т.е., например, сначала \n  делаем жирный правый пиф-паф, желтое ребро у нас уходит на левую грань, \n  поэтому делаем перехват влево и левый жирный пиф-паф.</p> \n\n  <p><a href=\"rg2://ytplay?time=27:19&link=1KZvwTK-PHg&alg=(Rw'_Lw_Rw_Lw')_z'_(Lw_Rw'_Lw'_Rw)\">Алгоритм:</a> <b>(Rw’ Lw Rw Lw’) z’ (Lw Rw’ Lw’ Rw)</b></p>\n  \n  <p>Ну или если без перехватов, то алгоритм получается такой:<br/> \n  <b>(Rw’ Lw Rw Lw’)(Uw’ Lw’ Uw Lw)</b></p>\n  \n  <p>Хотя в пирамидке, в отличие от кубика, пожалуй проще выполнить алгоритм с перехватом.</p>\n  "
+     "summary": "Сравните парные движения с перехватом и без него. Определяйте направление до первого хода.",
+     "module": "TwistForge",
+     "pyramid": true,
+     "pyrSize": 4,
+     "topic": "flip"
     },
     {
      "id": "PYRAMINX_4X4-4",
      "index": 4,
-     "title": "Этап 4.\tРасстановка вингов второго слоя",
-     "icon": "assets/images/main_other/pyraminx_4x4/pyraminx_4x4_5.png",
+     "title": "Крылья соседних слоёв",
      "kind": "article",
-     "source_title_offset": 604741,
-     "source_offset": 429362,
-     "source_html_sha256": "8bb76815d2bfba78f7627e509228e4e6f9008a750e115b859de4ee28c2ac73b0",
-     "videoId": "1KZvwTK-PHg",
-     "html": "  <p>Теперь будем расставлять <a href=\"rg2://ytplay?time=28:03&link=1KZvwTK-PHg\">винги второго слоя,</a> \n  а для этого, как ни странно, первым делом будем их искать на третьем слое, \n  т.е. на верхушке нашей пирамидки.</p> \n  \n  <p>Чтобы определить, находится ли винг третьего слоя на своем слое или его надо \n  переместить на второй слой, надо постоавить его над своим ребром и посмотреть, на \n  то, дружат они или нет. Если дружат, значит он на своем слое, если не дружат, \n  значит не на своем и его место ПОД этим ребром.</p>\n  \n  <p>Если находим такой винг на третьем слое, то наша задача, поставить его на свое место. \n  А для этого, ставим его над его местом на втором слое и берем головоломку так, \n  чтобы и сам винг и его место находились справа.</p>\n  \n  <p style=\"text-align:center\"><img src=\"assets/images/main_other/pyraminx_4x4/pyraminx_4x4_5_1.png\"></p>\n  \n  <p>Ну и вспоминаем алгоритм для вингов, т.е. пиф-паф в котором с одной стороны \n  мы крутим 2 слоя, а с другой 3. В данном случае мы будем крутить 2 слоя справа \n  и три слева.</p>\n  \n  <p style=\"text-align:center\"><img src=\"assets/images/main_other/pyraminx_4x4/pyraminx_4x4_5_2.png\"></p>\n  \n  <p>Как вы наверно заметили, наш алгоритм пока никак не меняет положение винга, \n  который нужно установить на свое место. Но это только пока.</p>\n  \n  <p>Делаем наш пиф-паф начиная <a href=\"rg2://ytplay?time=28:54&link=1KZvwTK-PHg\">с левой грани,</a> \n  тем самым поставив на место винга элемент с нижнего слоя. И вот теперь поворотом верхнего \n  радиатора вводим винг в действие нашего алгоритма. И выполняем тот же алгоритм, но уже \n  начиная с правой грани, тем самым вернув на место и элемент нижнего слоя и поставив \n  наш винг, на свое место.</p>\n  \n  <p><a href=\"rg2://ytplay?time=30:19&link=1KZvwTK-PHg&alg=(Lw_R'_Lw'_R)_U_(R'_Lw_R_Lw')\">Алгоритм:</a> <b>(Lw R' Lw' R) U (R' Lw R Lw')</b></p>\n  \n  <p>Повторить для всех вингов третьего слоя находящихся не на своем слое.</p>\n\n  <p>Если все винги третьего слоя на своем слое, но не все \n  <a href=\"rg2://ytplay?time=31:21&link=1KZvwTK-PHg\">винги второго слоя</a> на \n  своих местах, значит надо поставить любой винг с третьего слоя вместо любого \n  неправильно стоящего винга на втором слое, тем самым достав винг со второго слоя \n  на третий, а потом оттуда уже его установить на свое место по вышеприведенному \n  алгоритму.</p>\n  "
+     "summary": "Сопоставьте цвета крыла и средней детали. Займите свободное место, подведите крыло и верните временно вынутую деталь.",
+     "module": "TwistForge",
+     "pyramid": true,
+     "pyrSize": 4,
+     "topic": "wings"
     },
     {
      "id": "PYRAMINX_4X4-5",
      "index": 5,
-     "title": "Этап 5.\tРазворот верхнего радиатора",
-     "icon": "assets/images/main_other/pyraminx_4x4/pyraminx_4x4_6.png",
+     "title": "Ориентация верхней оси",
      "kind": "article",
-     "source_title_offset": 2780707,
-     "source_offset": 1290620,
-     "source_html_sha256": "66ba9b69229dd2310379e736c29a115284c3ade75d94633e7013fdd41e49495f",
-     "videoId": "1KZvwTK-PHg",
-     "html": "  <p>Теперь смотрим <a href=\"rg2://ytplay?time=33:03&link=1KZvwTK-PHg\">на верхний радиатор,</a> \n  если он оказался повернут не так, как надо, то развернем головоломку так, чтобы \n  этот радиатор оказался справа. И теперь будем выполнять морские пиф-пафы, т.е. \n  одну из граней, в данном случае правую будем вращать все время в одну сторону, \n  а другую (левую) как и в обычном пиф-пафе туда-обратно, причем еще и жирно.</p> \n  \n  <p>Если вы проведете аналогию с предыдущим этапом, то становится понятно, что \n  на самом деле мы не разворачиваем радиатор, а переставляем винги стоящие вокруг него.</p>\n\n  <p>Начинаем вращение с правой грани, причем делаем это в ту сторону, в которую \n  нам в итоге надо повернуть радиатор. Выполняем два морских пиф-пафа.</p>\n\n  <p style=\"text-align:center\"><img src=\"assets/images/main_other/pyraminx_4x4/pyraminx_4x4_6_1.png\"></p>\n  \n  <p><a href=\"rg2://ytplay?time=34:01&link=1KZvwTK-PHg&alg=(R'_Lw_R'_Lw')(R'_Lw_R'_Lw')\">Алгоритм:</a> <b>(R' Lw R' Lw')(R' Lw R' Lw')</b></p>\n  \n  <p>Или <b>(R Lw R Lw')(R Lw R Lw')</b></p>\n  \n  <p>Если вы выбрали неверное направление вращения правой грани и после выполнения\n  алгоритма, радиатор не встал на свое место, просто \n  <a href=\"rg2://ytplay?time=34:25&link=1KZvwTK-PHg\">повторите этот же алгоритм еще раз.</a></p>\n  "
+     "summary": "Определите направление по соседним наклейкам. Сохраните уже собранные рёбра.",
+     "module": "TwistForge",
+     "pyramid": true,
+     "pyrSize": 4,
+     "topic": "axis"
     },
     {
      "id": "PYRAMINX_4X4-6",
      "index": 6,
-     "title": "Этап 6.\tРасстановка центров",
-     "icon": "assets/images/main_other/pyraminx_4x4/pyraminx_4x4_7.png",
+     "title": "Циклы центров",
      "kind": "article",
-     "source_title_offset": 2835082,
-     "source_offset": 2874353,
-     "source_html_sha256": "83bb302bb445ada32e901d69b3db4dd81ef2cdc396f1c693ffeb0f7e873caa34",
-     "videoId": "1KZvwTK-PHg",
-     "html": "  <p>Осталось расставить <a href=\"rg2://ytplay?time=34:47&link=1KZvwTK-PHg\">центры на свои места.</a> \n  Не на своем месте могут оказаться только 3 или 4 центра.</p>\n\n  <p>Если не месте оказались <a href=\"rg2://ytplay?time=34:57&link=1KZvwTK-PHg\">4 центра,</a> значит они поменяны между собой попарно. \n  Берем головоломку так, чтобы одна пара центров располагалась на передней и нижней грани, \n  а вторая пара на правой и левой. И выполняем 3 жирных пиф-пафа, начиная с любой стороны.</p>\n  \n  <p><a href=\"rg2://ytplay?time=35:31&link=1KZvwTK-PHg&alg=(Rw'_Lw_Rw_Lw')3\">Алгоритм:</a> <b>(Rw’ Lw Rw Lw’)(Rw’ Lw Rw Lw’)(Rw’ Lw Rw Lw’)</b></p>\n  \n  <p>Если не на месте оказались только <a href=\"rg2://ytplay?time=35:47&link=1KZvwTK-PHg\">3 центра,</a> \n  то будем делать жирные морские пиф-пафы. Проблема только в том, что если выполнять \n  эти пиф-пафы просто так, то мы еще и провернем один из радиаторов и нам придется \n  заново выполнять предыдущий этап. Поэтому немного модифицируем жирный морской пиф-паф так, \n  чтобы все винги и радиаторы остались на своих местах.</p>\n\n  <p><a href=\"rg2://ytplay?time=36:24&link=1KZvwTK-PHg&alg=(Rw’_R)_Lw_(Rw’_R)_Lw’_(Rw’_R)_Lw_(Rw’_R)_Lw’\">Алгоритм:</a>\n  <b>(Rw’ R) Lw (Rw’ R) Lw’ (Rw’ R) Lw (Rw’ R) Lw’</b></p>\n\n  <p>Если не удалось поставить три центра на свои места с первого раза, значит получится\n  со второго, просто повторите алгоритм еще раз.</p>\n  "
+     "summary": "Выберите направление цикла трёх центров или обмен двух пар. Рёбра и оси должны остаться собранными.",
+     "module": "TwistForge",
+     "pyramid": true,
+     "pyrSize": 4,
+     "topic": "centers"
     }
-   ],
-   "source_arrays": {
-    "titles": 3677776,
-    "icons": 3679775,
-    "descriptions": 3681367,
-    "urls": 3686684
-   },
-   "source_order": "Current APK constant arrays; original reference IDs and bytes retained in migration evidence."
+   ]
   },
   {
    "id": "MEGAMINX",
@@ -8231,6 +8246,566 @@
      "module": "TwistForge",
      "pocket": true,
      "pocketArt": "wwwwuuuurrrr"
+    }
+   ]
+  },
+  {
+   "id": "PY_METHODS",
+   "title": "Скоростная сборка",
+   "pyrSize": 3,
+   "pyramid": true,
+   "items": [
+    {
+     "id": "PY_METHODS-0",
+     "index": 0,
+     "title": "V-First · Начальная V",
+     "kind": "article",
+     "summary": "Соберите две соседние кромки основания и ориентируйте оси. Третье место оставьте свободным.",
+     "module": "TwistForge",
+     "pyramid": true,
+     "pyrSize": 3,
+     "topic": "v"
+    },
+    {
+     "id": "PY_METHODS-1",
+     "index": 1,
+     "title": "Интуитивный L4E",
+     "kind": "article",
+     "summary": "Выберите вставку, которая приведёт к знакомому финишу из трёх рёбер.",
+     "module": "TwistForge",
+     "pyramid": true,
+     "pyrSize": 3,
+     "topic": "intuitive"
+    },
+    {
+     "id": "PY_METHODS-2",
+     "index": 2,
+     "title": "Top-First · От вершины",
+     "kind": "article",
+     "summary": "Сравните три способа подготовить вершину. Посмотрите, куда попадает третье ребро в каждом из них.",
+     "module": "TwistForge",
+     "pyramid": true,
+     "pyrSize": 3,
+     "topic": "top"
+    },
+    {
+     "id": "PY_METHODS-3",
+     "index": 3,
+     "title": "One Flip · Перевёрнутое ребро",
+     "kind": "article",
+     "summary": "Подготовьте два ребра вокруг одной оси. Третье занимает своё место в обратной ориентации.",
+     "module": "TwistForge",
+     "pyramid": true,
+     "pyrSize": 3,
+     "topic": "oneflip"
+    },
+    {
+     "id": "PY_METHODS-4",
+     "index": 4,
+     "title": "Oka · Подготовка ребра",
+     "kind": "article",
+     "summary": "Совместите ребро с осью и подготовьте соседнее ребро в другой позиции. Проследите за его перемещением.",
+     "module": "TwistForge",
+     "pyramid": true,
+     "pyrSize": 3,
+     "topic": "oka"
+    },
+    {
+     "id": "PY_METHODS-5",
+     "index": 5,
+     "title": "Ускорения · Инспекция",
+     "kind": "article",
+     "summary": "Сравните четыре основания, оцените первый блок, объедините ходы и попробуйте исполнение без лишнего перехвата.",
+     "module": "TwistForge",
+     "pyramid": true,
+     "pyrSize": 3,
+     "topic": "inspect"
+    }
+   ]
+  },
+  {
+   "id": "PY_L4E",
+   "title": "L4E · Последние четыре ребра",
+   "pyrSize": 3,
+   "pyramid": true,
+   "items": [
+    {
+     "id": "PY_L4E-0",
+     "index": 0,
+     "title": "L4E · 01",
+     "kind": "article",
+     "summary": "Проверьте свободное место в основании и направление трёх верхних рёбер. Повторите по схеме и сравните хваты.",
+     "module": "TwistForge",
+     "pyramid": true,
+     "pyrSize": 3,
+     "topic": "l4e"
+    },
+    {
+     "id": "PY_L4E-1",
+     "index": 1,
+     "title": "L4E · 02",
+     "kind": "article",
+     "summary": "Проверьте свободное место в основании и направление трёх верхних рёбер. Повторите по схеме и сравните хваты.",
+     "module": "TwistForge",
+     "pyramid": true,
+     "pyrSize": 3,
+     "topic": "l4e"
+    },
+    {
+     "id": "PY_L4E-2",
+     "index": 2,
+     "title": "L4E · 03",
+     "kind": "article",
+     "summary": "Проверьте свободное место в основании и направление трёх верхних рёбер. Повторите по схеме и сравните хваты.",
+     "module": "TwistForge",
+     "pyramid": true,
+     "pyrSize": 3,
+     "topic": "l4e"
+    },
+    {
+     "id": "PY_L4E-3",
+     "index": 3,
+     "title": "L4E · 04",
+     "kind": "article",
+     "summary": "Проверьте свободное место в основании и направление трёх верхних рёбер. Повторите по схеме и сравните хваты.",
+     "module": "TwistForge",
+     "pyramid": true,
+     "pyrSize": 3,
+     "topic": "l4e"
+    },
+    {
+     "id": "PY_L4E-4",
+     "index": 4,
+     "title": "L4E · 05",
+     "kind": "article",
+     "summary": "Проверьте свободное место в основании и направление трёх верхних рёбер. Повторите по схеме и сравните хваты.",
+     "module": "TwistForge",
+     "pyramid": true,
+     "pyrSize": 3,
+     "topic": "l4e"
+    },
+    {
+     "id": "PY_L4E-5",
+     "index": 5,
+     "title": "L4E · 06",
+     "kind": "article",
+     "summary": "Проверьте свободное место в основании и направление трёх верхних рёбер. Повторите по схеме и сравните хваты.",
+     "module": "TwistForge",
+     "pyramid": true,
+     "pyrSize": 3,
+     "topic": "l4e"
+    },
+    {
+     "id": "PY_L4E-6",
+     "index": 6,
+     "title": "L4E · 07",
+     "kind": "article",
+     "summary": "Проверьте свободное место в основании и направление трёх верхних рёбер. Повторите по схеме и сравните хваты.",
+     "module": "TwistForge",
+     "pyramid": true,
+     "pyrSize": 3,
+     "topic": "l4e"
+    },
+    {
+     "id": "PY_L4E-7",
+     "index": 7,
+     "title": "L4E · 08",
+     "kind": "article",
+     "summary": "Проверьте свободное место в основании и направление трёх верхних рёбер. Повторите по схеме и сравните хваты.",
+     "module": "TwistForge",
+     "pyramid": true,
+     "pyrSize": 3,
+     "topic": "l4e"
+    },
+    {
+     "id": "PY_L4E-8",
+     "index": 8,
+     "title": "L4E · 09",
+     "kind": "article",
+     "summary": "Проверьте свободное место в основании и направление трёх верхних рёбер. Повторите по схеме и сравните хваты.",
+     "module": "TwistForge",
+     "pyramid": true,
+     "pyrSize": 3,
+     "topic": "l4e"
+    },
+    {
+     "id": "PY_L4E-9",
+     "index": 9,
+     "title": "L4E · 10",
+     "kind": "article",
+     "summary": "Проверьте свободное место в основании и направление трёх верхних рёбер. Повторите по схеме и сравните хваты.",
+     "module": "TwistForge",
+     "pyramid": true,
+     "pyrSize": 3,
+     "topic": "l4e"
+    },
+    {
+     "id": "PY_L4E-10",
+     "index": 10,
+     "title": "L4E · 11",
+     "kind": "article",
+     "summary": "Проверьте свободное место в основании и направление трёх верхних рёбер. Повторите по схеме и сравните хваты.",
+     "module": "TwistForge",
+     "pyramid": true,
+     "pyrSize": 3,
+     "topic": "l4e"
+    },
+    {
+     "id": "PY_L4E-11",
+     "index": 11,
+     "title": "L4E · 12",
+     "kind": "article",
+     "summary": "Проверьте свободное место в основании и направление трёх верхних рёбер. Повторите по схеме и сравните хваты.",
+     "module": "TwistForge",
+     "pyramid": true,
+     "pyrSize": 3,
+     "topic": "l4e"
+    },
+    {
+     "id": "PY_L4E-12",
+     "index": 12,
+     "title": "L4E · 13",
+     "kind": "article",
+     "summary": "Проверьте свободное место в основании и направление трёх верхних рёбер. Повторите по схеме и сравните хваты.",
+     "module": "TwistForge",
+     "pyramid": true,
+     "pyrSize": 3,
+     "topic": "l4e"
+    },
+    {
+     "id": "PY_L4E-13",
+     "index": 13,
+     "title": "L4E · 14",
+     "kind": "article",
+     "summary": "Проверьте свободное место в основании и направление трёх верхних рёбер. Повторите по схеме и сравните хваты.",
+     "module": "TwistForge",
+     "pyramid": true,
+     "pyrSize": 3,
+     "topic": "l4e"
+    },
+    {
+     "id": "PY_L4E-14",
+     "index": 14,
+     "title": "L4E · 15",
+     "kind": "article",
+     "summary": "Проверьте свободное место в основании и направление трёх верхних рёбер. Повторите по схеме и сравните хваты.",
+     "module": "TwistForge",
+     "pyramid": true,
+     "pyrSize": 3,
+     "topic": "l4e"
+    },
+    {
+     "id": "PY_L4E-15",
+     "index": 15,
+     "title": "L4E · 16",
+     "kind": "article",
+     "summary": "Проверьте свободное место в основании и направление трёх верхних рёбер. Повторите по схеме и сравните хваты.",
+     "module": "TwistForge",
+     "pyramid": true,
+     "pyrSize": 3,
+     "topic": "l4e"
+    },
+    {
+     "id": "PY_L4E-16",
+     "index": 16,
+     "title": "L4E · 17",
+     "kind": "article",
+     "summary": "Проверьте свободное место в основании и направление трёх верхних рёбер. Повторите по схеме и сравните хваты.",
+     "module": "TwistForge",
+     "pyramid": true,
+     "pyrSize": 3,
+     "topic": "l4e"
+    },
+    {
+     "id": "PY_L4E-17",
+     "index": 17,
+     "title": "L4E · 18",
+     "kind": "article",
+     "summary": "Проверьте свободное место в основании и направление трёх верхних рёбер. Повторите по схеме и сравните хваты.",
+     "module": "TwistForge",
+     "pyramid": true,
+     "pyrSize": 3,
+     "topic": "l4e"
+    },
+    {
+     "id": "PY_L4E-18",
+     "index": 18,
+     "title": "L4E · 19",
+     "kind": "article",
+     "summary": "Проверьте свободное место в основании и направление трёх верхних рёбер. Повторите по схеме и сравните хваты.",
+     "module": "TwistForge",
+     "pyramid": true,
+     "pyrSize": 3,
+     "topic": "l4e"
+    },
+    {
+     "id": "PY_L4E-19",
+     "index": 19,
+     "title": "L4E · 20",
+     "kind": "article",
+     "summary": "Проверьте свободное место в основании и направление трёх верхних рёбер. Повторите по схеме и сравните хваты.",
+     "module": "TwistForge",
+     "pyramid": true,
+     "pyrSize": 3,
+     "topic": "l4e"
+    },
+    {
+     "id": "PY_L4E-20",
+     "index": 20,
+     "title": "L4E · 21",
+     "kind": "article",
+     "summary": "Проверьте свободное место в основании и направление трёх верхних рёбер. Повторите по схеме и сравните хваты.",
+     "module": "TwistForge",
+     "pyramid": true,
+     "pyrSize": 3,
+     "topic": "l4e"
+    },
+    {
+     "id": "PY_L4E-21",
+     "index": 21,
+     "title": "L4E · 22",
+     "kind": "article",
+     "summary": "Проверьте свободное место в основании и направление трёх верхних рёбер. Повторите по схеме и сравните хваты.",
+     "module": "TwistForge",
+     "pyramid": true,
+     "pyrSize": 3,
+     "topic": "l4e"
+    },
+    {
+     "id": "PY_L4E-22",
+     "index": 22,
+     "title": "L4E · 23",
+     "kind": "article",
+     "summary": "Проверьте свободное место в основании и направление трёх верхних рёбер. Повторите по схеме и сравните хваты.",
+     "module": "TwistForge",
+     "pyramid": true,
+     "pyrSize": 3,
+     "topic": "l4e"
+    },
+    {
+     "id": "PY_L4E-23",
+     "index": 23,
+     "title": "L4E · 24",
+     "kind": "article",
+     "summary": "Проверьте свободное место в основании и направление трёх верхних рёбер. Повторите по схеме и сравните хваты.",
+     "module": "TwistForge",
+     "pyramid": true,
+     "pyrSize": 3,
+     "topic": "l4e"
+    },
+    {
+     "id": "PY_L4E-24",
+     "index": 24,
+     "title": "L4E · 25",
+     "kind": "article",
+     "summary": "Проверьте свободное место в основании и направление трёх верхних рёбер. Повторите по схеме и сравните хваты.",
+     "module": "TwistForge",
+     "pyramid": true,
+     "pyrSize": 3,
+     "topic": "l4e"
+    },
+    {
+     "id": "PY_L4E-25",
+     "index": 25,
+     "title": "L4E · 26",
+     "kind": "article",
+     "summary": "Проверьте свободное место в основании и направление трёх верхних рёбер. Повторите по схеме и сравните хваты.",
+     "module": "TwistForge",
+     "pyramid": true,
+     "pyrSize": 3,
+     "topic": "l4e"
+    },
+    {
+     "id": "PY_L4E-26",
+     "index": 26,
+     "title": "L4E · 27",
+     "kind": "article",
+     "summary": "Проверьте свободное место в основании и направление трёх верхних рёбер. Повторите по схеме и сравните хваты.",
+     "module": "TwistForge",
+     "pyramid": true,
+     "pyrSize": 3,
+     "topic": "l4e"
+    },
+    {
+     "id": "PY_L4E-27",
+     "index": 27,
+     "title": "L4E · 28",
+     "kind": "article",
+     "summary": "Проверьте свободное место в основании и направление трёх верхних рёбер. Повторите по схеме и сравните хваты.",
+     "module": "TwistForge",
+     "pyramid": true,
+     "pyrSize": 3,
+     "topic": "l4e"
+    },
+    {
+     "id": "PY_L4E-28",
+     "index": 28,
+     "title": "L4E · 29",
+     "kind": "article",
+     "summary": "Проверьте свободное место в основании и направление трёх верхних рёбер. Повторите по схеме и сравните хваты.",
+     "module": "TwistForge",
+     "pyramid": true,
+     "pyrSize": 3,
+     "topic": "l4e"
+    },
+    {
+     "id": "PY_L4E-29",
+     "index": 29,
+     "title": "L4E · 30",
+     "kind": "article",
+     "summary": "Проверьте свободное место в основании и направление трёх верхних рёбер. Повторите по схеме и сравните хваты.",
+     "module": "TwistForge",
+     "pyramid": true,
+     "pyrSize": 3,
+     "topic": "l4e"
+    },
+    {
+     "id": "PY_L4E-30",
+     "index": 30,
+     "title": "L4E · 31",
+     "kind": "article",
+     "summary": "Проверьте свободное место в основании и направление трёх верхних рёбер. Повторите по схеме и сравните хваты.",
+     "module": "TwistForge",
+     "pyramid": true,
+     "pyrSize": 3,
+     "topic": "l4e"
+    },
+    {
+     "id": "PY_L4E-31",
+     "index": 31,
+     "title": "L4E · 32",
+     "kind": "article",
+     "summary": "Проверьте свободное место в основании и направление трёх верхних рёбер. Повторите по схеме и сравните хваты.",
+     "module": "TwistForge",
+     "pyramid": true,
+     "pyrSize": 3,
+     "topic": "l4e"
+    },
+    {
+     "id": "PY_L4E-32",
+     "index": 32,
+     "title": "L4E · 33",
+     "kind": "article",
+     "summary": "Проверьте свободное место в основании и направление трёх верхних рёбер. Повторите по схеме и сравните хваты.",
+     "module": "TwistForge",
+     "pyramid": true,
+     "pyrSize": 3,
+     "topic": "l4e"
+    },
+    {
+     "id": "PY_L4E-33",
+     "index": 33,
+     "title": "L4E · 34",
+     "kind": "article",
+     "summary": "Проверьте свободное место в основании и направление трёх верхних рёбер. Повторите по схеме и сравните хваты.",
+     "module": "TwistForge",
+     "pyramid": true,
+     "pyrSize": 3,
+     "topic": "l4e"
+    },
+    {
+     "id": "PY_L4E-34",
+     "index": 34,
+     "title": "L4E · 35",
+     "kind": "article",
+     "summary": "Проверьте свободное место в основании и направление трёх верхних рёбер. Повторите по схеме и сравните хваты.",
+     "module": "TwistForge",
+     "pyramid": true,
+     "pyrSize": 3,
+     "topic": "l4e"
+    }
+   ]
+  },
+  {
+   "id": "PY_MINI",
+   "title": "Пирамидка 2×2",
+   "pyrSize": 2,
+   "pyramid": true,
+   "items": [
+    {
+     "id": "PY_MINI-0",
+     "index": 0,
+     "title": "Поворот вершины",
+     "kind": "article",
+     "summary": "Найдите сторону, на которой маленький треугольник отличается от центрального. Согласуйте все три цвета вершины.",
+     "module": "TwistForge",
+     "pyramid": true,
+     "pyrSize": 2,
+     "topic": "tips"
+    },
+    {
+     "id": "PY_MINI-1",
+     "index": 1,
+     "title": "Четыре независимые вершины",
+     "kind": "article",
+     "summary": "Мысленно отметьте каждое направление и выполните повороты без повторного осмотра задней грани.",
+     "module": "TwistForge",
+     "pyramid": true,
+     "pyrSize": 2,
+     "topic": "mini"
+    }
+   ]
+  },
+  {
+   "id": "PY_BIG",
+   "title": "Большие пирамидки",
+   "pyrSize": 5,
+   "pyramid": true,
+   "items": [
+    {
+     "id": "PY_BIG-0",
+     "index": 0,
+     "title": "Карта слоёв",
+     "kind": "article",
+     "summary": "Найдите слой по расстоянию от вершины. Выберите часть ребра и проследите за ней на модели.",
+     "module": "TwistForge",
+     "pyramid": true,
+     "pyrSize": 5,
+     "topic": "map"
+    },
+    {
+     "id": "PY_BIG-1",
+     "index": 1,
+     "title": "Внешние и внутренние крылья",
+     "kind": "article",
+     "summary": "Различайте крылья по глубине и по тому, какую сторону занимают их цвета.",
+     "module": "TwistForge",
+     "pyramid": true,
+     "pyrSize": 5,
+     "topic": "bigwing"
+    },
+    {
+     "id": "PY_BIG-2",
+     "index": 2,
+     "title": "Центры граней",
+     "kind": "article",
+     "summary": "Разберите перемещение группы внутренних треугольников, не разрушая собранные кромки.",
+     "module": "TwistForge",
+     "pyramid": true,
+     "pyrSize": 5,
+     "topic": "bigcen"
+    },
+    {
+     "id": "PY_BIG-3",
+     "index": 3,
+     "title": "Сборка по группам",
+     "kind": "article",
+     "summary": "Сначала завершите основу, затем восстанавливайте группы деталей по очереди.",
+     "module": "TwistForge",
+     "pyramid": true,
+     "pyrSize": 5,
+     "topic": "groups"
+    },
+    {
+     "id": "PY_BIG-4",
+     "index": 4,
+     "title": "Редукция",
+     "kind": "article",
+     "summary": "Объедините части рёбер. Перед широкими ходами убедитесь, что все элементы каждой кромки согласованы.",
+     "module": "TwistForge",
+     "pyramid": true,
+     "pyrSize": 5,
+     "topic": "reduce"
     }
    ]
   }

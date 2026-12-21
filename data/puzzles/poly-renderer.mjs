@@ -28,9 +28,10 @@ export function createPolyRenderer(container,options={}){
   const doc=container.ownerDocument,win=doc.defaultView,scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(35,1,.1,80),root=new THREE.Group();scene.add(root);
   let puzzle=validatePolyLayout(options.puzzle),quality=options.quality||'auto',appearance=options.appearance||null,imageOverride=null,worldScale=1;
   let state=null,groups=[],locations=[],faceGroups=new Map(),hullMesh=null,cutMeshes=[],disposed=false,interactive=true,contextLost=false,dirty=false,animation=null,animationRaf=0,drawRaf=0;
-  let cameraState={...DEFAULT_CAMERA},theme='atelier',neon=false,bloomEnabled=false,imageSettings=readImageSettings(null),profile=null,adaptive=null;
+  const homeCamera=options.orbitOnly?{theta:.84,phi:1.12,distance:7.45}:DEFAULT_CAMERA;
+  let cameraState={...homeCamera},theme='atelier',neon=false,bloomEnabled=false,imageSettings=readImageSettings(null),profile=null,adaptive=null;
   let composer=null,bloom=null,sharpness=null,output=null,renderPass=null;
-  const palette=options.palette||POLY_PALETTE;
+  const palette=options.palette||(puzzle.kind==='pyramid'?['#1565E8','#F52A32','#00C853','#FFE600']:POLY_PALETTE);
   const mobile=options.mobile??(win.navigator.userAgentData?.mobile||/Android|iPhone|iPad/i.test(win.navigator.userAgent));
   const hints={mobile,deviceMemory:win.navigator.deviceMemory||4,hardwareConcurrency:win.navigator.hardwareConcurrency||4};
   function makeProfile(){return qualityProfile({size:Math.max(2,Math.sqrt(puzzle.facelets.length/6)),quality,...hints,devicePixelRatio:win.devicePixelRatio||1,width:container.clientWidth||640,height:container.clientHeight||640});}
@@ -108,7 +109,7 @@ export function createPolyRenderer(container,options={}){
     return null;
   }
   function project(point){const rect=canvas.getBoundingClientRect();projection.fromArray(point).project(camera);return [rect.left+(projection.x+1)*rect.width/2,rect.top+(1-projection.y)*rect.height/2];}
-  const input=createPolyInput(canvas,{getPuzzle:()=>puzzle,getHit:hit,project,getCamera:()=>cameraState,onOrbit:next=>{Object.assign(cameraState,next);placeCamera();invalidate();},onZoom:distance=>{cameraState.distance=distance;placeCamera();invalidate();},onMove:move=>options.onMove?.(move),onCommand:command=>options.onCommand?.(command),getMoveOptions:()=>options.getMoveOptions?.()||{},keyboardMap:options.keyboardMap,isEnabled:()=>interactive&&!animation&&!contextLost&&!disposed,isKeyboardEnabled:()=>interactive&&!contextLost&&!disposed,onGesture:options.onGesture});
+  const input=createPolyInput(canvas,{getPuzzle:()=>puzzle,getHit:options.orbitOnly?()=>null:hit,project,getCamera:()=>cameraState,onOrbit:next=>{Object.assign(cameraState,next);placeCamera();invalidate();},onZoom:distance=>{cameraState.distance=distance;placeCamera();invalidate();},onMove:move=>options.onMove?.(move),onCommand:command=>options.onCommand?.(command),getMoveOptions:()=>options.getMoveOptions?.()||{},keyboardMap:options.keyboardMap,isEnabled:()=>interactive&&!animation&&!contextLost&&!disposed,isKeyboardEnabled:()=>interactive&&!contextLost&&!disposed,onGesture:options.onGesture});
   function playMove(move,{duration=240,signal}={}){
     if(disposed)return Promise.reject(new DOMException('Disposed','AbortError'));if(animation)return Promise.reject(new Error('Поворот уже выполняется.'));if(contextLost)return Promise.reject(new Error('Контекст WebGL недоступен.'));
     let info;try{info=puzzle.moveInfo(move);}catch(error){return Promise.reject(error);}
@@ -137,8 +138,8 @@ export function createPolyRenderer(container,options={}){
   const resizeObserver=new win.ResizeObserver(resize);resizeObserver.observe(container);const observer=new win.MutationObserver(updateAppearance);observer.observe(doc.documentElement,{attributes:true,attributeFilter:['data-theme','data-model-neon','data-model-image']});
   placeCamera();setPuzzle(puzzle);
   return {
-    canvas,setPuzzle,setState,playMove,animateMove:playMove,resize,
-    setInteractive(value){interactive=Boolean(value);if(!interactive)input.clear();},setEditable(value){this.setInteractive(value);},resetCamera(){input.clear();cameraState={...DEFAULT_CAMERA};placeCamera();invalidate();},
+    canvas,hitTest:hit,setPuzzle,setState,playMove,animateMove:playMove,resize,
+    setInteractive(value){interactive=Boolean(value);if(!interactive)input.clear();},setEditable(value){this.setInteractive(value);},resetCamera(){input.clear();cameraState={...homeCamera};placeCamera();invalidate();},
     setImageSettings(next){imageOverride=normalizeImageSettings(next,imageOverride||imageSettings);updateAppearance();},setAppearance(next){appearance=next;updateAppearance();},
     setQuality(next){quality=next||'auto';profile=makeProfile();adaptive.reset(profile);webgl.setPixelRatio(profile.dpr);build();resizeTargets();updateAppearance();options.onQuality?.({...profile});},
     getVisualState(){return {kind:puzzle.kind,order:puzzle.order,state:state?[...state]:null,theme,neon,bloomEnabled,settings:{...imageSettings},quality:{...profile},...cameraState,animating:Boolean(animation),interactive,contextLost,lights:0,opaqueCaps:!capMaterial.transparent&&capMaterial.opacity===1,denseCaps:groups[0]?.geometry.userData.dense??false,caps:groups.reduce((sum,g)=>sum+g.indices.length,0),facelets:puzzle.facelets.length,hiddenCaps:puzzle.facelets.filter(f=>f.hidden||f.black).length,geometryGroups:groups.length,fillSlabs:cutMeshes.length||1,capTriangles:groups.reduce((sum,g)=>sum+g.geometry.index.count/3*g.indices.length,0),drawCalls:webgl.info.render.calls,triangles:webgl.info.render.triangles,activePointers:input.activePointers};},

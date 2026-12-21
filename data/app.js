@@ -8,7 +8,7 @@
   const icon = (name, cls = '') => `<svg class="${esc(cls)}" aria-hidden="true"><use href="#i-${esc(name)}"/></svg>`;
   const read = (key, fallback) => { try { const value=localStorage.getItem(key); return value === null ? fallback : JSON.parse(value); } catch { return fallback; } };
   const write = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch {} };
-  const APP_VERSION='1.14.0';
+  const APP_VERSION='1.15.0';
   const UPDATE_RELEASE_URL='https://github.com/pro-007-m/twistforge-mobile/releases/latest';
   const updateState={status:'idle',currentVersion:APP_VERSION};
   function refreshUpdateControls(){const label=$('#app-version');if(label)label.textContent='TwistForge · Android '+APP_VERSION;}
@@ -152,6 +152,8 @@
       });
       phases.set(phaseId,normalized);
     });
+    const other=phases.get('MAIN_OTHER');
+    if(other)other.items=other.items.filter(it=>it.id!=='MAIN_OTHER-0');
     const root=phases.get('BIG_MAIN');
     if(root){
       for(const [id,title] of [['BIG_MAIN-2','Кубик 5×5'],['BIG_MAIN-3','Чётные кубы от 6×6']])items.get(id).title=title;
@@ -171,7 +173,7 @@
       const item={...entry,id:String(entry.id ?? `extra-${index}`),index:entry.index ?? index,kind:entry.kind || 'article',phaseId:entry.phaseId || '__EXTRAS__',title:entry.title || `Материал ${index+1}`};
       extraItems.push(item);if(!items.has(item.id))items.set(item.id,item);
     });
-    searchIndex=[...items.values()].filter(item=>!course?.hidden.has(item.id)&&item.id!=='BIG_CUBES-1').map(item=>({item,title:norm(item.title),text:plain(item.summary||item.html),path:(isAboutItem(item)?[{title:'Настройки'},{title:'О программе и авторах'}]:phaseTrail(item.phaseId)).map(p=>p.title).join(' / ')}));
+    searchIndex=[...items.values()].filter(item=>!course?.hidden.has(item.id)&&item.id!=='BIG_CUBES-1'&&item.id!=='MAIN_OTHER-0').map(item=>({item,title:norm(item.title),text:plain(item.summary||item.html),path:(isAboutItem(item)?[{title:'Настройки'},{title:'О программе и авторах'}]:phaseTrail(item.phaseId)).map(p=>p.title).join(' / ')}));
     for(const entry of searchIndex.slice()){
       const it=entry.item;
       if(!it.nxn)continue;
@@ -249,6 +251,12 @@
     return title.replace(/[67]×[67]/g,`${size}×${size}`).replace(/[67]BLD/g,size+'BLD');
   }
   function savedLesson(key) {
+    const pyr=/^pyr:(\d+):([\w-]+)$/.exec(key);
+    if(pyr){
+      const item=items.get(pyr[2]),n=Number(pyr[1]);
+      if(item?.pyramid&&n>=2&&n<=20)return {...item,id:key,baseId:item.id,pyrSize:n,title:'Пирамидка '+n+'×'+n+' · '+item.title};
+      return;
+    }
     const match=/^nxn:([0-9]{1,2}):([\w-]+)$/.exec(key);
     if(!match)return items.get(key);
     const item=items.get(match[2]),size=bigSize(match[1]);
@@ -257,6 +265,11 @@
   }
   function openItem(id) {
     const item=savedLesson(String(id));if(!item){toast('Материал не найден.');return;}
+    if(item.pyramid){
+      const size=item.pyrSize||Number(route?.size)||undefined;
+      navigate(item.target_phase?{type:'phase',id:item.target_phase,size:item.pyrSize}:{type:'item',id:item.baseId||item.id,size});
+      return;
+    }
     if(item.nxn){
       const size=item.size||bigSize(route?.size);
       navigate(item.target_phase?{type:'phase',id:item.target_phase,size}:{type:'item',id:item.baseId||item.id,size});
@@ -278,6 +291,7 @@
   function navIcon(category,index) {
     if(isFavorites(category.target_phase))return 'star';
     if(/Больши/i.test(category.title))return 'layers';
+    if(category.target_phase==='MAIN_PYRAMINX')return 'diamond';
     if(/Скьюб/i.test(category.title))return 'puzzle';
     if(/Модиф|Другие/i.test(category.title))return 'diamond';
     return 'cube';
@@ -320,6 +334,24 @@
   }
   function collectionFooter() {return `<div class="collection-footer"><span class="footer-text">${icon('book')} TwistForge · Библиотека алгоритмов</span><span class="footer-mark">learn. solve. repeat.</span></div>`;}
   function phaseName(phase) {return phases.get(phase.id)?.title || phaseTrail(phase.id).slice(-1)[0]?.title || phase.id;}
+  function renderPyr(phase,item,solver=false){
+    const size=Number(route.size)||item?.pyrSize||phase?.pyrSize||0;
+    const host=document.createElement('section'),controller=new AbortController(),{signal}=controller;
+    host.className='pyr';host.id=solver?'tool-host':'pyr-course';
+    toolDisposer=()=>controller.abort();
+    $('#content').replaceChildren(host);
+    const menu={title:'Пирамидки',route:{type:'phase',id:'MAIN_PYRAMINX'}};
+    const crumbs=solver?[{title:'Тренажеры',route:{type:'tools'}},{title:'Решатель',route:{type:'tool',id:'solver'}},{...menu,route:{type:'tool',id:'solver',kind:'pyramid'}}]:[menu];
+    if(size)crumbs.push({title:'Пирамидка '+size+'×'+size,route:{type:'phase',id:'MAIN_PYRAMINX',size}});
+    if(phase&&phase.id!=='MAIN_PYRAMINX')crumbs.push({title:phase.title,route:{type:'phase',id:phase.id,size}});
+    if(item)crumbs.push({title:item.title});
+    setBreadcrumbs(crumbs);
+    host.textContent='Открываю пирамидки…';
+    import('./pyramid/course.mjs').then(module=>{
+      if(!signal.aborted&&host.isConnected)
+        return module.mount(host,{phase,item,phases,size,signal,solver,icon,esc,toast,copy:copyText,openItem,navigate,favorites,source:route.source,q:route.q,scramble:route.scramble,paint:route.paint});
+    }).catch(error=>{if(!signal.aborted)host.textContent='Не удалось открыть пирамидку. '+error.message;});
+  }
   function renderLargeCourse(phase,item){
     const n=phase.nxn?bigSize(route.size):phase.five?5:4;
     const size=`${n}×${n}`;
@@ -392,6 +424,7 @@
   function renderPhase() {
     const phase=phases.get(route.id);if(!phase){renderMissing();return;}
     const title=phaseName(phase);setBreadcrumbs(phaseTrail(phase.id));
+    if(phase.pyramid)return renderPyr(phase);
     if(phase.id==='BIG_MAIN')return renderBigMenu();
     if(phase.four||phase.five||phase.nxn)return renderLargeCourse(phase);
     if(phase.pocket)return renderPocket(phase);
@@ -561,6 +594,7 @@
   function renderArticle() {
     const item=items.get(route.id);if(!item){renderMissing();return;}
     const trail=isAboutItem(item)?[{title:'Настройки',route:{type:'settings'}}]:phaseTrail(item.phaseId);setBreadcrumbs([...trail,{title:item.title}]);
+    if(item.pyramid)return renderPyr(phases.get(item.target_phase||item.phaseId),item.target_phase?undefined:item);
     if(item.four||item.five||item.nxn)return renderLargeCourse(phases.get(item.target_phase||item.phaseId),item.target_phase?undefined:item);
     if(item.pocket)return renderPocket(phases.get(item.phaseId),item);
     if(item.phaseId==='BLIND')return renderBlindCourse(item);
@@ -711,9 +745,10 @@
       let cancelled=false,dispose=null;toolDisposer=()=>{cancelled=true;dispose?.();};
       const initialSpec=route.kind||route.size?{kind:route.kind||'cube',size:Number(route.size)||3}:route.source==='cfop'?{kind:'cube',size:3}:null;
       const initialState=route.source==='cfop'?read('rg2.cfop.input',null):null;
-      import('./puzzles/tool.mjs').then(module=>{if(!cancelled&&host.isConnected)dispose=module.mount(host,{initialSpec,initialState,lesson:route.source==='nxn'&&initialSpec?.size>=6&&initialSpec.size<=50?{setup:route.scramble,paint:route.paint,method:'reduction'}:((route.source==='four'&&initialSpec?.size===4)||(route.source==='five'&&initialSpec?.size===5))?{setup:route.scramble,method:'reduction'}:route.source?.startsWith('pocket-')&&initialSpec?.size===2?{setup:route.scramble,method:route.source.slice(7)}:null,onOpenSolver:()=>navigate({type:'tool',id:'cfop-solver'})});}).catch(error=>{if(!cancelled)host.textContent='Не удалось открыть головоломку: '+error.message;});
+      import('./puzzles/tool.mjs').then(module=>{if(!cancelled&&host.isConnected)dispose=module.mount(host,{initialSpec,initialState,lesson:route.source==='pyramid'&&initialSpec?.kind==='pyramid'?{setup:route.scramble,paint:route.paint}:route.source==='nxn'&&initialSpec?.size>=6&&initialSpec.size<=50?{setup:route.scramble,paint:route.paint,method:'reduction'}:((route.source==='four'&&initialSpec?.size===4)||(route.source==='five'&&initialSpec?.size===5))?{setup:route.scramble,method:'reduction'}:route.source?.startsWith('pocket-')&&initialSpec?.size===2?{setup:route.scramble,method:route.source.slice(7)}:null,onOpenSolver:(spec,state)=>spec?.kind==='pyramid'?navigate({type:'tool',id:'solver',kind:'pyramid',size:spec.size,paint:state.join('')}):navigate({type:'tool',id:'cfop-solver'})});}).catch(error=>{if(!cancelled)host.textContent='Не удалось открыть головоломку: '+error.message;});
       return;
     }
+    if(tool.id==='solver'&&route.kind==='pyramid')return renderPyr(null,null,true);
     if(tool.id==='solver'){
       const host=document.createElement('div'),controller=new AbortController();
       const {signal}=controller,size=route.size;

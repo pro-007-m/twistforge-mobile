@@ -116,8 +116,8 @@
       const s=100/n;
       for(let y=0;y<n;y++)for(let x=0;x<=y;x++){
         const a=x*s,b=y*s;
-        out+=shape(`M${a} ${b}v${s}h${s}Z`,colours[y%colours.length],2.7);
-        if(x<y)out+=shape(`M${a} ${b}h${s}v${s}Z`,colours[y%colours.length],2.7);
+        out+=shape(`M${a} ${b}v${s}h${s}Z`,colours[y%colours.length],Math.min(2.7,12/n));
+        if(x<y)out+=shape(`M${a} ${b}h${s}v${s}Z`,colours[y%colours.length],Math.min(2.7,12/n));
       }
       return out;
     }
@@ -214,6 +214,11 @@
     });
   }
   function tile(item){
+    if(item.pyramid){
+      const size=item.pyrSize||3;
+      if(item.phaseId==='KEYHOLE'||item.target_phase==='KEYHOLE')return cover('KEYHOLE');
+      return render('pyramid-'+size,()=>pyramid(size));
+    }
     if(item.nxn&&item.size)return cover('SIZE_'+item.size);
     if(item.nxn)return cover(item.phaseId==='BLIND_NXN'||item.target_phase==='BLIND_NXN'?'BLIND_NXN':'BIG_CUBES');
     if(item.five)return cover(item.target_phase||item.phaseId||'BEGIN_5X5');
