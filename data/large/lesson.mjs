@@ -1,4 +1,5 @@
 import {formatAlg,parseAlg,invertAlg,applyAlg} from '../puzzles/core.mjs';
+import {speedDrill} from './speed.mjs';
 
 const names=['Быстрый','Удобный','Баланс'];
 export const grips=['','y',"y'",'y2','x',"x'",'x2','z',"z'",'z2','x y','x y2',"x y'","x' y","x' y2","x' y'",'x2 y',"x2 y'",'z y',"z y'","z' y","z' y'",'z y2',"z' y2"];
@@ -29,6 +30,8 @@ export function lessonPage(kit,host,ctx,lesson){
     if(data.personal)variants.push({name:'Свой',...data.personal});
     const selected=chosen??data.choice??0,variant=variants[selected]||variants[0],setup=caseSetup(item);
     const first=start(setup),preview=join(setup,variant.grip);
+    const drill=speedDrill(size,lesson,item,variant);
+    const wasOpen=$('.tf-speed')?.open;
     const formula=(label,alg,id)=>`<div class="fc-code"><div><small>${label}</small>
       <code>${esc(alg||'Собранный куб')}</code></div>${alg?`<button data-copy="${id}" aria-label="Скопировать · ${label}">${icon('copy')} Копировать</button>`:''}</div>`;
     host.innerHTML=`<div class="fc-top"><button class="back-link" data-up>${icon('back')} ${esc(group[1])}</button>
@@ -43,6 +46,7 @@ export function lessonPage(kit,host,ctx,lesson){
         <div class="fc-column"><section class="fc-page">
         <div class="fc-actions fc-tabs"><button data-mode="guide" aria-pressed="${mode==='guide'}">Разбор</button><button data-mode="stats" aria-pressed="${mode==='stats'}">Мои замеры</button></div>
         <h2>${esc(item.title)}</h2>${kit.recognition?.(lesson,item)||''}<p>${esc(item.recognize)}</p>
+        ${drill.panel}
         <div class="fc-actions fc-variants">${variants.map((v,i)=>`<button data-variant="${i}" aria-pressed="${v===variant}">${data.choice===i?'★ ':''}${esc(v.name)} <span>${parseAlg(v.alg,size).length}</span></button>`).join('')}</div>
         ${item.algorithms.length>1?'<small>Число рядом с вариантом показывает длину записи. Сравните скорость в «Моих замерах».</small>':''}
         ${formula('Смоделировать · белая сверху, зелёная спереди',setup,'setup')}
@@ -69,6 +73,21 @@ export function lessonPage(kit,host,ctx,lesson){
       view=player($('[data-player]'),{state,algorithm,mask,signal,autoplay:setupOnly});
     }
     model(variant.grip,variant.alg);
+    const speed=$('.tf-speed');
+    speed.open=Boolean(wasOpen);
+    const label=drill.to===1?'Проиграть ход':'Связка · ходы '+(drill.from+1)+'–'+drill.to;
+    speed.insertAdjacentHTML('beforeend',`<div class="fc-actions" style="padding:0 16px 14px"><button type="button" class="fc-primary" data-speed-run>${label}</button></div>`);
+    $('[data-speed-run]').onclick=()=>{
+      if(demo||showingGrip){
+        demo=showingGrip=false;
+        model(variant.grip,variant.alg);
+        $('[data-demo]').textContent='Показать установку';
+        if($('[data-feedback]'))$('[data-feedback]').textContent='';
+      }
+      view.seek(drill.from);
+      view.play(drill.to);
+      if(host.clientWidth<820)$('[data-player]').scrollIntoView({block:'center'});
+    };
     $('[data-up]').onclick=()=>topic(lesson.group);
     if($('[data-example]'))$('[data-example]').onclick=()=>topic('example');
     $('[data-prev]').onclick=()=>openItem(list[position-1].id);
@@ -83,8 +102,9 @@ export function lessonPage(kit,host,ctx,lesson){
     $('[data-virtual]').onclick=()=>virtual(preview);
     $('[data-solve]').onclick=()=>solve(method,preview);
     $('[data-pin]').onclick=()=>{const v=readStudy(key);v.choice=v.choice===selected?null:selected;writeStudy(key,v);chosen=selected;render();};
-    let demo=false;
+    let demo=false,showingGrip=false;
     $('[data-demo]').onclick=()=>{
+      showingGrip=false;
       demo=!demo;model(demo?'':variant.grip,demo?setup:variant.alg,demo);
       $('[data-demo]').textContent=demo?'Вернуться к решению':'Показать установку';
     };
@@ -92,7 +112,7 @@ export function lessonPage(kit,host,ctx,lesson){
       timer=bindTimer($('[data-timer]'),key,variant,signal);
       const grip=$('[data-grip]'),alg=$('[data-alg]');
       function showGrip(){
-        model(grip.value,'');demo=false;$('[data-demo]').textContent='Показать установку';
+        model(grip.value,'');demo=false;showingGrip=true;$('[data-demo]').textContent='Показать установку';
         $('[data-feedback]').textContent='Модель показывает стартовый хват. Для возврата нажмите на вариант решения.';
         if(host.clientWidth<780)$('[data-player]').scrollIntoView({block:'center'});
       }

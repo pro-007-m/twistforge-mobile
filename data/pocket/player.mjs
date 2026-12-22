@@ -97,6 +97,7 @@ export function mountPlayer(host,{state,moves='',signal,mask,highlight,labels,on
   let hot=marks(highlight),colors=visibleColors(initial,masked?mask:null);
   const actual=()=>Uint32Array.from(frames[index],i=>initial[i]);
   const stage=$('cube');
+  let stopAt=count;
   function flat(){
     scene?.destroy();scene=null;
     $('view').hidden=true;
@@ -147,6 +148,7 @@ export function mountPlayer(host,{state,moves='',signal,mask,highlight,labels,on
   }
   function seek(target){
     if(disposed||!Number.isFinite(target))return;
+    stopAt=count;
     pause();animated=null;index=clip(Math.round(target),0,count);
     paint();onStep?.(index,actual());
   }
@@ -173,7 +175,7 @@ export function mountPlayer(host,{state,moves='',signal,mask,highlight,labels,on
       return;
     }
     index=a.to;animated=null;
-    if(index===count)playing=false;
+    if(index===stopAt||index===count){playing=false;stopAt=count;}
     paint();onStep?.(index,actual());
     if(!disposed&&playing&&!animated&&index<count)startMotion(index+1);
   }
@@ -189,12 +191,20 @@ export function mountPlayer(host,{state,moves='',signal,mask,highlight,labels,on
   }
   function step(direction){
     if(disposed)return;
+    stopAt=count;
     pause();
     if(animated){
       if(direction===animated.direction){raf=request(tick);return;}
       animated=null;paint();return;
     }
     startMotion(index+direction);
+  }
+  // Frames are indexed by completed moves. Show [start, end), then resume normally.
+  function playRange(start,end){
+    if(disposed||!Number.isInteger(start)||!Number.isInteger(end)||start<0||start>=end||end>count)return;
+    seek(start);
+    stopAt=end;
+    play();
   }
   function resetView(){scene?.resetView();}
   function setHighlight(value){
@@ -230,6 +240,6 @@ export function mountPlayer(host,{state,moves='',signal,mask,highlight,labels,on
   on(doc,'visibilitychange',()=>{if(doc.hidden)pause();});
   signal?.addEventListener('abort',destroy,{once:true});
   updateControls();
-  return {destroy,play,pause,seek,resetView,setHighlight,setMask,
+  return {destroy,play,playRange,pause,seek,resetView,setHighlight,setMask,
     get state(){return actual();},get index(){return index;},get playing(){return playing;}};
 }

@@ -1,3 +1,4 @@
+import {walkPanel} from '../large/speed-extras.mjs';
 import {formatAlg,invertAlg,parseAlg,isSolved} from '../puzzles/core.mjs';
 import {start} from './art.mjs';
 
@@ -22,6 +23,7 @@ export function example(host,ctx){
     <div class="fc-actions"><button data-virtual>Повторить на кубе</button><button data-solve>Открыть в решателе</button></div></section>
     <div class="fc-column"><section class="fc-page"><div class="fc-actions">${stages.map(([title],i)=>`<button data-part="${i}">${i+1} · ${title}</button>`).join('')}</div>
     <h2 data-title></h2><p data-hint></p><code data-formula></code>
+    <div data-speed-stage></div>
     <div class="fc-actions"><button data-playpart class="fc-primary">Проиграть этап</button><button data-forward>Далее →</button></div>
     <p class="fc-callout" data-status></p></section>
     <section class="fc-page"><h2>Смоделировать</h2><code>${esc(scramble)}</code>
@@ -32,6 +34,9 @@ export function example(host,ctx){
     const [title,alg,text]=stages[i],before=start([scramble,...stages.slice(0,i).map(a=>a[1])].join(' '));
     for(const b of host.querySelectorAll('[data-part]'))b.setAttribute('aria-pressed',String(Number(b.dataset.part)===i));
     $('[data-title]').textContent=title;$('[data-hint]').textContent=text;$('[data-formula]').textContent=alg;
+    const speed=$('[data-speed-stage]'),wasOpen=speed.querySelector('details')?.open;
+    speed.innerHTML=walkPanel(5,i);
+    speed.querySelector('details').open=Boolean(wasOpen);
     $('[data-forward]').textContent=i===stages.length-1?'К последним рёбрам →':'Далее · '+stages[i+1][0]+' →';
     $('[data-status]').textContent='Этап '+(i+1)+' из 6 · Ходов в записи · '+parseAlg(alg,5).length;
     view=player($('[data-player]'),{state:before,algorithm:alg,signal,onChange:({index,total,state})=>{

@@ -286,6 +286,26 @@ public final class OfflineSmokeInstrumentation extends Instrumentation {
                 return {pyramid:true,l4e:35,player:true,paint:true,solver:true,master:true,blind:true};
                 """, 105000);
             screenshot("01-pyramid-course");
+            runJs("""
+                const app=window.RG2App,q=s=>document.querySelector(s);
+                const wait=async fn=>{for(let i=0;i<320;i++){if(fn())return;await new Promise(r=>setTimeout(r,60))}throw Error('Speed lesson did not load '+location.hash)};
+                const inspect=async id=>{
+                    app.openItem(id);
+                    await wait(()=>q('details.tf-speed > summary'));
+                    q('details.tf-speed > summary').click();
+                    const d=q('details.tf-speed');
+                    if(!d.open || !d.textContent.includes('Как ускорить') || d.scrollWidth>d.clientWidth+2)throw Error('Speed panel '+id);
+                };
+                for(const id of ['EG1-1','BLIND-14','BEGIN_4X4-0','BEGIN_5X5-0','BIG_CUBES-0'])await inspect(id);
+                await inspect('OLL-0');
+                q('[data-plan=balance]').click();
+                await wait(()=>q('details.tf-speed[open] [data-speed-run]'));
+                q('[data-speed-run]').click();
+                await wait(()=>q('.sf-counter')?.textContent.includes('Связка · 7/11'));
+                q('.tf-speed').scrollIntoView({block:'center',behavior:'instant'});
+                return {speedLessons:true,fragment:true};
+                """, 55000);
+            screenshot("01-speed-lesson");
             if (expectGithubUpdater) {
                 waitFor("GitHub update capability", "RG2Mobile.nativeInfo?.githubUpdates === true", 5000);
                 runJs("RG2App.navigate({type:'settings'});return { opened:true };", 4000);

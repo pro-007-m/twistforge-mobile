@@ -1,3 +1,5 @@
+import {speedPanel} from '../acceleration.mjs';
+import {turnSpeed} from './speed.mjs';
 import {cubeScene} from './cube.mjs';
 import {polyScene} from './poly.mjs';
 import {shapeScene} from './shapes.mjs';
@@ -121,6 +123,7 @@ export function mount(host,{group,title,esc,icon,copyText,image}) {
           </select>
           <button type="button" class="nt-camera">Сбросить вид</button>
         </div>
+        <div class="nt-speed"></div>
       </footer>`;
     host.append(dialog);
     const $=s=>dialog.querySelector(s),canvas=$('canvas'),slider=$('.nt-progress'),play=$('.nt-play'),rate=$('.nt-rate');
@@ -148,6 +151,9 @@ export function mount(host,{group,title,esc,icon,copyText,image}) {
       position=0;pause();touch.clear();
       $('.nt-index').textContent=count(index+1)+' / '+count(items.length);
       $('.nt-copy-main').innerHTML=icon('copy');$('#nt-title').textContent=move;$('.nt-heading p').textContent=description;
+      const expanded=$('.nt-speed details')?.open;
+      $('.nt-speed').innerHTML=speedPanel(...turnSpeed(group.id,move,scene));
+      if(expanded)$('.nt-speed details').open=true;
       view=camera(scene);paint=paintModel(canvas,scene,image);draw();
       if(!reduced.matches)toggle();
     }
@@ -193,7 +199,7 @@ export function mount(host,{group,title,esc,icon,copyText,image}) {
       if(e.key==='Escape'){e.preventDefault();e.stopPropagation();close();return;}
       if(e.altKey||e.ctrlKey||e.metaKey||e.target===rate||e.target===slider)return;
       if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();select(index+(e.key==='ArrowRight'?1:-1));}
-      if(e.code==='Space'&&e.target.tagName!=='BUTTON'){e.preventDefault();toggle();}
+      if(e.code==='Space'&&!e.target.closest('button,summary')){e.preventDefault();toggle();}
       if(e.key==='/')e.stopPropagation();
     },{capture:true});
     dialog.showModal();select(index);size.observe(canvas);

@@ -7,6 +7,7 @@ import {readPersonal,mountPersonal} from './personal.mjs';
 import {plan2,scramble} from './plan.mjs';
 import {mountSolution} from './solution.mjs';
 import {lessonKeys} from '../lessons/keys.mjs';
+import {guideNotes,caseNotes,updateSpeed,transitionRange} from './speed.mjs';
 
 let library;
 async function load(){
@@ -176,6 +177,7 @@ export async function mount(host,ctx){
   const ref=byId.get(demoCases[item.id]);
   body.innerHTML=`<div class="pk-layout"><div class="pk-panel" data-demo></div><div class="pk-panel pk-prose">
     ${paragraphs.map(p=>'<p>'+esc(p)+'</p>').join('')}
+    <div data-pk-speed></div>
     ${notation?`<div class="pk-bar">${[...'RUFLDBxyz'].map(c=>`<button class="pk-btn" data-face="${c}">${c}</button>`).join('')}</div>
     <div class="pk-bar">${['Прямой','Обратный','Двойной'].map((t,i)=>`<button class="pk-btn" data-power="${i}">${t}</button>`).join('')}</div><output></output>`:
     '<button class="pk-btn" data-try>Повторить на виртуальном кубе</button>'}</div></div>`;
@@ -183,6 +185,7 @@ export async function mount(host,ctx){
   function redraw(){
     player?.destroy();
     const m=face+['',"'",'2'][power];
+    updateSpeed($('[data-pk-speed]'),guideNotes(item.id,m));
     player=mountPlayer($('[data-demo]'),{state:ref?turn(home,ref.setup):home,moves:ref?ref.algorithms[0]:notation?m+' '+inverse(m):"y y y y",signal});
     if(notation){
       for(const b of host.querySelectorAll('[data-face]'))b.setAttribute('aria-pressed',String(b.dataset.face===face));
@@ -217,7 +220,8 @@ function showCase(host,row,ctx){
       <div class="pk-note" data-done role="status"></div>
     </div>
     <div class="pk-right">
-      <div class="pk-panel pk-identify"><div data-picture></div><div><h2>Как узнать</h2><p>${esc(bottom+row.hint)}</p></div></div>
+      <div class="pk-panel pk-identify"><div data-picture></div><div><h2>Как узнать</h2><p data-hint></p></div></div>
+      <div data-pk-speed></div>
       <div class="pk-panel pk-stack"><div class="pk-bar"><button class="pk-btn" data-tab="learn">Алгоритмы</button><button class="pk-btn" data-tab="test">Мои замеры</button></div>
       <div class="pk-choices"></div>
       <div data-feedback></div><div data-personal></div></div>
@@ -252,6 +256,19 @@ function showCase(host,row,ctx){
     if(row.basic&& !row.algorithms.includes(row.basic))choices.push({formula:row.basic,index:4});
     selection=choices.some(v=>v.index===index)?index:choices.find(v=>v.index===personal.preferred)?.index??0;
     grip=selected().grip||'';
+    const notes=caseNotes(row,selected().formula,grip);
+    $('[data-hint]').textContent=grip?'Схема повёрнута на '+grip+' для личного алгоритма. Ориентиры даны в разборе для этого хвата.':bottom+row.hint;
+    updateSpeed($('[data-pk-speed]'),notes);
+    const {start,end}=transitionRange(selected().formula);
+    const run=host.ownerDocument.createElement('button');
+    run.type='button';run.className='pk-btn pk-primary';run.dataset.speedRun='';
+    run.textContent='Показать связку · '+(start+1===end?'ход '+end:'ходы '+(start+1)+'–'+end);
+    run.onclick=()=>{
+      if(!$('[data-replay]').hidden)mountDemo();
+      $('[data-player]').scrollIntoView?.({block:'nearest'});
+      player.playRange(start,end);
+    };
+    $('[data-pk-speed] .tf-speed').append(run);
     for(const n of host.querySelectorAll('[data-tab]'))n.setAttribute('aria-pressed',String(n.dataset.tab===mode));
     $('.pk-choices').innerHTML=choices.map(({formula,index,grip})=>`
       <div class="pk-choice"><button data-choice="${index}" aria-pressed="${index===selection}">

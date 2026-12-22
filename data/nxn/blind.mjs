@@ -1,3 +1,4 @@
+import {blindPanel} from '../large/speed-extras.mjs';
 import {makeTopics} from './blind-topics.mjs';
 import {address,analyze,before,checkAnswer,mask,orbits} from './blind-engine.mjs';
 import {FACE_NAMES,formatAlg,solvedState} from '../puzzles/core.mjs';
@@ -66,6 +67,7 @@ export async function mount(host,ctx){
   const header=lesson?`<div class="four-brow">${button('menu','← Вслепую · '+dim)}<span class="four-bcap">Урок ${ordinal(index)} / 09</span></div>
     <h1>${lesson.title}</h1><section class="four-bpanel four-bguide">
     <ol>${lesson.guide.map(s=>`<li>${s}</li>`).join('')}</ol>
+    ${blindPanel(n,index)}
     <p><strong>Попробуйте на примере</strong> ${lesson.task}</p></section>`:
     `<div class="four-brow">${button('hub','← Кубик '+dim)}<span class="four-bcap">${n}BLD · 9 уроков</span></div>
     <h1>Сборка вслепую · ${dim}</h1>

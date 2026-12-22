@@ -1,3 +1,4 @@
+import {blindPanel} from '../large/speed-extras.mjs';
 import {analyze, checkAnswer, address, LABELS} from './blind-engine.mjs';
 import {FACE_NAMES} from '../puzzles/core.mjs';
 import {scrambleState} from '../puzzles/scramble.mjs';
@@ -165,6 +166,7 @@ export async function mount(host,options={}){
     <h1>${lesson.title}</h1>
     <section class="four-bpanel four-bguide">
       <ol>${lesson.guide.map(s=>`<li>${s}</li>`).join('')}</ol>
+      ${blindPanel(5,options.index)}
       <p><strong>Попробуйте на примере</strong> ${lesson.task}</p>
     </section>`:`<div class="four-brow">${button('hub','← Кубик 5×5')}<span class="four-bcap">5BLD · 8 уроков</span></div>
     <h1>Сборка вслепую</h1>

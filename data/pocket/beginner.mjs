@@ -1,5 +1,6 @@
 import {home,turn,checkGoal,inverse,repeated,sune,swap,maskFor} from './engine.mjs';
 import {diagram,mountPlayer} from './player.mjs';
+import {exampleNotes,updateSpeed} from './speed.mjs';
 
 export function exercises(id,records){
   if(id==='BEGIN_2X2-0')return {
@@ -30,12 +31,13 @@ export function mountExamples(host,{id,records,esc,signal}){
       const s=turn(home,r.setup);
       return `<button class="pk-btn" data-example="${i}">${diagram(s,{mask:maskFor(s,lesson.goal),lower:lesson.goal==='layer'})}<span>${esc(r.title)}</span></button>`;
     }).join('')}</div>
-    <div class="pk-example-demo"></div><div class="pk-chunks"></div>
+    <div class="pk-example-demo"></div><div class="pk-chunks"></div><div data-example-speed></div>
     <div class="pk-example-copy"></div><p>${esc(lesson.exit)}</p>`;
   let player;
   const choose=index=>{
     player?.destroy();
     const r=lesson.rows[index],state=turn(home,r.setup);
+    updateSpeed(host.querySelector('[data-example-speed]'),exampleNotes(r,lesson.goal));
     if(!checkGoal(turn(state,r.moves),lesson.goal))throw Error('Проверьте пример.');
     player=mountPlayer(host.querySelector('.pk-example-demo'),{state,moves:r.moves,signal,mask:maskFor(state,lesson.goal)});
     host.querySelectorAll('[data-example]').forEach(btn=>btn.setAttribute('aria-pressed',String(index===+btn.dataset.example)));

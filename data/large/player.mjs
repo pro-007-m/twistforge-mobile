@@ -10,7 +10,7 @@ export function player(n,host,options={}){
   // state for direct jumps, unless a mask must be followed sticker by sticker.
   let end=options.verifiedEnd?.length===initial.length&&(!options.mask||options.mask==='all')
     ?Uint8Array.from(options.verifiedEnd):null;
-  let index=0,all=false,playing=false,task=null,renderer,down;
+  let index=0,all=false,playing=false,task=null,renderer,down,limit=total;
   const root=document.createElement('div');
   root.className='four-view';
   root.innerHTML=`<div class="fv-moves" ${!total||options.hideMoves?'hidden':''}></div>
@@ -104,10 +104,16 @@ export function player(n,host,options={}){
       else await new Promise(resolve=>setTimeout(resolve,duration));
     }catch(error){if(!turn.signal.aborted){pause();draw();}return;}
     if(turn.signal.aborted||signal.aborted)return;
-    task=null;advance(move,dir);if(index===total)playing=false;
+    task=null;advance(move,dir);if(index===total||index===limit)playing=false;
     draw();update();notify();if(loop&&playing)step(1,true);
   }
-  function play(){if(!total||signal.aborted)return;if(index===total)seek(0);pause();playing=true;update();step(1,true);}
+  function play(until=total){
+    if(!total||signal.aborted)return;
+    if(index===total)seek(0);
+    pause();
+    limit=Number.isInteger(until)&&until>index&&until<=total?until:total;
+    playing=true;update();step(1,true);
+  }
   const actions={camera:()=>renderer?.resetCamera(),colors:()=>{pause();all=!all;button('colors').setAttribute('aria-pressed',String(all));draw();},
     reset:()=>seek(0),prev:()=>{pause();step(-1);},next:()=>{pause();step(1);},play:()=>playing?pause():play()};
   root.addEventListener('click',e=>{

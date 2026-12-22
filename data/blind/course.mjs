@@ -1,3 +1,5 @@
+import {speedPanel} from '../acceleration.mjs';
+import {blindSpeed} from './speed.mjs';
 import {order,lessons,sections,checks} from './syllabus.mjs';
 import {solveBlind} from './core.mjs';
 import {CHECHNEV_LETTERS} from './words.mjs';
@@ -118,6 +120,7 @@ export async function mountCourse(host,{signal,azbuka,icon,esc,toast,copy,openIt
     <h1 class="page-title">${esc(title)}</h1>
     <p class="bc-description">${esc(body)}</p>
     <aside class="bc-tip">${esc(tip)} ${settings.voice?btn('Прослушать','listen'):''}</aside>
+    ${speedPanel(...blindSpeed[id])}
     <div class="bc-practice"></div>
     <div class="bc-row bc-between bc-bottom">${index?btn('← Назад','back'):btn('Все уроки','home')}
      ${btn(done.has(id)?'✓ Урок пройден':'Отметить пройденным','done')}

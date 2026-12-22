@@ -1,5 +1,7 @@
 import {home,turn,grips,maskFor,checkPersonal,normalize} from './engine.mjs';
 import {diagram,mountPlayer} from './player.mjs';
+import {caseNotes} from './speed.mjs';
+import {speedPanel} from '../acceleration.mjs';
 
 const TOPICS=[
   ['P2_ORT_OLL','Ortega · OLL'],['P2_PBL','Ortega · PBL'],
@@ -150,6 +152,7 @@ export function mountTraining(host,{signal,records,tab='recognition',openItem,to
         <p>${esc(item.hint||'')}</p>
         <p>Решение из исходного хвата</p><code>${esc(item.algorithms[0])}</code>
       </div>
+      ${speedPanel(...caseNotes(item))}
       <div class="p2t-row">${button('next','Дальше','data-main')}${button('retry','Повторить')}${button('lesson','К уроку')}</div>`;
     }
     if(timer)return `<h3>${esc(item.title)}</h3>

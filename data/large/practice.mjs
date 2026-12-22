@@ -1,4 +1,5 @@
 import {applyAlg} from '../puzzles/core.mjs';
+import {speedDrill} from './speed.mjs';
 export function practice(kit,host,ctx){
   const {size,lessons,caseSetup,start,masked,bindTimer,readStudy,writeStudy}=kit;
   const dimension=`${size}×${size}`;
@@ -23,7 +24,8 @@ export function practice(kit,host,ctx){
     <div class="fc-pair"><section class="fc-page"><div data-player></div></section>
     <section class="fc-page fc-drill">${quiz?`<h2>Какой случай показан?</h2>${kit.recognition?.(l,c)||''}<p data-score>Верно · ${score.hits||0} из ${score.total||0}</p><div data-answers></div>`:
     `<h2>${esc(c.title)}</h2><small>Смоделировать</small><code>${esc(position||'Собранный куб')}</code><div data-timer></div>`}
-    <div data-answer ${quiz?'hidden':''}><p>${esc(c.recognize)}</p><code>${esc(quiz?c.algorithms[0]:variant.alg)}</code></div>
+    <div data-answer ${quiz?'hidden':''}><p>${esc(c.recognize)}</p><code>${esc(quiz?c.algorithms[0]:variant.alg)}</code>
+      ${speedDrill(size,l,c,quiz?{alg:c.algorithms[0]}:variant).panel}</div>
     <div class="fc-actions"><button data-more class="fc-primary">Следующий случай</button><button data-lesson>В урок</button><button data-virtual>На кубе</button></div>
     </section></div>`;
     $('[data-up]').onclick=hub;

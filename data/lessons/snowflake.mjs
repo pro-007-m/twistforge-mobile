@@ -6,6 +6,8 @@ import { lessonPlans, diagram, recognition, preparation } from './oll.mjs';
 import { lessonKeys } from './keys.mjs';
 import { attachPractice, defaultChoice } from './practice.mjs';
 import { planKey } from './personal.mjs';
+import { speedPanel } from '../acceleration.mjs';
+import { caseSpeed } from './cases-speed.mjs';
 
 const paths = {
   personal: 'M4 16 16 4a2.8 2.8 0 0 1 4 4L8 20l-5 1zM14 6l4 4M4 16l4 4',
@@ -45,16 +47,17 @@ const cues = {
   F2: 'Передняя грань на 180°', R2: 'Правая грань на 180°', U2: 'Верхняя грань на 180°'
 };
 
-function groupsOf(plan, button = false) {
+function groupsOf(plan, drill = null) {
   let index = 0;
   return plan.groups.map(size => {
     const moves = plan.moves.slice(index, index + size).map(move => {
       index++;
-      if (!button) return marks(move);
-      return `<button type="button" data-jump="${index}" title="Показать ход ${index} · ${marks(move)}"
+      if (!drill) return marks(move);
+      const inDrill=index>drill.start&&index<=drill.end;
+      return `<button type="button" data-jump="${index}"${inDrill?' data-speed-move':''} title="Показать ход ${index} · ${marks(move)}"
         aria-label="Ход ${index} из ${plan.moves.length}, ${marks(move)}">${marks(move)}</button>`;
     });
-    return `<span>${moves.join(button ? '' : ' ')}</span>`;
+    return `<span>${moves.join(drill ? '' : ' ')}</span>`;
   }).join(' ');
 }
 
@@ -143,14 +146,32 @@ export async function mount(host, { icon, toast, signal, lesson, navigate=()=>{}
     $('.sf-camera').hidden = true;
   }
   const play = $('[data-action="play"]'), steps = $('.sf-steps');
-  let plan, selected, position, animation, continuous = false;
+  let plan, selected, position, animation, drill, pausedEnd, continuous = false;
+
+  function showDrill() {
+    const previous=$('.tf-speed');
+    const expanded=previous?.open;
+    previous?.remove();
+    drill=caseSpeed(lesson,plan);
+    $('.oll-setup').insertAdjacentHTML('afterend',speedPanel(drill.how,drill.tip,drill.check));
+    const panel=$('.tf-speed');
+    panel.open=Boolean(expanded);
+    const button=host.ownerDocument.createElement('button');
+    button.type='button';
+    button.dataset.speedRun='';
+    const range=drill.end===drill.start+1?'ход '+drill.end:'ходы '+(drill.start+1)+'–'+drill.end;
+    button.textContent='Показать связку · '+range;
+    panel.append(button);
+  }
 
   function display(turn = null) {
     workshop?.show(position);
     const size = plan.moves.length, done = position === size && !turn;
     const target = turn?.number ?? (done ? size : position + 1);
     const move = turn?.move ?? plan.moves[target - 1];
-    $('.sf-counter').textContent = done ? 'Готово · ' + size + '/' + size : `${plan===setup?'Подготовка':'Ход'} ${target} из ${size}`;
+    $('.sf-counter').textContent = done ? 'Готово · ' + size + '/' + size :
+      !turn && pausedEnd === position ? `Связка · ${position}/${size}` :
+        `${plan===setup?'Подготовка':'Ход'} ${target} из ${size}`;
     $('progress').value = position / size;
     $('.sf-cue strong').textContent = done ? '✓' : marks(move);
     $('.sf-cue span').textContent = done
@@ -186,8 +207,9 @@ export async function mount(host, { icon, toast, signal, lesson, navigate=()=>{}
   }
 
   const drawFrame=()=>renderer.setState(lessonViewState(plan.frames[position],lesson));
-  function seek(index) {
+  function seek(index, pauseUntil = null) {
     cancel();
+    pausedEnd = pauseUntil;
     position = index;
     drawFrame();
     display();
@@ -199,6 +221,7 @@ export async function mount(host, { icon, toast, signal, lesson, navigate=()=>{}
     if(plan!==setup)selected=next;
     const preparing=plan===setup;
     workshop?.select(plan);
+    showDrill();
     title.querySelector('.oll-grip').innerHTML=diagram(plan.view?.pattern??lesson.pattern);
     title.querySelector('.sf-recognition').textContent=plan.view ?
       'Жёлтый сверху. '+plan.view.instruction+(coll?' '+plan.view.pattern.description:'') : recognition(lesson);
@@ -213,14 +236,15 @@ export async function mount(host, { icon, toast, signal, lesson, navigate=()=>{}
       pair?'Жёлтый сверху, синий спереди. Начни с собранных первых двух слоёв. Верхний слой можно не собирать.':
       'Начни с собранного куба. Для повторов достаточно жёлтого верха и двух собранных слоёв. PLL можно пропустить.') : plan.grip;
     $('.sf-copy').dataset.copyAlgorithm = plan.moves.join(' ');
-    steps.innerHTML = groupsOf(plan,true);
+    steps.innerHTML = groupsOf(plan,drill);
     renderer.resetCamera();
     seek(0);
   }
 
-  async function run(direction, auto = false) {
+  async function run(direction, auto = false, stopAt=null) {
     cancel();
     if (auto && position === plan.moves.length) seek(0);
+    pausedEnd = stopAt;
     const job = animation = new AbortController();
     continuous = auto;
     try {
@@ -238,7 +262,7 @@ export async function mount(host, { icon, toast, signal, lesson, navigate=()=>{}
         if (job.signal.aborted) return;
         position = next;
         drawFrame();
-      } while (continuous && position < plan.moves.length);
+      } while (continuous && position < (stopAt ?? plan.moves.length));
     } catch (error) {
       if (!job.signal.aborted) {
         drawFrame();
@@ -253,7 +277,11 @@ export async function mount(host, { icon, toast, signal, lesson, navigate=()=>{}
   host.addEventListener('click', event => {
     const button = event.target.closest('button');
     if (!button) return;
-    if (button.dataset.plan) {
+    if (button.hasAttribute('data-speed-run')) {
+      seek(drill.start);
+      $('.sf-viewport').scrollIntoView?.({block:'nearest'});
+      run(1,true,drill.end);
+    } else if (button.dataset.plan) {
       if (button.dataset.plan !== plan.key) select(plans.find(item => item.key === button.dataset.plan));
     } else if (button.dataset.jump) {
       seek(Number(button.dataset.jump) - 1);
@@ -267,7 +295,10 @@ export async function mount(host, { icon, toast, signal, lesson, navigate=()=>{}
       case 'restart': seek(0); renderer.resetCamera(); break;
       case 'previous': run(-1); break;
       case 'next': run(1); break;
-      case 'play': if (continuous) seek(position); else run(1,true); break;
+      case 'play':
+        if (continuous) seek(position,pausedEnd);
+        else run(1,true,pausedEnd>position?pausedEnd:null);
+        break;
     }
   },{signal});
   $('.sf-viewport').addEventListener('dblclick',()=>renderer.resetCamera(),{signal});

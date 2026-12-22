@@ -1,3 +1,4 @@
+import {walkPanel,depthPanel} from '../large/speed-extras.mjs';
 import {formatAlg,invertAlg,parseAlg,isSolved} from '../puzzles/core.mjs';
 import {start} from '../large/art.mjs';
 
@@ -26,6 +27,7 @@ export function example(host,ctx){
     <div class="fc-actions"><button data-virtual>Повторить на кубе</button><button data-solve>Открыть в решателе</button></div></section>
     <div class="fc-column"><section class="fc-page"><div class="fc-actions">${stages.map(([title],i)=>`<button data-part="${i}">${i+1} · ${title}</button>`).join('')}</div>
     <h2 data-title></h2><p data-hint></p><code data-formula></code>
+    <div data-speed-stage></div>
     <div class="fc-actions"><button data-playpart class="fc-primary">Проиграть этап</button><button data-forward>Далее →</button></div>
     <p class="fc-callout" data-status></p></section>
     <section class="fc-page"><h2>Смоделировать</h2><code>${esc(scramble)}</code>
@@ -36,6 +38,9 @@ export function example(host,ctx){
     const [title,alg,text]=stages[i],before=start(n,[scramble,...stages.slice(0,i).map(a=>a[1])].join(' '));
     for(const b of host.querySelectorAll('[data-part]'))b.setAttribute('aria-pressed',String(Number(b.dataset.part)===i));
     $('[data-title]').textContent=title;$('[data-hint]').textContent=text;$('[data-formula]').textContent=alg;
+    const speed=$('[data-speed-stage]'),wasOpen=speed.querySelector('details')?.open;
+    speed.innerHTML=walkPanel(n,i);
+    speed.querySelector('details').open=Boolean(wasOpen);
     $('[data-forward]').textContent=i===stages.length-1?'К последним рёбрам →':'Далее · '+stages[i+1][0]+' →';
     $('[data-status]').textContent='Этап '+(i+1)+' из 6 · Ходов в записи · '+parseAlg(alg,n).length;
     view=player($('[data-player]'),{state:before,algorithm:alg,signal,onChange:({index,total,state})=>{
@@ -63,6 +68,7 @@ export function layers(host,{size:n,icon,player,signal,hub,topic,virtual}){
   <div class="nx-row" aria-label="Верхняя строка передней грани"></div>
   <p class="nx-legend"><span>Выбранная пара</span>${n%2?'<span>Середина</span>':''}</p>
   <p data-legend></p><code data-code></code><p data-directions></p>
+  <div data-speed-depth></div>
   <div class="fc-actions"><button data-back>← Ближе</button><button data-next>Глубже →</button><button data-edges>Сборка рёбер</button></div></section></div>`;
   let view;
   const slider=$('input[data-depth]');
@@ -74,6 +80,9 @@ export function layers(host,{size:n,icon,player,signal,hub,topic,virtual}){
     $('[data-legend]').textContent=`Считая вместе с углами, найдите позиции ${d} и ${n+1-d} слева. ${n%2?'Средняя деталь в позиции '+(limit+1)+' служит ориентиром.':'У ребра нет средней детали.'}`;
     const alg=`${slice} ${slice}' ${wide} ${wide}'`;
     $('[data-code]').textContent=alg;
+    const speed=$('[data-speed-depth]'),wasOpen=speed.querySelector('details')?.open;
+    speed.innerHTML=depthPanel(n,d,wide);
+    speed.querySelector('details').open=Boolean(wasOpen);
     $('[data-directions]').textContent=`${slice} поворачивает только слой № ${d} справа. Верните его обратно. Сравните с ${wide} — вместе движутся все слои с первого по ${d}-й.`;
     $('[data-back]').disabled=d===2;$('[data-next]').disabled=d===limit;
     $('[data-virtual]').onclick=()=>virtual(slice);

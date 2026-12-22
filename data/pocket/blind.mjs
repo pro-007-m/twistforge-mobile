@@ -3,6 +3,8 @@ import {scrambleState} from '../puzzles/scramble.mjs';
 import {mnemonic, read, DICT, SINGLE} from '../blind/memo.mjs';
 import {createBlindEngine} from './blind-engine.mjs';
 import {mountPlayer} from './player.mjs';
+import {blindNotes} from './speed.mjs';
+import {speedPanel} from '../acceleration.mjs';
 
 const SETTINGS='rg2.pocket.blind.setups.v1', STATS='rg2.pocket.blind.stats.v1';
 const TABS={intro:'Хват и азбука',setups:'Установки',trace:'Разбор',recall:'По памяти'};
@@ -58,6 +60,9 @@ export function mountBlind(host,{signal,trainerData,tab:initialTab,copy,toast}={
     else if(tab==='setups')setups(page);
     else if(tab==='trace')trace(page);
     else recall(page);
+    if(tab!=='recall'||status!=='answer'){
+      page.insertAdjacentHTML('beforebegin',speedPanel(...blindNotes(tab,engine.recipes.get(target))));
+    }
   }
   function navigate(next){
     tab=next;

@@ -46,6 +46,9 @@
 .pk-start span,.pk-start strong{display:block;font-size:14px}
 .pk-layout{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:start}
 .pk-left,.pk-right,.pk-stack,.pk-prose,.pk-choices,.pk-walk{display:grid;gap:14px}
+.pk-course [data-pk-speed]{min-width:0}
+.pk-course [data-pk-speed] .tf-speed{margin:0}
+.pk-course .tf-speed [data-speed-run]{margin:0 16px 14px;min-height:44px;max-width:calc(100% - 32px);white-space:normal}
 .pk-left{position:sticky;top:10px;align-self:start}
 .pk-panel{padding:clamp(14px,1.65cqw,22px)}
 .pk-extra{margin-bottom:14px}
