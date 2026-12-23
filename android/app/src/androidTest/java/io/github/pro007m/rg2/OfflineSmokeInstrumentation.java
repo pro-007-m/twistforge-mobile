@@ -306,6 +306,22 @@ public final class OfflineSmokeInstrumentation extends Instrumentation {
                 return {speedLessons:true,fragment:true};
                 """, 55000);
             screenshot("01-speed-lesson");
+            runJs("""
+                const app=window.RG2App,q=s=>document.querySelector(s);
+                const wait=async fn=>{for(let i=0;i<350;i++){if(fn())return;await new Promise(r=>setTimeout(r,60))}throw Error('Dodeca lesson did not load '+location.hash)};
+                app.navigate({type:'phase',id:'MAIN_DODECA'});
+                await wait(()=>q('.dd-hero'));
+                q('.dd-choice[data-dd="size:3"]').click();
+                await wait(()=>q('[data-dd="open:MEGAMINX-3"]'));
+                q('[data-dd="open:MEGAMINX-3"]').click();
+                await wait(()=>q('.ddv-stage'));
+                q('[data-dd="drill"]').click();
+                await wait(()=>q('.ddv-count')?.textContent.startsWith('5 /'));
+                if(q('#content').scrollWidth>q('#content').clientWidth+2)throw Error('Dodeca overflow');
+                q('.ddv-stage').scrollIntoView({block:'center',behavior:'instant'});
+                return {dodeca:true};
+                """, 55000);
+            screenshot("01-dodeca-lesson");
             if (expectGithubUpdater) {
                 waitFor("GitHub update capability", "RG2Mobile.nativeInfo?.githubUpdates === true", 5000);
                 runJs("RG2App.navigate({type:'settings'});return { opened:true };", 4000);
@@ -386,8 +402,8 @@ public final class OfflineSmokeInstrumentation extends Instrumentation {
                 const a=RG2App,c=a.catalog;
                 const pairs=c.phases.some(p=>p.id==='F2L_CASES');
                 const coll=c.phases.some(p=>p.id==='COLL_CASES');
-                const phaseCount=75+Number(pairs)+Number(coll);
-                const itemCount=797+(pairs?42:0)+(coll?40:0);
+                const phaseCount=85+Number(pairs)+Number(coll);
+                const itemCount=841+(pairs?42:0)+(coll?40:0);
                 if(c.phases.length!==phaseCount||a.items.size!==itemCount)throw Error('catalog counts '+c.phases.length+'/'+a.items.size);
                 const checked=[];
                 for(const asset of sample){

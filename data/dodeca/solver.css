@@ -1,0 +1,88 @@
+.dd-solver {
+  --dds-secondary:color-mix(in srgb,var(--ink) 32%,var(--muted));
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:16px;
+  max-width:1240px;
+  margin:0 auto 44px;
+  container:dds / inline-size;
+  line-height:1.55;
+}
+.dd-solver [hidden] {display:none!important}
+.dd-solver :is(h1,h2,p,label,.eyebrow) {margin:0}
+.dd-solver h1 {font:600 clamp(26px,4vw,40px)/1.18 var(--heading-font);margin-top:7px}
+.dd-solver h2 {font:600 23px/1.26 var(--heading-font)}
+.dd-solver p {font-size:14px;color:var(--dds-secondary);overflow-wrap:anywhere}
+.dd-solver .dds-error {color:color-mix(in srgb,var(--ink) 25%,#ef5736)}
+.dd-solver .dds-card {
+  min-width:0;
+  background:var(--surface);
+  border:1px solid var(--line);
+  padding:clamp(13px,2.4cqw,22px);
+  border-radius:17px;
+}
+.dd-solver :is(.dds-card:not(details),[data-dds=plan],[data-dds=intro],[data-dds=history]) {
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:12px;
+}
+.dd-solver .dds-row {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+  min-width:0;
+}
+.dd-solver .dds-nav {justify-content:space-between}
+.dd-solver .dds-layout {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:16px}
+.dd-solver label {display:block;font-weight:600}
+.dd-solver :is(button[data-dds],select[data-dds],textarea[data-dds]){
+  color:var(--ink);
+  line-height:1.4;
+  font-family:inherit;
+  font-weight:500;
+  font-size:14px;
+  max-width:100%;
+  min-width:0;
+  min-height:42px;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:9px 13px;
+  cursor:pointer;
+  touch-action:manipulation;
+}
+.dd-solver :is(select[data-dds],textarea[data-dds]){font-size:16px;background:var(--bg)}
+.dd-solver textarea[data-dds]{font-family:ui-monospace,Consolas,monospace;cursor:text;resize:vertical;min-height:74px}
+.dd-solver :is(button,select,textarea,summary):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.dd-solver button[data-dds]:disabled{opacity:.55;cursor:default}
+.dd-solver button[data-dds]:not(:disabled):hover{border-color:var(--accent)}
+.dd-solver .dds-nav button{background:none;color:var(--accent);border:0;padding:4px 0}
+.dd-solver .dds-nav button:hover{text-decoration:underline}
+.dd-solver button.dds-primary{color:var(--accent-contrast);background:var(--accent);border-color:var(--accent);font-weight:600}
+.dd-solver button.dds-primary:not(:disabled):hover{filter:brightness(1.09)}
+.dd-solver [data-dds=solve]{margin-left:auto}
+.dd-solver .dds-history button[aria-pressed=true]{color:var(--accent);border-color:var(--accent);background:var(--soft)}
+.dd-solver .dds-letter{display:inline-flex;align-items:center;gap:6px;justify-content:center;line-height:1.35}
+.dd-solver .dds-letter i {width:14px;height:14px;box-shadow:0 0 0 1px #8887;border-radius:4px}
+.dd-solver :is(.dds-faces,.dds-guide){display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
+.dd-solver .dds-guide {grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.dd-solver .dds-faces button{padding:10px 4px;display:grid;place-items:center}
+.dd-solver .dds-info{justify-content:space-between}
+.dd-solver .dds-info p{flex:1 1 200px}
+.dd-solver .dds-info:has(p:empty):has([hidden]){display:none}
+.dd-solver :is(.dds-history,.dds-keys) summary{cursor:pointer;font-weight:600;color:var(--accent);font-size:15px}
+.dd-solver :is(.dds-history,.dds-keys)>*:not(summary){margin-top:12px}
+.dd-solver .dds-history [data-dds^=stage-]{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left}
+.dd-solver .dds-formula{background:var(--bg);border:1px solid var(--line);border-radius:11px;padding:12px;font:600 16px/1.7 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+.dd-solver .dds-badge{border-radius:6px;padding:4px 8px;color:var(--accent);background:var(--soft);font-size:13px;font-weight:600}
+@container dds (max-width:800px){
+  .dd-solver .dds-layout{grid-template-columns:minmax(0,1fr);gap:12px}
+  .dd-solver .dds-layout:has([data-dds=plan]:not([hidden])) .dds-side{grid-row:1}
+}
+@container dds (max-width:510px){
+  .dd-solver [data-dds=solve]{width:100%}
+  .dd-solver :is(.dds-faces,.dds-guide){grid-template-columns:repeat(4,minmax(0,1fr))}
+  .dd-solver :is(.dds-info,.dds-editor,.dds-side,.dds-preview) .dds-row button[data-dds]{flex:1 1 auto;padding-inline:9px}
+  .dd-solver select[data-dds]{flex:auto}
+}

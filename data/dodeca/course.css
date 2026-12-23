@@ -1,0 +1,116 @@
+/* Shared shell, including the puzzle selector on the cube and pyramid screens. */
+.py-switch{max-width:100%;flex-wrap:wrap}
+.py-switch button{font-family:inherit;font-weight:600;white-space:normal}
+@media(max-width:600px){
+  .py-switch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;gap:2px}
+  .py-switch button{min-width:0;font-size:clamp(11px,3.35vw,15px);padding:9px 2px;letter-spacing:-.25px}
+}
+.dd-course{--dd-copy:color-mix(in srgb,var(--ink) 80%,var(--surface));container:dd / inline-size;max-width:1440px;margin:auto;color:var(--ink);font:400 15px/1.53 "Segoe UI",system-ui,sans-serif;overflow-wrap:anywhere;min-width:0}
+.dd-course [hidden]{display:none!important}
+.dd-course :where(button,select){cursor:pointer}
+.dd-course button:disabled{cursor:default}
+.dd-course :where(input,select,button):focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.dd-course :is(.dd-hero,.dd-heading) h1{font:650 clamp(29px,4.35cqw,52px)/1.12 var(--heading-font);letter-spacing:-.028em;margin:10px 0}
+.dd-course :where(h2){font:650 23px/1.3 var(--heading-font);margin:28px 0 14px}
+.dd-course :where(h3){font-size:17px;margin:0 0 8px;line-height:1.28}
+.dd-course :where(p){margin:7px 0;color:var(--dd-copy)}
+.dd-course :is(.dd-heading,.dd-hero) p{max-width:66ch;font-size:clamp(15px,1.56cqw,18px)}
+.dd-course :where(.eyebrow,.dd-choice small){display:block;font:650 12px/1.4 "Segoe UI",system-ui,sans-serif;color:var(--accent);letter-spacing:.11em;text-transform:uppercase}
+.dd-hero,.dd-line,.dd-actions,.dd-choice,.dd-setup{display:flex;align-items:center;gap:12px}
+.dd-hero,.dd-line{justify-content:space-between}
+.dd-heading,.dd-line,.dd-hero,.dd-pick,.dd-setup,.dd-course>.dd-actions{margin-bottom:18px}
+.dd-hero{position:relative;overflow:hidden;padding:clamp(20px,3.4cqw,44px);border:1px solid var(--line);border-radius:22px;background:radial-gradient(ellipse at 92% 20%,var(--strong-soft),transparent 58%),var(--surface)}
+.dd-art{display:block;flex:none;width:clamp(74px,8cqw,102px)}
+.dd-art svg{display:block;width:100%;height:auto;filter:drop-shadow(0 6px 6px #10162a20)}
+.dd-hero>.dd-art{width:clamp(124px,20cqw,225px);margin-inline:3%;transform:rotate(8deg)}
+.dd-hero>.dd-art svg{filter:drop-shadow(0 17px 16px #10162a35)}
+.dd-actions{flex-wrap:wrap;gap:8px;margin-top:12px}
+.dd-hero .dd-actions{margin-top:20px}
+.dd-btn,.dd-course .dd-line select,.dd-course :is(.dd-side,.dd-question) input{
+ border-radius:10px;border:1px solid var(--line);color:var(--ink);background:var(--surface);
+ padding:10px 14px;font:600 14px/1.35 "Segoe UI",system-ui,sans-serif;min-height:44px;max-width:100%}
+.dd-course .dd-btn:is(.dd-primary,[aria-pressed=true]){background:var(--accent);border-color:var(--accent);color:var(--accent-contrast)}
+.dd-line label{font-size:14px;color:var(--dd-copy)}
+.dd-line select{margin-left:6px}
+.dd-course .dd-btn:disabled{opacity:.55}
+.dd-course .dd-btn:hover:not(:disabled),.dd-choice:hover,.dd-variant:hover{border-color:var(--accent)}
+.dd-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.dd-tile,.dd-line{position:relative;min-width:0}
+.dd-line .card-favorite{position:static;flex:none}
+.dd-line .back-link,.dd-course>.back-link{margin-block:0;min-height:42px}
+.dd-choice,.dd-panel,.dd-variant{width:100%;background:var(--surface);border:1px solid var(--line);border-radius:16px;text-align:left;color:var(--ink);padding:clamp(16px,2cqw,24px);min-width:0}
+.dd-choice{height:100%;gap:clamp(14px,2cqw,24px);font:inherit;transition:border-color .15s,background .15s}
+.dd-choice:hover{background:color-mix(in srgb,var(--soft) 38%,var(--surface))}
+.dd-choice>svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;flex:none;margin-left:auto;color:var(--muted)}
+.dd-choice strong{display:block;font:650 clamp(17px,2cqw,22px)/1.22 var(--heading-font);letter-spacing:-.012em;margin:6px 0}
+.dd-choice>span>span{display:block;color:var(--dd-copy);font-size:14px}
+.dd-tile .dd-choice{padding-right:44px}
+.dd-tile .card-favorite{position:absolute;top:8px;right:8px}
+.dd-sizes{display:grid;grid-template-columns:repeat(auto-fit,minmax(80px,1fr));gap:7px;margin-top:10px}
+.dd-sizes .dd-btn{padding-inline:7px}
+.dd-setup{flex-wrap:wrap;gap:14px;padding-block:15px}
+.dd-setup p{margin:0;font-size:14px}
+.dd-setup>div{flex:1 1 175px}
+.dd-course :is(.dd-variant,.dd-setup,.dd-question) code,.dd-course :is(.dd-side,.dd-question) input{display:block;font:550 16px/1.6 Consolas,monospace;overflow-wrap:anywhere;color:var(--ink)}
+.dd-setup code{flex:2 1 230px}
+.dd-lesson{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);align-items:start;gap:18px}
+.dd-lesson>*{min-width:0}
+.dd-stage{scroll-margin:90px}
+@media(min-height:780px){@container dd (min-width:850px){.dd-stage{position:sticky;top:94px}}}
+.dd-side{display:grid;gap:12px;min-width:0;grid-template-columns:minmax(0,1fr)}
+.dd-side ol{padding-left:22px;margin:10px 0 18px}
+.dd-side li{margin:6px 0;color:var(--dd-copy)}
+.dd-side li::marker{font-weight:700;color:var(--accent)}
+.dd-variants{display:grid;gap:7px;margin:10px 0}
+.dd-variant{font:inherit;padding:12px 14px;border-radius:12px}
+.dd-tags{display:block;color:var(--accent);font-size:13px;font-weight:600;margin:2px 0}
+.dd-hint{font-size:13px}
+.dd-variant small{float:right;color:var(--dd-copy)}
+.dd-variant[aria-pressed=true]{border-color:var(--accent);background:var(--soft)}
+.dd-side details.tf-speed{margin:0}
+.dd-side details.tf-speed dl{display:grid;grid-template-columns:1fr}
+.dd-side details.tf-speed dl>div{padding:9px 0;border:0;border-bottom:1px solid var(--line)}
+.dd-side details.tf-speed dl>div:last-child{border:0}
+.dd-fragment{padding:0 15px 15px}
+.dd-measure summary,.dd-pick label,.dd-course form label{font-weight:600;cursor:pointer}
+.dd-course :is(.dd-side,.dd-question) input{width:100%;margin:8px 0;background:var(--bg)}
+.dd-course :is(.dd-side,.dd-question) form{margin-top:15px}
+.dd-measure [data-dd-timer],.dd-measure form{margin-top:17px;padding-top:16px;border-top:1px solid var(--line)}
+.dd-clock{font:600 25px/1.2 Consolas,monospace;font-variant-numeric:tabular-nums}
+.dd-question h2{margin-top:0;font-size:22px}
+.dd-question [role=status],.dd-measure [role=status]{color:var(--accent);font-weight:600}
+.dd-nav{margin-top:18px}
+.dd-nav button{max-width:49%}
+@container dd (max-width:849px){
+ .dd-lesson{grid-template-columns:minmax(0,1fr)}
+ .dd-grid{gap:10px}
+ .dd-choice>svg{display:none}
+ .dd-choice small{font-size:11px;letter-spacing:.05em}
+ .dd-art{width:68px}
+ .dd-hero>.dd-art{margin-right:0}
+}
+@container dd (max-width:680px){
+ .dd-grid{grid-template-columns:1fr}
+ .dd-line{gap:7px;flex-wrap:wrap}
+ .dd-hero{border-radius:16px}
+ .dd-hero>.dd-art{position:absolute;width:72px;right:13px;top:13px;margin:0}
+ .dd-hero h1{max-width:calc(100% - 61px);font-size:clamp(21px,7cqw,30px)!important}
+ .dd-hero .eyebrow{max-width:calc(100% - 58px);letter-spacing:.06em;font-size:10px}
+ .dd-hero p{margin-top:24px}
+ .dd-btn{padding:9px 12px}
+ .dd-setup{gap:8px}
+ .dd-setup code{flex-basis:100%}
+ .dd-tile .dd-choice{padding-right:36px}
+ .dd-tile .card-favorite{right:3px;top:4px}
+ .dd-side,.dd-panel{overflow-wrap:anywhere}
+}
+@container dd (max-width:360px){
+ .dd-hero{padding:15px}
+ .dd-hero>.dd-art{width:58px}
+ .dd-art{width:58px}
+ .dd-choice{padding:13px;gap:10px}
+ .dd-choice>span>span{font-size:13px}
+ .dd-choice strong{font-size:16px}
+ .dd-nav{flex-wrap:wrap}
+ .dd-nav button{max-width:100%}
+}

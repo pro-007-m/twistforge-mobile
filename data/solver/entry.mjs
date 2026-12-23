@@ -13,7 +13,7 @@ export async function mount(host,ctx){
     host.innerHTML=`<section class="tf-chooser" aria-labelledby="tf-solver-title">
       <div class="tf-solve-intro"><div class="eyebrow">Решатель</div><h1 id="tf-solver-title">Какой кубик решаем?</h1>
       <p>Выбери размер, затем укажи, как перемешан кубик.</p></div>
-      <div class="py-switch"><button type="button" aria-pressed="true" disabled>Кубики</button><button type="button" data-pyr-switch>Пирамидки</button></div>
+      <div class="py-switch"><button type="button" aria-pressed="true" disabled>Кубики</button><button type="button" data-pyr-switch>Пирамидки</button><button type="button" data-dd-switch>Додекаэдры</button></div>
       <div class="tf-choices">${cards.map(([n,art,input,methods])=>`
         <button type="button" class="tf-pick" data-solve-size="${n}">
           <span class="tf-pick-art"><img alt="" src="${esc(window.TwistForgeArt.cover(art))}"></span>
@@ -24,6 +24,7 @@ export async function mount(host,ctx){
         <div><input id="tf-order" aria-label="Размер кубика" type="number" inputmode="numeric" min="8" max="50" value="8" required>
           <button>Решать ${icon('arrow')}</button></div></form>
     </section>`;
+    host.querySelector('[data-dd-switch]').onclick=()=>navigate({type:'tool',id:'solver',kind:'dodecahedron'});
     host.querySelector('[data-pyr-switch]').onclick=()=>navigate({type:'tool',id:'solver',kind:'pyramid'});
     host.querySelector('.tf-order').onsubmit=e=>{
       e.preventDefault();

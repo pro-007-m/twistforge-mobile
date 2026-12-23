@@ -24,6 +24,10 @@
    "target_phase": "MAIN_PYRAMINX"
   },
   {
+   "title": "Додекаэдры",
+   "target_phase": "MAIN_DODECA"
+  },
+  {
    "title": "Скьюбы",
    "target_phase": "MAIN_SKEWB"
   },
@@ -4164,13 +4168,12 @@
     {
      "id": "MAIN_OTHER-1",
      "index": 1,
-     "title": "Мегаминкс (Megaminx)",
-     "icon": "assets/images/main_other/megaminx.png",
+     "title": "Мегаминкс",
      "kind": "submenu",
-     "source_title_offset": 979687,
-     "source_offset": 1020614,
-     "source_html_sha256": "23bf4afe56c9a4a343cf32714ebc49c3fb6b90bdc66f4e64b260f00cbd0db0df",
-     "videoId": "",
+     "summary": "Сборка додекаэдра 3×3 по шагам.",
+     "module": "TwistForge",
+     "dodeca": true,
+     "dodecaSize": 3,
      "target_phase": "MEGAMINX"
     },
     {
@@ -4596,76 +4599,61 @@
   },
   {
    "id": "MEGAMINX",
-   "title": "Мегаминкс (Megaminx)",
+   "title": "Мегаминкс",
+   "dodeca": true,
+   "dodecaSize": 3,
    "items": [
     {
      "id": "MEGAMINX-0",
      "index": 0,
-     "title": "Этап 1. Два нижних слоя",
-     "icon": "assets/images/main_other/megaminx/megaminx_1_1.png",
+     "title": "F2L · Пять первых пар",
      "kind": "article",
-     "source_title_offset": 1799488,
-     "source_offset": 2243748,
-     "source_html_sha256": "872f1a886f66ce539ed4296b84428ea9660af447f1467c9029f43ccdc26e97c9",
-     "videoId": "6E3PVIiczSA",
-     "html": "        <p><a href=\"rg2://ytplay?time=0:08&link=6E3PVIiczSA\">Мегаминкс</a>\n        - с виду устрашающая головоломка, в форме двенадцатигранника. Но на самом деле,\n        мегаминкс не многим труднее кубика 3х3, а где-то даже легче. Но если вы еще не умеете собирать\n        обычный кубик 3х3, то не стоит начинать с мегаминкса, сначала освойте кубик. Так что\n        будем считать, что кубик собирать вы уже умеете, причем по методике Максима Чечнева, т.к.\n        все аналогии с кубиком будут именно на эту методику. Поскольку сборка мегаминкса строится на\n        вращениях кубика 3х3, то для него не приведено отдельной азбуки вращений, а приведены вращения\n        для трешки. На самом деле азбука вращений мегаминкса очень большая, зависящая от того как его деражать\n        и самое главное абсолютно ненужная в данном курсе.</p>\n\n        <p>Цель первого этапа это не только выбор стороны, но и сборка первых двух слоев.</p>\n        <p style=\"text-align:center\"><img src=\"assets/images/main_other/megaminx/megaminx_1_1.png\"></p>\n\n        Как и любую подобную головоломку, мегаминкс можно начать собирать с любого цвета, но\n        поскольку цветов тут целых 12, то чтобы меньше путаться давайте начнем собирать с белого.\n        Ищем <a href=\"rg2://ytplay?time=3:00&link=6E3PVIiczSA\">белый центр.</a>\n        И собираем вокруг него <a href=\"rg2://ytplay?time=3:27&link=6E3PVIiczSA\">звезду.</a>\n        Это что-то похожее на крест в кубике, но с пятью ребрами вместо четырех.\n        <p style=\"text-align:center\"><img src=\"assets/images/main_other/megaminx/megaminx_1_2.png\"></p>\n\n        Тут все очень похоже на кубик, но есть одно «но».\n        Звезду лучше сразу собирать правильно, впрочем как и крест в 3х3. Чтобы потом не извращаться\n        для постановки ребер на свои места. Но если так получилось, что какие-то из ребер\n        <a href=\"rg2://ytplay?time=5:25&link=6E3PVIiczSA\">оказались не на месте,</a> то:\n        <p style=\"text-align:center\"><img src=\"assets/images/main_other/megaminx/megaminx_1_3.png\"></p>\n\n        Нужно опустить любое неправильно <a href=\"rg2://ytplay?time=5:38&link=6E3PVIiczSA\">стоящее ребро</a>\n        на этаж ниже (в ссылку), далее движениями крыши\n        поставить над ним то ребро, которое стоит на его месте, и поднять ребро из ссылки\n        <a href=\"rg2://ytplay?time=5:49&link=6E3PVIiczSA\">на свое место,</a>\n        тем самым отправив в ссылку другое ребро.\n        Повернуть крышу в <a href=\"rg2://ytplay?time=5:57&link=6E3PVIiczSA\">исходное положение</a>\n        и посмотреть, где теперь место того ребра, которое\n        в ссылке. Повторять действия выше до тех пор, пока звезда не станет правильной.\n        <p style=\"text-align:center\"><img src=\"assets/images/main_other/megaminx/megaminx_1_4.png\"></p>\n\n        После сборки звезды, переворачиваем мегаминкс этой звездой вниз и собираем четвертый и\n        пятый этап кубика, т.е первые два слоя как умеем. Пожалуй, вот на этом этапе мегаминкс может\n        оказаться немного проще кубика, для тех кто собирает интуитивным F2L, т.к. возможностей для\n        маневра больше. Но не спешите радоваться, это не единственный F2L в мегаминксе.<br/>\n        А для новичков, т.е для тех кто собирает ромашками и пиф-пафами одно существенное замечание -\n        в ромашках надо делать не по пять,\n        <a href=\"rg2://ytplay?time=12:29&link=6E3PVIiczSA\">а по семь ходов</a> в одну сторону. Ну и\n        соответственно по семь в обратную.\n    "
+     "summary": "Добавьте к звезде пять углов и пять рёбер между соседними лучами.",
+     "module": "TwistForge",
+     "dodeca": true,
+     "dodecaSize": 3
     },
     {
      "id": "MEGAMINX-1",
      "index": 1,
-     "title": "Этап 2. Ромбики или Второй F2L",
-     "icon": "assets/images/main_other/megaminx/megaminx_2.png",
+     "title": "Ромбы · Блок из трёх деталей",
      "kind": "article",
-     "source_title_offset": 1805387,
-     "source_offset": 680818,
-     "source_html_sha256": "6dfac87c6e56f80b891c69f28b2028eb76b3b92db121cb1711f290af9be8059d",
-     "videoId": "dc8UhZ1gNFE",
-     "html": "        Теперь соберем <a href=\"rg2://ytplay?time=5:14&link=dc8UhZ1gNFE\"><b>Ромбики</b></a>\n        на втором слое пятигранников. Т.е. сделаем так, чтобы в конце\n        этапа наш мегаминкс выглядел вот так:\n        <p style=\"text-align:center\"><img src=\"assets/images/main_other/megaminx/megaminx_2.png\"></p>\n\n        Для этого нам необходимо на каждой верхнебоковой грани поставить на свое место вот\n        <a href=\"rg2://ytplay?time=1:10&link=dc8UhZ1gNFE\">эти три элемента:</a>\n        <p style=\"text-align:center\"><img src=\"assets/images/main_other/megaminx/megaminx_2_1.png\"> => <img src=\"assets/images/main_other/megaminx/megaminx_2_2.png\"></p>\n\n        И первым делом поставим на место <a href=\"rg2://ytplay?time=1:41&link=dc8UhZ1gNFE\">левое ребро.</a>\n        Для этого находим <a href=\"rg2://ytplay?time=2:07&link=dc8UhZ1gNFE\">нужное ребро</a> (в данном\n        случае сине-розовое), выводим его на верхний слой и совмещаем <a href=\"rg2://ytplay?time=2:12&link=dc8UhZ1gNFE\">со своим центром.</a>\n        А теперь ставим на место, но на данный момент его место не у левой, а у\n        <a href=\"rg2://ytplay?time=2:23&link=dc8UhZ1gNFE\">правой нижней грани.</a>\n        <p style=\"text-align:center\"><img src=\"assets/images/main_other/megaminx/megaminx_2_3.png\"></p>\n\n        Далее необходимо поставить на места оставшиеся <a href=\"rg2://ytplay?time=2:40&link=dc8UhZ1gNFE\">два элемента.</a>\n        А места (временная квартира) у них будут так же смещены (на рисунке выделены белым).\n        <p style=\"text-align:center\"><img src=\"assets/images/main_other/megaminx/megaminx_2_4.png\"></p>\n\n        Как и на предыдущем этапе, тут все аналогично 4 и 5 этапу кубика, т.е. по сути снова делаем\n        F2L этап. Для тех кто не знаком с F2L - описание того как ставить эти элементы чуть ниже.\n        Главное не разрушить уже стоящие на своих местах элементы. Ну и после, того как\n        поставили данные элементы в их слот (заселили в квартиру), ставим все три элемента уже на\n        <a href=\"rg2://ytplay?time=5:05&link=dc8UhZ1gNFE\">свои законные места.</a>\n        <p style=\"text-align:center\"><img src=\"assets/images/main_other/megaminx/megaminx_2_5.png\"> => <img src=\"assets/images/main_other/megaminx/megaminx_2_2.png\"></p>\n\n        В видео Максим предлагает сначала ставить на место <a href=\"rg2://ytplay?time=2:52&link=dc8UhZ1gNFE\">ребро,</a>\n        а потом угол. Но на мой взгляд, делать это вовсе не обязательно. Можно и сначала поставить угол,\n        а потом \"ромашками\" ребро, но только ромашки тут будут несколько необычные. Кроме того, что\n        как и на первом этапе крутить надо по 7 раз в одну сторону, ромашка налево еще и не будет\n        образовывать стебель (3 элемента одного цвета).\n        <p style=\"text-align:center\"><img src=\"assets/images/main_other/megaminx/megaminx_2_6.png\"><br/>\n        вот такая \"левая\" ромашка</p>\n\n        <p>Главное на этом этапе <a href=\"rg2://ytplay?time=6:16&link=dc8UhZ1gNFE\">понимать,</a> что если\n        вы для того, чтобы например выгнать какой-то элемент на верхний слой вы крутите грань, где\n        какие-то элементы уже стоят на своем месте, то после того как элемент поднят и отведен в сторону,\n        необходимо вернуть грань на место.</p>\n\n        <p>Повторяем данные действия для оставшихся четырех граней. Т.е. ставим левый элемент в правый слот,\n        заселяем пару, ставим все три элемента на место.</p>\n\n        З.Ы. Полностью солидарен с Максимом, что данный этап, да и вообще данная головоломка, очень\n        хороший повод выучить F2L, хотя бы интуитивный метод от JPerm. Ну и как обычно, если что-то\n        непонятно, то посмотрите видео целиком.\n    "
+     "summary": "Заполните нижний участок каждой из пяти граней верхнего пояса.",
+     "module": "TwistForge",
+     "dodeca": true,
+     "dodecaSize": 3
     },
     {
      "id": "MEGAMINX-2",
      "index": 2,
-     "title": "Этап 3. Слоты или Третий F2L",
-     "icon": "assets/images/main_other/megaminx/megaminx_3.png",
+     "title": "Слоты между ромбами",
      "kind": "article",
-     "source_title_offset": 1213468,
-     "source_offset": 731181,
-     "source_html_sha256": "7bf239d638f278c87ee6ff9f8b05ebc61d17a8c98d40061d9e7009d0ce3bdb59",
-     "videoId": "XixJxscCkgY",
-     "html": "        Как не сложно догадаться, на данном этапе будем заполнять слоты - пространство\n        <a href=\"rg2://ytplay?time=0:21&link=XixJxscCkgY\">между ромбиками.</a>\n        И как сразу видно, это снова по сути F2L этап, т.е. снова выполняем 4 и 5 этапы метода\n        для начинающих кубика 3х3. Но в отличие от предыдущего этапа, для начинающих тут все гораздо\n        проще. Не обязательно загонять детальки парами, можно сначала поставить все углы, а потом\n        ребра, что крайне неудобно делать на предыдущем этапе. Ромашки на данном этапе\n        нормально образуют \"стебли\", более того - жирные красивые \"стебли\".\n        Единственный момент - ромашки мегаминксовые, т.е.  <a href=\"rg2://ytplay?time=2:26&link=XixJxscCkgY\">14-ти ходовые.</a>\n        <br/><br/>\n        В конце данного этапа мегаминкс должен выглядеть вот так:\n        <p style=\"text-align:center\"><img src=\"assets/images/main_other/megaminx/megaminx_3.png\"></p>\n\n        <p>Если вы считаете, что на данном этапе необходимо более подробное описание - пожалуйста напишите\n        на <a href=\"mailto:rubicsguide@yandex.ru\">rubicsguide@yandex.ru</a>,\n        что вам непонятно в описании этапа. Постараюсь исправить в следующих обновлениях.</p>\n\n    "
+     "summary": "Замкните верхний пояс пятью парами угол–ребро.",
+     "module": "TwistForge",
+     "dodeca": true,
+     "dodecaSize": 3
     },
     {
      "id": "MEGAMINX-3",
      "index": 3,
-     "title": "Этап 4. OLL",
-     "icon": "assets/images/main_other/megaminx/megaminx_4.png",
+     "title": "OLL · Ориентация рёбер",
      "kind": "article",
-     "source_title_offset": 2124297,
-     "source_offset": 733871,
-     "source_html_sha256": "e502c3c7eb0e852d1d2e937b44e2290462cf1f2e30adc7ebd9a4338f77f16fad",
-     "videoId": "af87b9xiwmg",
-     "html": "        <p>Теперь будем красить крышу, т.е. переворачивать все элементы верхнего слоя так, чтобы вся\n        верхняя сторона была одного цвета. Почему сначала лучше детальки именно перевернуть и только\n        потом поставить на свои места, а не наоборот - думаю понятно. Тем, кому этот момент не понятен,\n        советую посмотреть 3-ий этап простого метода для кубика 2х2, где приведено сравнение двух\n        этих методов.<br/><br/>\n\n        Если вы начали собирать мегаминкс с белой стороны, то сверху у вас должна быть\n        <a href=\"rg2://ytplay?time=0:25&link=af87b9xiwmg\">серая</a>\n        или в некоторых мегаминксах коричневая сторона.</p>\n        <p style=\"text-align:center\"><img src=\"assets/images/main_other/megaminx/megaminx_4.png\"></p>\n\n        Проводя аналогии с кубиком, будем выполнять 6 и 7 этапы. И начнем конечно\n        же с 6-го этапа, т.е. сборки верхнего \"креста\", который в мегаминксе является \"звездой\".\n        <p style=\"text-align:center\"><img src=\"assets/images/main_other/megaminx/megaminx_4_1.png\"></p>\n\n        Как и в кубике, возможны три варианта того что мы можем увидеть на <a href=\"rg2://ytplay?time=0:52&link=af87b9xiwmg\">данном этапе:</a> <br/><br/>\n\n        <b><a href=\"rg2://ytplay?time=1:01&link=af87b9xiwmg\">Палка:</a></b>\n        <p style=\"text-align:center\"><img src=\"assets/images/main_other/megaminx/megaminx_4_2.png\"></p>\n        Немного странная палка-копалка, поскольку в звезде пять элементов. Поставить палку надо так,\n        чтобы слева было два серых элемента, а <a href=\"rg2://ytplay?time=1:46&link=af87b9xiwmg\">справа один.</a>\n        Решается абсолютно так же, как и <a href=\"rg2://ytplay?time=2:06&link=af87b9xiwmg\">простая палка.</a>\n        В Лондон, пиф-паф, из Лондона.<br/><br/>\n\n        <b><a href=\"rg2://ytplay?time=2:52&link=af87b9xiwmg\">Бумеранг:</a></b>\n        <p style=\"text-align:center\"><img src=\"assets/images/main_other/megaminx/megaminx_4_3.png\"></p>\n        В отличие от палки все три правильно ориентированных элемента <a href=\"rg2://ytplay?time=2:52&link=af87b9xiwmg\">расположены рядом.</a>\n        Взять его как и классический бумеранг, несобранными ребрами к себе и\n        <a href=\"rg2://ytplay?time=3:02&link=af87b9xiwmg\">справа.</a> И выполнить\n        абсолютно те же действия, что и для <a href=\"rg2://ytplay?time=3:17&link=af87b9xiwmg\">бумеранга в кубике.</a>\n        В Лондон, два пиф-пафа, из Лондона.<br/><br/>\n\n        <b><a href=\"rg2://ytplay?time=3:52&link=af87b9xiwmg\">Пуля:</a></b>\n        <p style=\"text-align:center\"><img src=\"assets/images/main_other/megaminx/megaminx_4_4.png\"></p>\n\n        Если только один серый элемент ориентирован верно, значит это \"пуля\". Берем мегаминкс так,\n        чтобы данный элемент не смотрел на нас (лучше всего на 10-11 часов) и <a href=\"rg2://ytplay?time=4:16&link=af87b9xiwmg\">делаем \"Палку\".</a>\n        Получаем другую \"Палку\", поворачиваем ее как надо и <a href=\"rg2://ytplay?time=4:24&link=af87b9xiwmg\">решаем.</a>\n        <p style=\"text-align:center\"><img src=\"assets/images/main_other/megaminx/megaminx_4_5.png\"></p>\n\n        И теперь развернем как надо <a href=\"rg2://ytplay?time=5:15&link=af87b9xiwmg\">уголки.</a>\n        Этот этап аналогичен <a href=\"rg2://ytplay?time=5:43&link=af87b9xiwmg\">7-му этапу</a> сборки кубика.\n        Перекрашивать (поворачивать) уголки так же будем пиф-пафами. Главное правильно взять мегаминкс.\n        А взять его надо серой стороной слева сзади, т.е. <a href=\"rg2://ytplay?time=6:23&link=af87b9xiwmg\">вот так:</a>\n        <p style=\"text-align:center\"><img src=\"assets/images/main_other/megaminx/megaminx_4_6.png\"></p>\n\n        <p>И выполнять пиф-пафы, пока задний верхний левый угол\n        (<a href=\"rg2://ytplay?time=6:41&link=af87b9xiwmg\">глаз мегаминкса</a>)\n        не станет <a href=\"rg2://ytplay?time=7:11&link=af87b9xiwmg\">серым,</a> потом\n        поворачиваем серую грань другим неверно ориентированным <a href=\"rg2://ytplay?time=7:23&link=af87b9xiwmg\">уголком</a>\n        и перекрашиваем его. И так до тех\n        пор, пока не будут перекрашены все углы. Мегаминкс в данном случае проще чем кубик, т.к.\n        начинающим можно поставить его белой гранью на стол (как в видео), для того чтобы случайно\n        <a href=\"rg2://ytplay?time=7:39&link=af87b9xiwmg\">не повернуть</a> вместе с серой гранью.</p>\n        <p style=\"text-align:center\"><img src=\"assets/images/main_other/megaminx/megaminx_4_7.png\"></p>\n\n        Вот пожалуй и все, что касается OLL этапа в мегаминксе. Продвинутые куберы могут сами попробовать\n        адаптировать OLL алгоритмы кубика под мегаминкс, чтобы не перекрашивать углы пиф-пафами.\n    "
+     "summary": "Распознайте рисунок верхних рёбер независимо от углов.",
+     "module": "TwistForge",
+     "dodeca": true,
+     "dodecaSize": 3
     },
     {
      "id": "MEGAMINX-4",
      "index": 4,
-     "title": "Этап 5. PLL",
-     "icon": "assets/images/main_other/megaminx/megaminx_5.png",
+     "title": "PLL · Перестановка рёбер",
      "kind": "article",
-     "source_title_offset": 2580930,
-     "source_offset": 1823462,
-     "source_html_sha256": "b80bdee429b8bafd5786c681fca01c696315fd31db354f1cc74235f8cabbff0e",
-     "videoId": "e1kxrYYZ08Y",
-     "html": "        <p>PLL этап также как и OLL будет состоять из двух частей. Сначала поставим на свои места ребра,\n        а потом углы.</p>\n\n        <p><b>1. Ставим ребра:</b></p>\n\n        <p>Для постановки ребер на места в мегаминксе достаточно знать два PLL алгоритма -\n        <a href=\"rg2://ytplay?time=3:58&link=e1kxrYYZ08Y\">Запад</a>\n        и <a href=\"rg2://ytplay?time=2:19&link=e1kxrYYZ08Y\">Австралию.</a></p>\n\n        <p><b>Как их применять:</b> Попытаться поставить верхнюю грань так, чтобы два ребра совпали со\n        <a href=\"rg2://ytplay?time=1:48&link=e1kxrYYZ08Y\">своими гранями.</a>\n        Если это <a href=\"rg2://ytplay?time=0:34&link=e1kxrYYZ08Y\">не получается сделать,</a>\n        то выполнить <b>Австралию</b> из <a href=\"rg2://ytplay?time=2:13&link=e1kxrYYZ08Y\">любого положения,</a>\n        два ребра должны <a href=\"rg2://ytplay?time=2:42&link=e1kxrYYZ08Y\">встать на свои места.</a></p>\n\n        <p>Теперь смотрим как стоят <a href=\"rg2://ytplay?time=2:53&link=e1kxrYYZ08Y\">эти ребра:</a>\n        рядом (соседние друг с другом) или с промежутком.</p>\n\n        <p><a href=\"rg2://ytplay?time=4:35&link=e1kxrYYZ08Y\">Если рядом,</a> то берем совпадающими\n        ребрами <a href=\"rg2://ytplay?time=5:15&link=e1kxrYYZ08Y\">к себе и справа.</a></p>\n\n        <p style=\"text-align:center\"><img src=\"assets/images/main_other/megaminx/megaminx_5_1.png\"> == <img src=\"assets/images/main_other/megaminx/megaminx_5_2.png\"></p>\n\n        <p>И делаем <a href=\"rg2://ytplay?time=5:35&link=e1kxrYYZ08Y&alg=(F_R)_(U'_R'_U'_R_U_R'_F')_(R_U_R'_U')_(R'_F_R_F')\">Австралию.</a>\n        С первого раза ребра могут и не встать на свои места, значит нужно выполнить алгоритм\n        <a href=\"rg2://ytplay?time=6:19&link=e1kxrYYZ08Y&alg=(F_R)_(U'_R'_U'_R_U_R'_F')_(R_U_R'_U')_(R'_F_R_F')\">еще раз.</a><br/>\n        <b>Алгоритм: (F R) (U' R' U' R U R' F') (R U R' U') (R' F R F')</b></p>\n\n        <p><a href=\"rg2://ytplay?time=3:08&link=e1kxrYYZ08Y\">Если с промежутком,</a>\n        то берем одним ребром к себе, а вторым сзади справа.</p>\n\n        <p style=\"text-align:center\"><img src=\"assets/images/main_other/megaminx/megaminx_5_3.png\"> == <img src=\"assets/images/main_other/megaminx/megaminx_5_4.png\"></p>\n\n        <p><a href=\"rg2://ytplay?time=3:58&link=e1kxrYYZ08Y&alg=(R_U_R'_U')_(R'_F_R2_U'_R'_U')_(R_U_R'_F')\">Делаем Запад.</a>\n        С первого раза ребра могут и не встать на свои места, значит встанут со второго.<br/>\n        <b>Алгоритм: (R U R' U') (R' F R2 U' R' U') (R U R' F')</b></p>\n\n        <p>Получаем вот такой мегаминкс:</p>\n\n        <p style=\"text-align:center\"><img src=\"assets/images/main_other/megaminx/megaminx_5_5.png\"></p>\n\n        <p><b>2. Ставим углы:</b></p>\n\n        <p>После установки на место ребер, осталось <a href=\"rg2://ytplay?time=7:07&link=e1kxrYYZ08Y\">поставить углы.</a>\n        Они будут или все на своих местах,\n        а значит мегаминкс собран или не на своем месте могут оказаться три, четыре или пять углов. Ситуации,\n        когда не на месте один или два угла в мегаминксе, как и в кубике 3х3, быть не может.</p>\n\n        <p>Если <a href=\"rg2://ytplay?time=12:38&link=e1kxrYYZ08Y\">не на месте 3 угла:</a></p>\n\n        <p style=\"text-align:center\"><img src=\"assets/images/main_other/megaminx/megaminx_5_6.png\"></p>\n\n        <p>Самый простой вариант. Все аналогично смене углов на кубике. Ставим любым несобранным углом\n        <a href=\"rg2://ytplay?time=12:50&link=e1kxrYYZ08Y\">справа спереди:</a></p>\n\n        <p style=\"text-align:center\"><img src=\"assets/images/main_other/megaminx/megaminx_5_8.png\"></p>\n\n        <p>И делаем интуитивно понятный <a href=\"rg2://ytplay?time=12:56&link=e1kxrYYZ08Y\">алгоритм:</a>\n        Опускаем угол (R'), отводим его налево, поднимаем правую грань назад (R), подводим то место\n        откуда угол <a href=\"rg2://ytplay?time=13:01&link=e1kxrYYZ08Y\">(крутим крышу),</a> снова\n        опускаем правую грань, ставим угол (отводя уже направо тот, который там стоял),\n        возвращаем правую грань на место.</p>\n\n        <p>Повторяем для другого угла, который <a href=\"rg2://ytplay?time=13:30&link=e1kxrYYZ08Y\">оказался внизу.</a>\n        Крутим крышу, чтобы его место оказалось над ним. Опускаем правую грань, ставим его на место\n        (отводя налево, тот угол что стоял на его месте), поднимаем правую грань. Повторяем для следующего угла.</p>\n\n        <p>Если <a href=\"rg2://ytplay?time=16:23&link=e1kxrYYZ08Y\">не на месте 4 угла:</a></p>\n\n        <p style=\"text-align:center\"><img src=\"assets/images/main_other/megaminx/megaminx_5_7.png\"></p>\n\n        <p>Все <a href=\"rg2://ytplay?time=16:36&link=e1kxrYYZ08Y\">то же самое,</a>\n        но первый угол сначала ставим <a href=\"rg2://ytplay?time=16:48&link=e1kxrYYZ08Y\">НЕ на свое место.</a></p>\n\n        <p>Если <a href=\"rg2://ytplay?time=8:21&link=e1kxrYYZ08Y\">не на месте 5 углов:</a></p>\n        <p style=\"text-align:center\"><img src=\"assets/images/main_other/megaminx/megaminx_5_5.png\"></p>\n\n        <p>Все аналогично ситуации с 3-мя углами, только повторяем данный алгоритм для всех углов.\n        Причем в этом случае, все углы сразу ставим на свои места.</p>\n\n        <p>P.S. Небольшой лайфхак, который мне подсказал Garlik. Если у вас ситуация, когда не на месте\n        стоят 3 угла, а два на своих местах и стоят рядом, то можно взять головоломку этими двумя\n        углами к себе сверху, вот так:</p>\n\n        <p style=\"text-align:center\"><img src=\"assets/images/main_other/megaminx/megaminx_5_9.png\"></p>\n\n        <p>И выполнить алгоритм для перестановки ребер из моей методики для начинающих для кубика 3х3.<br/>\n        <b>Алгоритм: (R U R' U') (L' U' L U) (U R U' R') (U' L' U L)</b><br/>\n        Как и с ребрами, с первого раза углы могут не встать на свои места, значит надо повторить\n        алгоритм еще раз и они встанут на место.</p>\n\n    "
+     "summary": "Найдите два совпадения на боковых сторонах верхнего ряда.",
+     "module": "TwistForge",
+     "dodeca": true,
+     "dodecaSize": 3
     }
-   ],
-   "source_arrays": {
-    "titles": 3677799,
-    "icons": 3679797,
-    "descriptions": 3681388,
-    "urls": 3686702
-   },
-   "source_order": "Current APK constant arrays; original reference IDs and bytes retained in migration evidence."
+   ]
   },
   {
    "id": "PENTACLE",
@@ -8806,6 +8794,597 @@
      "pyramid": true,
      "pyrSize": 5,
      "topic": "reduce"
+    }
+   ]
+  },
+  {
+   "id": "MAIN_DODECA",
+   "title": "Додекаэдры",
+   "dodeca": true,
+   "items": [
+    {
+     "id": "MAIN_DODECA-0",
+     "index": 0,
+     "title": "Основы",
+     "kind": "submenu",
+     "summary": "Найдите верх A, основание L и два пояса по пять граней.",
+     "module": "TwistForge",
+     "dodeca": true,
+     "dodecaSize": 3,
+     "target_phase": "DODECA_BASE"
+    },
+    {
+     "id": "MAIN_DODECA-1",
+     "index": 1,
+     "title": "Звезда Мегаминкса",
+     "kind": "submenu",
+     "summary": "Соберите лучи вокруг L и сразу совместите каждый с боковым центром.",
+     "module": "TwistForge",
+     "dodeca": true,
+     "dodecaSize": 3,
+     "target_phase": "DODECA_STAR"
+    },
+    {
+     "id": "MAIN_DODECA-2",
+     "index": 2,
+     "title": "Мегаминкс",
+     "kind": "submenu",
+     "summary": "Добавьте к звезде пять углов и пять рёбер между соседними лучами.",
+     "module": "TwistForge",
+     "dodeca": true,
+     "dodecaSize": 3,
+     "target_phase": "MEGAMINX"
+    },
+    {
+     "id": "MAIN_DODECA-3",
+     "index": 3,
+     "title": "Последний слой Мегаминкса",
+     "kind": "submenu",
+     "summary": "Сохраните звезду и поверните углы верхним цветом к A.",
+     "module": "TwistForge",
+     "dodeca": true,
+     "dodecaSize": 3,
+     "target_phase": "DODECA_LL"
+    },
+    {
+     "id": "MAIN_DODECA-4",
+     "index": 4,
+     "title": "Скоростная сборка",
+     "kind": "submenu",
+     "summary": "Сведите рисунок с одним готовым лучом к случаю с тремя.",
+     "module": "TwistForge",
+     "dodeca": true,
+     "dodecaSize": 3,
+     "target_phase": "DODECA_SPEED"
+    },
+    {
+     "id": "MAIN_DODECA-5",
+     "index": 5,
+     "title": "Киломинкс",
+     "kind": "submenu",
+     "summary": "Свяжите два угла основания общим боковым цветом.",
+     "module": "TwistForge",
+     "dodeca": true,
+     "dodecaSize": 2,
+     "target_phase": "DODECA_KILO"
+    },
+    {
+     "id": "MAIN_DODECA-6",
+     "index": 6,
+     "title": "Мастер Киломинкс",
+     "kind": "submenu",
+     "summary": "Пять подвижных деталей задают цвет каждой грани.",
+     "module": "TwistForge",
+     "dodeca": true,
+     "dodecaSize": 4,
+     "target_phase": "DODECA_MASTER"
+    },
+    {
+     "id": "MAIN_DODECA-7",
+     "index": 7,
+     "title": "Гигаминкс",
+     "kind": "submenu",
+     "summary": "Соберите вокруг неподвижной середины десять деталей.",
+     "module": "TwistForge",
+     "dodeca": true,
+     "dodecaSize": 5,
+     "target_phase": "DODECA_GIGA"
+    },
+    {
+     "id": "MAIN_DODECA-8",
+     "index": 8,
+     "title": "Чётные додекаэдры от 6×6",
+     "kind": "submenu",
+     "summary": "Задайте схему по углам и стройте симметричные участки.",
+     "module": "TwistForge",
+     "dodeca": true,
+     "dodecaSize": 6,
+     "target_phase": "DODECA_EVEN"
+    },
+    {
+     "id": "MAIN_DODECA-9",
+     "index": 9,
+     "title": "Нечётные додекаэдры от 7×7",
+     "kind": "submenu",
+     "summary": "Отложите равные расстояния от неподвижной середины.",
+     "module": "TwistForge",
+     "dodeca": true,
+     "dodecaSize": 7,
+     "target_phase": "DODECA_ODD"
+    }
+   ]
+  },
+  {
+   "id": "DODECA_BASE",
+   "title": "Основы",
+   "dodeca": true,
+   "dodecaSize": 3,
+   "items": [
+    {
+     "id": "DODECA_BASE-0",
+     "index": 0,
+     "title": "Карта двенадцати граней",
+     "kind": "article",
+     "summary": "Найдите верх A, основание L и два пояса по пять граней.",
+     "module": "TwistForge",
+     "dodeca": true,
+     "dodecaSize": 3
+    },
+    {
+     "id": "DODECA_BASE-1",
+     "index": 1,
+     "title": "Один шаг и двойной поворот",
+     "kind": "article",
+     "summary": "Читайте направление со стороны вращаемой грани. Один шаг равен 72°.",
+     "module": "TwistForge",
+     "dodeca": true,
+     "dodecaSize": 3
+    },
+    {
+     "id": "DODECA_BASE-2",
+     "index": 2,
+     "title": "Открыть, подвести, вернуть",
+     "kind": "article",
+     "summary": "Проследите за одной рабочей позицией под верхней гранью.",
+     "module": "TwistForge",
+     "dodeca": true,
+     "dodecaSize": 3
+    }
+   ]
+  },
+  {
+   "id": "DODECA_STAR",
+   "title": "Звезда Мегаминкса",
+   "dodeca": true,
+   "dodecaSize": 3,
+   "items": [
+    {
+     "id": "DODECA_STAR-0",
+     "index": 0,
+     "title": "Звезда из пяти рёбер",
+     "kind": "article",
+     "summary": "Соберите лучи вокруг L и сразу совместите каждый с боковым центром.",
+     "module": "TwistForge",
+     "dodeca": true,
+     "dodecaSize": 3
+    }
+   ]
+  },
+  {
+   "id": "DODECA_LL",
+   "title": "Последний слой Мегаминкса",
+   "dodeca": true,
+   "dodecaSize": 3,
+   "items": [
+    {
+     "id": "DODECA_LL-0",
+     "index": 0,
+     "title": "OLL · Разворот углов",
+     "kind": "article",
+     "summary": "Сохраните звезду и поверните углы верхним цветом к A.",
+     "module": "TwistForge",
+     "dodeca": true,
+     "dodecaSize": 3
+    },
+    {
+     "id": "DODECA_LL-1",
+     "index": 1,
+     "title": "PLL · Цикл трёх углов",
+     "kind": "article",
+     "summary": "Переставьте углы без сдвига пяти готовых рёбер.",
+     "module": "TwistForge",
+     "dodeca": true,
+     "dodecaSize": 3
+    }
+   ]
+  },
+  {
+   "id": "DODECA_SPEED",
+   "title": "Скоростная сборка",
+   "dodeca": true,
+   "dodecaSize": 3,
+   "items": [
+    {
+     "id": "DODECA_SPEED-0",
+     "index": 0,
+     "title": "Один луч · Два захода",
+     "kind": "article",
+     "summary": "Сведите рисунок с одним готовым лучом к случаю с тремя.",
+     "module": "TwistForge",
+     "dodeca": true,
+     "dodecaSize": 3,
+     "bySize": {
+      "2": {
+       "title": "Повтор четвёрки",
+       "summary": "Удерживайте ритм при трёх повторениях одной связки."
+      },
+      "4": {
+       "title": "Повтор четвёрки",
+       "summary": "Удерживайте ритм при трёх повторениях одной связки."
+      },
+      "5": {
+       "title": "Повтор четвёрки",
+       "summary": "Удерживайте ритм при трёх повторениях одной связки."
+      },
+      "6": {
+       "title": "Повтор четвёрки",
+       "summary": "Удерживайте ритм при трёх повторениях одной связки."
+      },
+      "7": {
+       "title": "Повтор четвёрки",
+       "summary": "Удерживайте ритм при трёх повторениях одной связки."
+      }
+     }
+    },
+    {
+     "id": "DODECA_SPEED-1",
+     "index": 1,
+     "title": "Соседние опоры · PLL",
+     "kind": "article",
+     "summary": "Используйте два соседних совпадения вместо поиска другой позиции A.",
+     "module": "TwistForge",
+     "dodeca": true,
+     "dodecaSize": 3,
+     "bySize": {
+      "2": {
+       "title": "Три развёрнутых угла",
+       "summary": "Замените последовательные развороты одним заходом из семи ходов."
+      },
+      "4": {
+       "title": "Широкие повороты",
+       "summary": "Замените два параллельных движения одним поворотом блока."
+      },
+      "5": {
+       "title": "Широкие повороты",
+       "summary": "Замените два параллельных движения одним поворотом блока."
+      },
+      "6": {
+       "title": "Широкие повороты",
+       "summary": "Замените два параллельных движения одним поворотом блока."
+      },
+      "7": {
+       "title": "Широкие повороты",
+       "summary": "Замените два параллельных движения одним поворотом блока."
+      }
+     }
+    },
+    {
+     "id": "DODECA_SPEED-2",
+     "index": 2,
+     "title": "Цикл в обратную сторону",
+     "kind": "article",
+     "summary": "Определите направление по одной детали и сэкономьте полный повтор.",
+     "module": "TwistForge",
+     "dodeca": true,
+     "dodecaSize": 3,
+     "bySize": {
+      "4": {
+       "title": "Два обмена подряд",
+       "summary": "Подготовьте следующий срез, пока завершаете текущий."
+      },
+      "5": {
+       "title": "Два обмена подряд",
+       "summary": "Подготовьте следующий срез, пока завершаете текущий."
+      },
+      "6": {
+       "title": "Два обмена подряд",
+       "summary": "Подготовьте следующий срез, пока завершаете текущий."
+      },
+      "7": {
+       "title": "Два обмена подряд",
+       "summary": "Подготовьте следующий срез, пока завершаете текущий."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "DODECA_KILO",
+   "title": "Киломинкс",
+   "dodeca": true,
+   "dodecaSize": 2,
+   "items": [
+    {
+     "id": "DODECA_KILO-0",
+     "index": 0,
+     "title": "Первые два угла",
+     "kind": "article",
+     "summary": "Свяжите два угла основания общим боковым цветом.",
+     "module": "TwistForge",
+     "dodeca": true,
+     "dodecaSize": 2
+    },
+    {
+     "id": "DODECA_KILO-1",
+     "index": 1,
+     "title": "Пять углов основания",
+     "kind": "article",
+     "summary": "Замкните кольцо, сохраняя пары, которые уже совпали.",
+     "module": "TwistForge",
+     "dodeca": true,
+     "dodecaSize": 2
+    },
+    {
+     "id": "DODECA_KILO-2",
+     "index": 2,
+     "title": "Средний пояс",
+     "kind": "article",
+     "summary": "Различайте углы двух соседних рядов по составу тройки.",
+     "module": "TwistForge",
+     "dodeca": true,
+     "dodecaSize": 2
+    },
+    {
+     "id": "DODECA_KILO-3",
+     "index": 3,
+     "title": "Разворот верхних углов",
+     "kind": "article",
+     "summary": "Выведите цвет A наверх, сохраняя готовый пояс.",
+     "module": "TwistForge",
+     "dodeca": true,
+     "dodecaSize": 2
+    },
+    {
+     "id": "DODECA_KILO-4",
+     "index": 4,
+     "title": "Перестановка верхних углов",
+     "kind": "article",
+     "summary": "Пройдите цикл из трёх углов с уже собранным верхом.",
+     "module": "TwistForge",
+     "dodeca": true,
+     "dodecaSize": 2
+    }
+   ]
+  },
+  {
+   "id": "DODECA_MASTER",
+   "title": "Мастер Киломинкс",
+   "dodeca": true,
+   "dodecaSize": 4,
+   "items": [
+    {
+     "id": "DODECA_MASTER-0",
+     "index": 0,
+     "title": "Мастер Киломинкс · Центры",
+     "kind": "article",
+     "summary": "Пять подвижных деталей задают цвет каждой грани.",
+     "module": "TwistForge",
+     "dodeca": true,
+     "dodecaSize": 4
+    },
+    {
+     "id": "DODECA_MASTER-1",
+     "index": 1,
+     "title": "Последние два центра",
+     "kind": "article",
+     "summary": "Отработайте обмен в соседних секторах без поворота наружных слоёв.",
+     "module": "TwistForge",
+     "dodeca": true,
+     "dodecaSize": 4
+    },
+    {
+     "id": "DODECA_MASTER-2",
+     "index": 2,
+     "title": "Рёбра без середины",
+     "kind": "article",
+     "summary": "Соедините две половины по общей паре цветов.",
+     "module": "TwistForge",
+     "dodeca": true,
+     "dodecaSize": 4
+    },
+    {
+     "id": "DODECA_MASTER-3",
+     "index": 3,
+     "title": "Перенос в другую сторону",
+     "kind": "article",
+     "summary": "Сравните прямой и обратный порядок обмена крыльев.",
+     "module": "TwistForge",
+     "dodeca": true,
+     "dodecaSize": 4
+    },
+    {
+     "id": "DODECA_MASTER-4",
+     "index": 4,
+     "title": "Переход к Мегаминксу",
+     "kind": "article",
+     "summary": "Работайте с собранными полосами как с цельными рёбрами.",
+     "module": "TwistForge",
+     "dodeca": true,
+     "dodecaSize": 4
+    }
+   ]
+  },
+  {
+   "id": "DODECA_GIGA",
+   "title": "Гигаминкс",
+   "dodeca": true,
+   "dodecaSize": 5,
+   "items": [
+    {
+     "id": "DODECA_GIGA-0",
+     "index": 0,
+     "title": "Гигаминкс · Центры",
+     "kind": "article",
+     "summary": "Соберите вокруг неподвижной середины десять деталей.",
+     "module": "TwistForge",
+     "dodeca": true,
+     "dodecaSize": 5
+    },
+    {
+     "id": "DODECA_GIGA-1",
+     "index": 1,
+     "title": "Последние два центра",
+     "kind": "article",
+     "summary": "Отработайте обмен в соседних секторах без поворота наружных слоёв.",
+     "module": "TwistForge",
+     "dodeca": true,
+     "dodecaSize": 5
+    },
+    {
+     "id": "DODECA_GIGA-2",
+     "index": 2,
+     "title": "Ребро вокруг опорной детали",
+     "kind": "article",
+     "summary": "Дополните среднее ребро двумя симметричными крыльями.",
+     "module": "TwistForge",
+     "dodeca": true,
+     "dodecaSize": 5
+    },
+    {
+     "id": "DODECA_GIGA-3",
+     "index": 3,
+     "title": "Перенос в другую сторону",
+     "kind": "article",
+     "summary": "Сравните прямой и обратный порядок обмена крыльев.",
+     "module": "TwistForge",
+     "dodeca": true,
+     "dodecaSize": 5
+    },
+    {
+     "id": "DODECA_GIGA-4",
+     "index": 4,
+     "title": "Переход к Мегаминксу",
+     "kind": "article",
+     "summary": "Работайте с собранными полосами как с цельными рёбрами.",
+     "module": "TwistForge",
+     "dodeca": true,
+     "dodecaSize": 5
+    }
+   ]
+  },
+  {
+   "id": "DODECA_EVEN",
+   "title": "Чётные додекаэдры от 6×6",
+   "dodeca": true,
+   "dodecaSize": 6,
+   "items": [
+    {
+     "id": "DODECA_EVEN-0",
+     "index": 0,
+     "title": "Схема без центральной метки",
+     "kind": "article",
+     "summary": "Задайте схему по углам и стройте симметричные участки.",
+     "module": "TwistForge",
+     "dodeca": true,
+     "dodecaSize": 6
+    },
+    {
+     "id": "DODECA_EVEN-1",
+     "index": 1,
+     "title": "Глубина внутреннего слоя",
+     "kind": "article",
+     "summary": "Потренируйте срезы на глубине 3 от D и A.",
+     "module": "TwistForge",
+     "dodeca": true,
+     "dodecaSize": 6
+    },
+    {
+     "id": "DODECA_EVEN-2",
+     "index": 2,
+     "title": "Рёбра без середины",
+     "kind": "article",
+     "summary": "Соедините две половины по общей паре цветов.",
+     "module": "TwistForge",
+     "dodeca": true,
+     "dodecaSize": 6
+    },
+    {
+     "id": "DODECA_EVEN-3",
+     "index": 3,
+     "title": "Крылья у внешнего края",
+     "kind": "article",
+     "summary": "Перенесите тот же приём на второй слой от внешней грани.",
+     "module": "TwistForge",
+     "dodeca": true,
+     "dodecaSize": 6
+    },
+    {
+     "id": "DODECA_EVEN-4",
+     "index": 4,
+     "title": "Переход к Мегаминксу",
+     "kind": "article",
+     "summary": "Работайте с собранными полосами как с цельными рёбрами.",
+     "module": "TwistForge",
+     "dodeca": true,
+     "dodecaSize": 6
+    }
+   ]
+  },
+  {
+   "id": "DODECA_ODD",
+   "title": "Нечётные додекаэдры от 7×7",
+   "dodeca": true,
+   "dodecaSize": 7,
+   "items": [
+    {
+     "id": "DODECA_ODD-0",
+     "index": 0,
+     "title": "Центры от середины",
+     "kind": "article",
+     "summary": "Отложите равные расстояния от неподвижной середины.",
+     "module": "TwistForge",
+     "dodeca": true,
+     "dodecaSize": 7
+    },
+    {
+     "id": "DODECA_ODD-1",
+     "index": 1,
+     "title": "Глубина внутреннего слоя",
+     "kind": "article",
+     "summary": "Потренируйте срезы на глубине 3 от D и A.",
+     "module": "TwistForge",
+     "dodeca": true,
+     "dodecaSize": 7
+    },
+    {
+     "id": "DODECA_ODD-2",
+     "index": 2,
+     "title": "Ребро вокруг опорной детали",
+     "kind": "article",
+     "summary": "Дополните среднее ребро двумя симметричными крыльями.",
+     "module": "TwistForge",
+     "dodeca": true,
+     "dodecaSize": 7
+    },
+    {
+     "id": "DODECA_ODD-3",
+     "index": 3,
+     "title": "Крылья у внешнего края",
+     "kind": "article",
+     "summary": "Перенесите тот же приём на второй слой от внешней грани.",
+     "module": "TwistForge",
+     "dodeca": true,
+     "dodecaSize": 7
+    },
+    {
+     "id": "DODECA_ODD-4",
+     "index": 4,
+     "title": "Переход к Мегаминксу",
+     "kind": "article",
+     "summary": "Работайте с собранными полосами как с цельными рёбрами.",
+     "module": "TwistForge",
+     "dodeca": true,
+     "dodecaSize": 7
     }
    ]
   }

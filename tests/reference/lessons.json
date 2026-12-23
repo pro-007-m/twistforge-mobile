@@ -620,12 +620,6 @@
         "images/main3x3/main_6.png"
       ]
     },
-    "MAIN_OTHER-1": {
-      "sha256": "729f274a4da7d2bca8f80ee862051df0f14e645f34825a4afe49cc356a686cb5",
-      "assets": [
-        "images/main_other/megaminx.png"
-      ]
-    },
     "MAIN_OTHER-2": {
       "sha256": "fb202ed82e933371c65a2c16015f71527d42abb44baa2e992c43979e9665afdb",
       "assets": [
@@ -704,66 +698,6 @@
         "images/main_other/cuboid_2x2x3/cub_2x2x3_5_4.png"
       ],
       "visibleTextSha256": "1a75efe711aed44b70cf7526793e8b61231fb36c591ccfbccf875a9cb7c5c296"
-    },
-    "MEGAMINX-0": {
-      "sha256": "d008e4e3e567a62be93a4de6c20962e796e310869ae5b478474ff83c7dfa3902",
-      "assets": [
-        "images/main_other/megaminx/megaminx_1_1.png",
-        "images/main_other/megaminx/megaminx_1_2.png",
-        "images/main_other/megaminx/megaminx_1_3.png",
-        "images/main_other/megaminx/megaminx_1_4.png"
-      ],
-      "visibleTextSha256": "166167c086a605081d298f2448205a8ec08beca4e04defefc033179911fa3e81"
-    },
-    "MEGAMINX-1": {
-      "sha256": "0c740909e734255bdac449e6a47083c9fde0cb2406b6de454bc540c8a25980d6",
-      "assets": [
-        "images/main_other/megaminx/megaminx_2.png",
-        "images/main_other/megaminx/megaminx_2_1.png",
-        "images/main_other/megaminx/megaminx_2_2.png",
-        "images/main_other/megaminx/megaminx_2_3.png",
-        "images/main_other/megaminx/megaminx_2_4.png",
-        "images/main_other/megaminx/megaminx_2_5.png",
-        "images/main_other/megaminx/megaminx_2_6.png"
-      ],
-      "visibleTextSha256": "1da7c9c6ce9b0fa62345796b005a723b77be52e0c64355762a0ff0b3ad821970"
-    },
-    "MEGAMINX-2": {
-      "sha256": "69f587b1b1eef206b8e0726b41d591e3f873f1f711ee59a654cb2510dfd6b05c",
-      "assets": [
-        "images/main_other/megaminx/megaminx_3.png"
-      ],
-      "visibleTextSha256": "ee0f6e4138de01eb33ec31594db9dcf78253d33cdc914e4b524a793b626c2ad5"
-    },
-    "MEGAMINX-3": {
-      "sha256": "52cb0eb46f330c73467baf5b702cba5767754feecb6e040b2fb81bc06da884fe",
-      "assets": [
-        "images/main_other/megaminx/megaminx_4.png",
-        "images/main_other/megaminx/megaminx_4_1.png",
-        "images/main_other/megaminx/megaminx_4_2.png",
-        "images/main_other/megaminx/megaminx_4_3.png",
-        "images/main_other/megaminx/megaminx_4_4.png",
-        "images/main_other/megaminx/megaminx_4_5.png",
-        "images/main_other/megaminx/megaminx_4_6.png",
-        "images/main_other/megaminx/megaminx_4_7.png"
-      ],
-      "visibleTextSha256": "b328e75d71038df9e600bc760a6e0355411f92aaa1f600ccc9d2acaad45590a3"
-    },
-    "MEGAMINX-4": {
-      "sha256": "43588438811bd2a6f732dc6cf1e38758c4af3bce10d91d57ba658fb5c9480a05",
-      "assets": [
-        "images/main_other/megaminx/megaminx_5.png",
-        "images/main_other/megaminx/megaminx_5_1.png",
-        "images/main_other/megaminx/megaminx_5_2.png",
-        "images/main_other/megaminx/megaminx_5_3.png",
-        "images/main_other/megaminx/megaminx_5_4.png",
-        "images/main_other/megaminx/megaminx_5_5.png",
-        "images/main_other/megaminx/megaminx_5_6.png",
-        "images/main_other/megaminx/megaminx_5_7.png",
-        "images/main_other/megaminx/megaminx_5_8.png",
-        "images/main_other/megaminx/megaminx_5_9.png"
-      ],
-      "visibleTextSha256": "def75962496d6cc2c3b6f6095f22b17e790b93b1f207eb548f536dd892c3e2b4"
     },
     "PENTACLE-0": {
       "sha256": "0f759d37dbdcf10010c71cdae215e5b886d75073a950629ed1248a9352b89666",
@@ -2332,7 +2266,6 @@
     "images/main3x3/rozov/rozov_2_u_old.png",
     "images/main3x3/rozov/rozov_2_ub_old.png",
     "images/main_other/main_pyraminx/pyraminx.png",
-    "images/main_other/megaminx/megaminx_1.png",
     "images/main_other3x3/axis/axis.png",
     "images/main_other3x3/brick/brick_cube_4_1.png",
     "images/main_other3x3/brick/brick_cube_9_1.png",
@@ -2420,9 +2353,15 @@
     "KEYHOLE-3",
     "KEYHOLE-4",
     "MAIN_OTHER-0",
+    "MAIN_OTHER-1",
     "MAIN_PYRAMINX-0",
     "MAIN_PYRAMINX-1",
     "MAIN_PYRAMINX-2",
+    "MEGAMINX-0",
+    "MEGAMINX-1",
+    "MEGAMINX-2",
+    "MEGAMINX-3",
+    "MEGAMINX-4",
     "PYRAMINX-0",
     "PYRAMINX-1",
     "PYRAMINX-2",

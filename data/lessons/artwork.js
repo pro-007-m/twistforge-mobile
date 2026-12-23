@@ -214,6 +214,7 @@
     });
   }
   function tile(item){
+    if(item.dodeca)return cover("MEGAMINX");
     if(item.pyramid){
       const size=item.pyrSize||3;
       if(item.phaseId==='KEYHOLE'||item.target_phase==='KEYHOLE')return cover('KEYHOLE');

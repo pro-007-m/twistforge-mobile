@@ -76,7 +76,12 @@ def main():
     for alias, target in catalog.get("phaseAliases", {}).items():
         assert alias and target in phases, "Invalid phase alias: " + alias
 
-    assert len(records) == 797
+    assert len(records) == 841
+    assert [c["target_phase"] for c in catalog["categories"]].count("MAIN_DODECA") == 1
+    assert [i["id"] for i in phases["MEGAMINX"]["items"]] == [f"MEGAMINX-{k}" for k in range(5)]
+    for p in phases.values():
+        if p.get("dodeca"):
+            assert all(i["module"] == "TwistForge" and i["summary"].strip() for i in p["items"])
     assert len(phases["PY_L4E"]["items"]) == 35
     assert any(c["target_phase"] == "MAIN_PYRAMINX" for c in catalog["categories"])
     for p in phases.values():
@@ -92,7 +97,7 @@ def main():
     assert all(i["module"] == "TwistForge" and i["summary"].strip() for p in pocket for i in p["items"])
     assert not any(i["path"].startswith("images/main_2x2/") for i in manifest)
     retired = reference.get("retired", [])
-    assert sum(item.get("module") == "TwistForge" for item in records) == 495 + len(retired)
+    assert sum(item.get("module") == "TwistForge" for item in records) == 539 + len(retired)
     blind_entry = phases["MAIN3X3"]["items"][4]
     assert blind_entry["id"] == "MAIN3X3-4" and blind_entry["target_phase"] == "BLIND"
     assert blind_entry["module"] == "TwistForge"
@@ -144,7 +149,7 @@ def main():
     assert all(by_offset[page["source_offset"]] == page["source_html_sha256"] for page in pages)
     assert len(pages) == sum("visibleTextSha256" in row for row in originals.values())
     assert len(originals) + len(retired) == 302
-    assert all(not row["path"].startswith(("images/main3x3/blind/", "images/azbuka/"))
+    assert all(not row["path"].startswith(("images/main3x3/blind/", "images/azbuka/", "images/main_other/megaminx"))
                and row["path"] != "images/main3x3/main_5.png" for row in manifest)
     for entry in trainer["pll"]:
         local_file(entry["image"])

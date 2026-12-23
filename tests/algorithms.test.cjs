@@ -197,8 +197,8 @@ test('blind entries match the 39 lessons and stay out of HTML algorithm extracti
   }
 });
 
-test('catalog-wide preparation preserves all 218 article texts, images and prior copyable sequences', async t => {
-  assert.equal(records.length, 218, 'Unexpected article corpus: review source migration before changing this count');
+test('catalog-wide preparation preserves all 213 article texts, images and prior copyable sequences', async t => {
+  assert.equal(records.length, 213, 'Unexpected article corpus: review source migration before changing this count');
   const oldCandidate = text => {
     const value = text.trim();
     return value.length >= 7 && value.length <= 500 &&
@@ -260,8 +260,8 @@ test('catalog-wide preparation preserves all 218 article texts, images and prior
   assert.equal(five.flatMap(c=>c.algorithms).length,145);
   assert.ok(priorSequences >= 256, `Legacy copy coverage unexpectedly shrank: ${priorSequences}`);
   assert.ok(squareSequences >= 26, `Numeric notation coverage unexpectedly shrank: ${squareSequences}`);
-  assert.ok(formulaCount >= 432, `New extraction missed the labeled/plain formulas: only ${formulaCount}`);
-  assert.ok(pagesWithFormulas >= 160, `Too few article pages expose formulas: ${pagesWithFormulas}`);
+  assert.ok(formulaCount >= 429, `New extraction missed the labeled/plain formulas: only ${formulaCount}`);
+  assert.ok(pagesWithFormulas >= 159, `Too few article pages expose formulas: ${pagesWithFormulas}`);
   assert.equal(digest(read('catalog.json')), digest(catalogSource), 'Tests or preparation modified the source catalog');
   assert.equal(digest(read('trainer-data.json')), digest(trainerSource), 'Tests or preparation modified trainer source data');
   t.diagnostic(`${records.length} articles; ${pagesWithFormulas} pages with formulas; ${formulaCount} copy blocks; ${priorSequences} legacy, ${squareSequences} numeric and ${linkedSequences} linked sequences retained.`);

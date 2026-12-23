@@ -8,7 +8,7 @@
   const icon = (name, cls = '') => `<svg class="${esc(cls)}" aria-hidden="true"><use href="#i-${esc(name)}"/></svg>`;
   const read = (key, fallback) => { try { const value=localStorage.getItem(key); return value === null ? fallback : JSON.parse(value); } catch { return fallback; } };
   const write = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch {} };
-  const APP_VERSION='1.16.0';
+  const APP_VERSION='1.17.0';
   const UPDATE_RELEASE_URL='https://github.com/pro-007-m/twistforge-mobile/releases/latest';
   const updateState={status:'idle',currentVersion:APP_VERSION};
   function refreshUpdateControls(){const label=$('#app-version');if(label)label.textContent='TwistForge · Android '+APP_VERSION;}
@@ -153,7 +153,7 @@
       phases.set(phaseId,normalized);
     });
     const other=phases.get('MAIN_OTHER');
-    if(other)other.items=other.items.filter(it=>it.id!=='MAIN_OTHER-0');
+    if(other)other.items=other.items.filter(it=>it.id!=='MAIN_OTHER-0'&&it.id!=='MAIN_OTHER-1');
     const root=phases.get('BIG_MAIN');
     if(root){
       for(const [id,title] of [['BIG_MAIN-2','Кубик 5×5'],['BIG_MAIN-3','Чётные кубы от 6×6']])items.get(id).title=title;
@@ -173,9 +173,17 @@
       const item={...entry,id:String(entry.id ?? `extra-${index}`),index:entry.index ?? index,kind:entry.kind || 'article',phaseId:entry.phaseId || '__EXTRAS__',title:entry.title || `Материал ${index+1}`};
       extraItems.push(item);if(!items.has(item.id))items.set(item.id,item);
     });
-    searchIndex=[...items.values()].filter(item=>!course?.hidden.has(item.id)&&item.id!=='BIG_CUBES-1'&&item.id!=='MAIN_OTHER-0').map(item=>({item,title:norm(item.title),text:plain(item.summary||item.html),path:(isAboutItem(item)?[{title:'Настройки'},{title:'О программе и авторах'}]:phaseTrail(item.phaseId)).map(p=>p.title).join(' / ')}));
+    searchIndex=[...items.values()].filter(item=>!course?.hidden.has(item.id)&&item.id!=='BIG_CUBES-1'&&item.id!=='MAIN_OTHER-0'&&item.id!=='MAIN_OTHER-1').map(item=>({item,title:norm(item.title),text:plain(item.summary||item.html),path:(isAboutItem(item)?[{title:'Настройки'},{title:'О программе и авторах'}]:phaseTrail(item.phaseId)).map(p=>p.title).join(' / ')}));
     for(const entry of searchIndex.slice()){
       const it=entry.item;
+      if(it.dodeca&&it.bySize){
+        const labels=new Set([it.title]);
+        for(const [size,info] of Object.entries(it.bySize))if(!labels.has(info.title)){
+          labels.add(info.title);
+          const variant=savedLesson('dd:'+size+':'+it.id);
+          searchIndex.push({item:variant,title:norm(variant.title),text:plain(info.summary),path:'Додекаэдры / '+size+'×'+size});
+        }
+      }
       if(!it.nxn)continue;
       const odd=savedLesson('nxn:7:'+it.id);
       entry.path='Большие кубы / 6×6 · Все чётные';
@@ -251,6 +259,15 @@
     return title.replace(/[67]×[67]/g,`${size}×${size}`).replace(/[67]BLD/g,size+'BLD');
   }
   function savedLesson(key) {
+    const dd=/^dd:(\d+):([\w-]+)$/.exec(key);
+    if(dd){
+      const item=items.get(dd[2]),n=Number(dd[1]);
+      if(item?.dodeca&&n>=2&&n<=20){
+        const info=item.bySize?.[n]||item.bySize?.[6+n%2]||item;
+        return {...item,id:key,baseId:item.id,dodecaSize:n,title:'Додекаэдр '+n+'×'+n+' · '+info.title,summary:info.summary};
+      }
+      return;
+    }
     const pyr=/^pyr:(\d+):([\w-]+)$/.exec(key);
     if(pyr){
       const item=items.get(pyr[2]),n=Number(pyr[1]);
@@ -265,6 +282,11 @@
   }
   function openItem(id) {
     const item=savedLesson(String(id));if(!item){toast('Материал не найден.');return;}
+    if(item.dodeca){
+      const size=item.dodecaSize||undefined;
+      navigate(item.target_phase?{type:'phase',id:item.target_phase,size}:{type:'item',id:item.baseId||item.id,size});
+      return;
+    }
     if(item.pyramid){
       const size=item.pyrSize||Number(route?.size)||undefined;
       navigate(item.target_phase?{type:'phase',id:item.target_phase,size:item.pyrSize}:{type:'item',id:item.baseId||item.id,size});
@@ -291,6 +313,7 @@
   function navIcon(category,index) {
     if(isFavorites(category.target_phase))return 'star';
     if(/Больши/i.test(category.title))return 'layers';
+    if(category.target_phase==='MAIN_DODECA')return 'dodeca';
     if(category.target_phase==='MAIN_PYRAMINX')return 'diamond';
     if(/Скьюб/i.test(category.title))return 'puzzle';
     if(/Модиф|Другие/i.test(category.title))return 'diamond';
@@ -334,6 +357,24 @@
   }
   function collectionFooter() {return `<div class="collection-footer"><span class="footer-text">${icon('book')} TwistForge · Библиотека алгоритмов</span><span class="footer-mark">learn. solve. repeat.</span></div>`;}
   function phaseName(phase) {return phases.get(phase.id)?.title || phaseTrail(phase.id).slice(-1)[0]?.title || phase.id;}
+  function renderDodeca(phase,item,solver=false){
+    const size=Number(route.size)||item?.dodecaSize||phase?.dodecaSize||0;
+    const host=document.createElement('section'),controller=new AbortController(),{signal}=controller;
+    host.className='dd-course';host.id=solver?'tool-host':'dodeca-course';
+    toolDisposer=()=>controller.abort();
+    $('#content').replaceChildren(host);
+    const menu={title:'Додекаэдры',route:{type:'phase',id:'MAIN_DODECA'}};
+    const crumbs=solver?[{title:'Тренажеры',route:{type:'tools'}},{title:'Решатель',route:{type:'tool',id:'solver'}},{...menu,route:{type:'tool',id:'solver',kind:'dodecahedron'}}]:[menu];
+    if(size)crumbs.push({title:({2:'Киломинкс',3:'Мегаминкс',4:'Мастер Киломинкс',5:'Гигаминкс'}[size]||'Додекаэдр')+' '+size+'×'+size,route:{type:'phase',id:'MAIN_DODECA',size}});
+    if(item)crumbs.push({title:item.title});
+    setBreadcrumbs(crumbs);
+    const {source,scramble,paint}=route;
+    host.textContent='Открываю додекаэдры…';
+    import('./dodeca/course.mjs').then(module=>{
+      if(!signal.aborted&&host.isConnected)
+        return module.mount(host,{phase,item,phases,size,signal,solver,icon,esc,toast,copy:copyText,navigate,favorites,source,scramble,paint});
+    }).catch(error=>{if(!signal.aborted)host.textContent='Не удалось открыть додекаэдр. '+error.message;});
+  }
   function renderPyr(phase,item,solver=false){
     const size=Number(route.size)||item?.pyrSize||phase?.pyrSize||0;
     const host=document.createElement('section'),controller=new AbortController(),{signal}=controller;
@@ -424,6 +465,7 @@
   function renderPhase() {
     const phase=phases.get(route.id);if(!phase){renderMissing();return;}
     const title=phaseName(phase);setBreadcrumbs(phaseTrail(phase.id));
+    if(phase.dodeca)return renderDodeca(phase);
     if(phase.pyramid)return renderPyr(phase);
     if(phase.id==='BIG_MAIN')return renderBigMenu();
     if(phase.four||phase.five||phase.nxn)return renderLargeCourse(phase);
@@ -594,6 +636,7 @@
   function renderArticle() {
     const item=items.get(route.id);if(!item){renderMissing();return;}
     const trail=isAboutItem(item)?[{title:'Настройки',route:{type:'settings'}}]:phaseTrail(item.phaseId);setBreadcrumbs([...trail,{title:item.title}]);
+    if(item.dodeca)return renderDodeca(phases.get(item.target_phase||item.phaseId),item.target_phase?undefined:item);
     if(item.pyramid)return renderPyr(phases.get(item.target_phase||item.phaseId),item.target_phase?undefined:item);
     if(item.four||item.five||item.nxn)return renderLargeCourse(phases.get(item.target_phase||item.phaseId),item.target_phase?undefined:item);
     if(item.pocket)return renderPocket(phases.get(item.phaseId),item);
@@ -745,9 +788,10 @@
       let cancelled=false,dispose=null;toolDisposer=()=>{cancelled=true;dispose?.();};
       const initialSpec=route.kind||route.size?{kind:route.kind||'cube',size:Number(route.size)||3}:route.source==='cfop'?{kind:'cube',size:3}:null;
       const initialState=route.source==='cfop'?read('rg2.cfop.input',null):null;
-      import('./puzzles/tool.mjs').then(module=>{if(!cancelled&&host.isConnected)dispose=module.mount(host,{initialSpec,initialState,lesson:route.source==='pyramid'&&initialSpec?.kind==='pyramid'?{setup:route.scramble,paint:route.paint}:route.source==='nxn'&&initialSpec?.size>=6&&initialSpec.size<=50?{setup:route.scramble,paint:route.paint,method:'reduction'}:((route.source==='four'&&initialSpec?.size===4)||(route.source==='five'&&initialSpec?.size===5))?{setup:route.scramble,method:'reduction'}:route.source?.startsWith('pocket-')&&initialSpec?.size===2?{setup:route.scramble,method:route.source.slice(7)}:null,onOpenSolver:(spec,state)=>spec?.kind==='pyramid'?navigate({type:'tool',id:'solver',kind:'pyramid',size:spec.size,paint:state.join('')}):navigate({type:'tool',id:'cfop-solver'})});}).catch(error=>{if(!cancelled)host.textContent='Не удалось открыть головоломку: '+error.message;});
+      import('./puzzles/tool.mjs').then(module=>{if(!cancelled&&host.isConnected)dispose=module.mount(host,{initialSpec,initialState,lesson:route.source==='dodeca'&&initialSpec?.kind==='dodecahedron'?{setup:route.scramble,paint:route.paint}:route.source==='pyramid'&&initialSpec?.kind==='pyramid'?{setup:route.scramble,paint:route.paint}:route.source==='nxn'&&initialSpec?.size>=6&&initialSpec.size<=50?{setup:route.scramble,paint:route.paint,method:'reduction'}:((route.source==='four'&&initialSpec?.size===4)||(route.source==='five'&&initialSpec?.size===5))?{setup:route.scramble,method:'reduction'}:route.source?.startsWith('pocket-')&&initialSpec?.size===2?{setup:route.scramble,method:route.source.slice(7)}:null,onOpenSolver:(spec,state)=>spec?.kind==='dodecahedron'?navigate({type:'tool',id:'solver',kind:'dodecahedron',size:spec.size,paint:Array.from(state,x=>x.toString(16)).join('')}):spec?.kind==='pyramid'?navigate({type:'tool',id:'solver',kind:'pyramid',size:spec.size,paint:state.join('')}):navigate({type:'tool',id:'cfop-solver'})});}).catch(error=>{if(!cancelled)host.textContent='Не удалось открыть головоломку: '+error.message;});
       return;
     }
+    if(tool.id==='solver'&&route.kind==='dodecahedron')return renderDodeca(null,null,true);
     if(tool.id==='solver'&&route.kind==='pyramid')return renderPyr(null,null,true);
     if(tool.id==='solver'){
       const host=document.createElement('div'),controller=new AbortController();
