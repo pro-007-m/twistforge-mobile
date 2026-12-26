@@ -1929,285 +1929,6 @@
       ],
       "visibleTextSha256": "05afeb31261bf24190ec774be1e0c72220d08fc3adf5a6cc041ba34b3967675e"
     },
-    "MAIN_SKEWB-0": {
-      "sha256": "daed827ac3b2bdaef8c6c5d21e2892ded25fa1a32dd95e5b99dca4fb06c2dd60",
-      "assets": [
-        "images/main_skewb/skewb.png"
-      ]
-    },
-    "MAIN_SKEWB-1": {
-      "sha256": "34b9dcd611452a1e58559b576a7594889d7dff83d9cba1b644df1ea4763ff143",
-      "assets": [
-        "images/main_skewb/tw_skewb.png"
-      ]
-    },
-    "MAIN_SKEWB-2": {
-      "sha256": "200f99c7ebb79a5f5ecd77746ef0ddc112e36b900e2f0b8f30cff5e3e4c1ecb1",
-      "assets": [
-        "images/main_skewb/ivy.png"
-      ]
-    },
-    "MAIN_SKEWB-3": {
-      "sha256": "1af8c5bee4c4fa3645c2212f3597d9c35266877e45422ec873b6a4e4ed45ab57",
-      "assets": [
-        "images/main_skewb/redi.png"
-      ]
-    },
-    "MAIN_SKEWB-4": {
-      "sha256": "0f06b921fe361301e683f34f833cc6fab121b2bd25c2878896757df2d0b4f753",
-      "assets": [
-        "images/main_skewb/clover.png"
-      ]
-    },
-    "MAIN_SKEWB-5": {
-      "sha256": "40c38295bc84bdc9189d50b6a9d4fe9534cc9f0a0d38dc2ecf833cf33018b212",
-      "assets": [
-        "images/main_skewb/container.png"
-      ]
-    },
-    "CLOVER-0": {
-      "sha256": "6ee49a44b7a20ef1322b71c02e16631e2bd38d337306e212d90bca1ccc03ecf2",
-      "assets": [
-        "images/main_skewb/clover/clover_1.png",
-        "images/main_skewb/clover/clover_1_1.png",
-        "images/main_skewb/clover/clover_1_2.png",
-        "images/main_skewb/clover/clover_1_3.png",
-        "images/main_skewb/clover/clover_1_4.png"
-      ],
-      "visibleTextSha256": "caf8e3fd2645c448fa222205b1a1070cc10af40feec9655584f5888ff5258787"
-    },
-    "CLOVER-1": {
-      "sha256": "54ba023b3589159880e26b31a1d0dcfd71b6efb555230af47555f9aa1452f38b",
-      "assets": [
-        "images/main_skewb/clover/clover_2.png",
-        "images/main_skewb/clover/clover_2_1.png",
-        "images/main_skewb/clover/clover_2_2.png",
-        "images/main_skewb/clover/clover_2_3.png"
-      ],
-      "visibleTextSha256": "356f4a1396af5b10ba582f61c78c97015e303608eeaa0002e2ef2b74454a9f95"
-    },
-    "CLOVER-2": {
-      "sha256": "da8f847c517ff1753efb8ab020bc9bb135e2a9e4ef43fa62c16feaede1d70bee",
-      "assets": [
-        "images/main_skewb/clover/clover_3.png",
-        "images/main_skewb/clover/clover_3_1.png",
-        "images/main_skewb/clover/clover_3_2.png",
-        "images/main_skewb/clover/clover_3_3.png",
-        "images/main_skewb/clover/clover_3_4.png"
-      ],
-      "visibleTextSha256": "88b4890d25d0c5aeac8cea222d92c55ea4a360a6e711fe8d61135039dac0a8f9"
-    },
-    "CLOVER-3": {
-      "sha256": "65928c2fd905e979723509a4e44eb30925f725b1565d46a03d03bd69d744aebf",
-      "assets": [
-        "images/main_skewb/clover/clover_4.png",
-        "images/main_skewb/clover/clover_4_1.png",
-        "images/main_skewb/clover/clover_4_2.png",
-        "images/main_skewb/clover/clover_4_3.png",
-        "images/main_skewb/clover/clover_4_4.png",
-        "images/main_skewb/clover/clover_4_5.png",
-        "images/main_skewb/clover/clover_4_6.png"
-      ],
-      "visibleTextSha256": "6226f05a87a9f889bfe7029ef0de909a42c8052f4f0af71f3ea73df2045cb8b8"
-    },
-    "CONTAINER-0": {
-      "sha256": "e598fe1b5e6b3c1c516489af9bb952dfb2910dcaa2e90863c5efd1e635342ef8",
-      "assets": [
-        "images/main_skewb/container/container_1.png",
-        "images/main_skewb/container/container_1_1.png",
-        "images/main_skewb/container/container_1_10.png",
-        "images/main_skewb/container/container_1_2.png",
-        "images/main_skewb/container/container_1_3.png",
-        "images/main_skewb/container/container_1_4.png",
-        "images/main_skewb/container/container_1_5.png",
-        "images/main_skewb/container/container_1_6.png",
-        "images/main_skewb/container/container_1_7.png",
-        "images/main_skewb/container/container_1_8.png",
-        "images/main_skewb/container/container_1_9.png"
-      ],
-      "visibleTextSha256": "01782fd542d966650d070b49fd79e0e566c9ddf74493cea1342e717dbac92bb9"
-    },
-    "CONTAINER-1": {
-      "sha256": "3818e5bb46371b4e0c63c5b6e11110b6fa7690efe8acefc72adcc9ce5fa8eb7e",
-      "assets": [
-        "images/main_skewb/container/container_2.png",
-        "images/main_skewb/container/container_2_1.png",
-        "images/main_skewb/container/container_2_2.png"
-      ],
-      "visibleTextSha256": "b20f614bbfb64ad1f98cac6fbc562bd23044d0eb4bc98c6330bf706efe29eac4"
-    },
-    "CONTAINER-2": {
-      "sha256": "635cc338586f2efe844330ad28b9f9ebad6de533d90a1a56418f781a395dfaa2",
-      "assets": [
-        "images/main_skewb/container/container_3.png",
-        "images/main_skewb/container/container_3_1.png",
-        "images/main_skewb/container/container_4.png",
-        "images/main_skewb/container/container_4_5.png"
-      ],
-      "visibleTextSha256": "1428f8db05031eafce8129266bc77fc5d5de3d65c6c7ba1d4a5f5a83d5a19e28"
-    },
-    "CONTAINER-3": {
-      "sha256": "58ca6c7e6df85de902247891b44c2e8f4f142fad5b24d8772e89e91d2ec1635f",
-      "assets": [
-        "images/main_skewb/container/container_3.png",
-        "images/main_skewb/container/container_4.png",
-        "images/main_skewb/container/container_4_1.png",
-        "images/main_skewb/container/container_4_2.png",
-        "images/main_skewb/container/container_4_3.png",
-        "images/main_skewb/container/container_4_4.png",
-        "images/main_skewb/container/container_4_5.png"
-      ],
-      "visibleTextSha256": "e52422817c0259838a53660e01e2d8fecd99f960b206903e0755a115fed382bf"
-    },
-    "CONTAINER-4": {
-      "sha256": "41674d401fa0758cd3fde307514f6c70d2bf473c98c14872235dd7884d78c315",
-      "assets": [
-        "images/main_skewb/container/container_5.png",
-        "images/main_skewb/container/container_5_1.png",
-        "images/main_skewb/container/container_5_2.png"
-      ],
-      "visibleTextSha256": "6a2907cf2b935e6c25dc84f28ad0d0e3b149e66cf423e5d82b7f9f3e79d3dd6c"
-    },
-    "IVY-0": {
-      "sha256": "7ea8bfad8939400b8eba599870c11402709dbd5fcfaa6a737ddb8fc642911ba5",
-      "assets": [
-        "images/main_skewb/ivy/ivy_1.png",
-        "images/main_skewb/ivy/ivy_1_1.png",
-        "images/main_skewb/ivy/ivy_1_2.png"
-      ],
-      "visibleTextSha256": "92856714298da16bc8bf63e2851b6d7763626a98038c83f8755f8a6fa914a6e4"
-    },
-    "IVY-1": {
-      "sha256": "35757d91a6ea817ed29aaece58fb7e4ef0ebdd6aa11fe239a0a39a484be5083c",
-      "assets": [
-        "images/main_skewb/ivy/ivy_2.png",
-        "images/main_skewb/ivy/ivy_2_1.png",
-        "images/main_skewb/ivy/ivy_2_2.png",
-        "images/main_skewb/ivy/ivy_2_3.png",
-        "images/main_skewb/ivy/ivy_2_4.png",
-        "images/main_skewb/ivy/ivy_2_5.png"
-      ],
-      "visibleTextSha256": "7e91dfd7c2e9d128ff1094b19d1cae170b3be5f5be1dbb44c360525b1f5287bc"
-    },
-    "REDI-0": {
-      "sha256": "af84f37a5f723f0248ef6673391e9f8bf1a9f1fad500bbfaac042ebe3e545a67",
-      "assets": [
-        "images/main_skewb/redi/redi_1.png",
-        "images/main_skewb/redi/redi_1_1.png",
-        "images/main_skewb/redi/redi_1_2.png",
-        "images/main_skewb/redi/redi_1_3.png",
-        "images/main_skewb/redi/redi_1_4.png"
-      ],
-      "visibleTextSha256": "a6b40b2315b0dcd18edebd8fcf094836cb6d79ca6887fb13da7de53cee313baf"
-    },
-    "REDI-1": {
-      "sha256": "b61892da13853709d855a8bbfe910e5ebc5dcd22e9459c9bc0af1b9c90cc40db",
-      "assets": [
-        "images/main_skewb/redi/redi_2.png",
-        "images/main_skewb/redi/redi_2_1.png",
-        "images/main_skewb/redi/redi_2_2.png",
-        "images/main_skewb/redi/redi_2_3.png",
-        "images/main_skewb/redi/redi_2_4.png",
-        "images/main_skewb/redi/redi_2_5.png",
-        "images/main_skewb/redi/redi_2_6.png"
-      ],
-      "visibleTextSha256": "4c837f2dc821ddeac277330623a76d556d9bc57c72ce31989af9e7860e1eb156"
-    },
-    "SKEWB-0": {
-      "sha256": "56f8e53ed5edcf62a15d39404e640e4a46c72d8f132dd1ae775febd83b9acbaa",
-      "assets": [
-        "images/main_skewb/skewb/skewb_1.png",
-        "images/main_skewb/skewb/skewb_1_1.png",
-        "images/main_skewb/skewb/skewb_1_2.png",
-        "images/main_skewb/skewb/skewb_1_3.png"
-      ],
-      "visibleTextSha256": "9eb7305e01870144d739aa575a7c3ac312f12ffccc9a59b2fa424a7071c4686a"
-    },
-    "SKEWB-1": {
-      "sha256": "3f32ad4fe4fc522dcf77bf6996df77575dac40668211f309c54f5613c204839a",
-      "assets": [
-        "images/main_skewb/skewb/accel_3.png",
-        "images/main_skewb/skewb/skewb_2.png",
-        "images/main_skewb/skewb/skewb_2_1.png",
-        "images/main_skewb/skewb/skewb_2_2.png"
-      ],
-      "visibleTextSha256": "3d40c904ba1576193f8ebe9bf8ffdddb4b07e2dd95030c79afa2458a9ca552c1"
-    },
-    "SKEWB-2": {
-      "sha256": "9711e487eb191d81dae9b0b5a87a52b42297b21c5506d302f8fca24c2b383741",
-      "assets": [
-        "images/main_skewb/skewb/skewb_3.png",
-        "images/main_skewb/skewb/skewb_3_1.png",
-        "images/main_skewb/skewb/skewb_3_2.png",
-        "images/main_skewb/skewb/skewb_3_3.png",
-        "images/main_skewb/skewb/skewb_3_4.png",
-        "images/main_skewb/skewb/skewb_3_5.png",
-        "images/main_skewb/skewb/skewb_3_7.png"
-      ],
-      "visibleTextSha256": "33ce357a0f7528e04ef4990572f9174e5fd65b42dc3aeecd01e6cfb4dd3a7d99"
-    },
-    "SKEWB-3": {
-      "sha256": "6cf1ce91b7509d53dc23637bbb9c428b5e845b5ef828bb5bf70f7c7dc84e6d60",
-      "assets": [
-        "images/main_skewb/skewb/skewb_4.png"
-      ],
-      "visibleTextSha256": "b5c2a8b72af0159793f0932ce2a92ce25253e72e5b9d00683412bd3cd6ce13f6"
-    },
-    "SKEWB-4": {
-      "sha256": "ecf35506dacd176bb199f70feb5ed3ffe78283cc1233943bc50da5927a655b14",
-      "assets": [
-        "images/main_skewb/skewb/skewb_5.png"
-      ],
-      "visibleTextSha256": "f5a6e749eb498889c172086079f4b19435751a6d248247630e62c231ad7a7dae"
-    },
-    "SKEWB-5": {
-      "sha256": "8fce19b9aff02fa582682d776f85742d72b4a813d61669f837b2247b768d7b09",
-      "assets": [
-        "images/main_skewb/skewb/skewb_6.png"
-      ],
-      "visibleTextSha256": "09c99210a9bb9dbcf94791502b5482217136900f9b3ea860b9fe45c467189119"
-    },
-    "TW_SKEWB-0": {
-      "sha256": "dda09cdc9990642491e5afdc5f01219bd93702cad4dcaa0b1cf85e31802d7fcb",
-      "assets": [
-        "images/main_skewb/tw_skewb/tw_skewb_1.png",
-        "images/main_skewb/tw_skewb/tw_skewb_1_1.png",
-        "images/main_skewb/tw_skewb/tw_skewb_1_2.png"
-      ],
-      "visibleTextSha256": "7d35688dfa4dbb0e01dfe0bfa7a2717fccd5da891500bb74722362d58e242a23"
-    },
-    "TW_SKEWB-1": {
-      "sha256": "6114225eee118562a21dc34e2b0590ab963d3b7d71e9f1afead83c09cf369c4d",
-      "assets": [
-        "images/main_skewb/tw_skewb/tw_skewb_1.png",
-        "images/main_skewb/tw_skewb/tw_skewb_2.png",
-        "images/main_skewb/tw_skewb/tw_skewb_2_1.png"
-      ],
-      "visibleTextSha256": "a5cdc5a3b974638c0e699c0aed7a71f33ad1a6686eccb202447fdf64c79c09bc"
-    },
-    "TW_SKEWB-2": {
-      "sha256": "24364a76f2c966e9c008705af4eb803d378752380e53a5674af8e0ba0939cf7d",
-      "assets": [
-        "images/main_skewb/tw_skewb/tw_skewb_3.png",
-        "images/main_skewb/tw_skewb/tw_skewb_3_1.png",
-        "images/main_skewb/tw_skewb/tw_skewb_3_2.png",
-        "images/main_skewb/tw_skewb/tw_skewb_3_3.png",
-        "images/main_skewb/tw_skewb/tw_skewb_3_4.png",
-        "images/main_skewb/tw_skewb/tw_skewb_3_5.png",
-        "images/main_skewb/tw_skewb/tw_skewb_3_6.png",
-        "images/main_skewb/tw_skewb/tw_skewb_3_7.png"
-      ],
-      "visibleTextSha256": "7a7aed8377a2b7aaf210d9ac4eee03e807611eb684aafc8945cef2b3ab23ed89"
-    },
-    "TW_SKEWB-3": {
-      "sha256": "a88b8c95bc2db27473660abe37b7fd171ce2800408500d856a61804fd2765841",
-      "assets": [
-        "images/main_skewb/tw_skewb/tw_skewb_4.png",
-        "images/main_skewb/tw_skewb/tw_skewb_4_1.png",
-        "images/main_skewb/tw_skewb/tw_skewb_4_2.png"
-      ],
-      "visibleTextSha256": "322f112ca3a1f8a55fc5ff4ea6e0ffa1c5eca28dd8e7aa8119e6f57566efb1b2"
-    },
     "ABOUT-0": {
       "sha256": "3ba2b72a0873704d7ae2ead04a6b7a6a82d198a639d12b51f758cf651eedf7fd",
       "assets": [
@@ -2245,7 +1966,6 @@
     "images/main_other3x3/sudoku/sudoku_1_10.png",
     "images/main_other3x3/tw_cube/tw_cube_8_2.png",
     "images/main_other3x3/windmill/windmill_6.png",
-    "images/main_skewb/skewb/skewb_3_6.png",
     "sounds/metronom.mp3"
   ],
   "retired": [
@@ -2282,10 +2002,21 @@
     "BLIND_4X4-3",
     "BLIND_4X4-4",
     "BLIND_4X4-5",
+    "CLOVER-0",
+    "CLOVER-1",
+    "CLOVER-2",
+    "CLOVER-3",
+    "CONTAINER-0",
+    "CONTAINER-1",
+    "CONTAINER-2",
+    "CONTAINER-3",
+    "CONTAINER-4",
     "GAMES-0",
     "GAMES-1",
     "GAMES-2",
     "GAMES-3",
+    "IVY-0",
+    "IVY-1",
     "KEYHOLE-0",
     "KEYHOLE-1",
     "KEYHOLE-2",
@@ -2296,6 +2027,12 @@
     "MAIN_PYRAMINX-0",
     "MAIN_PYRAMINX-1",
     "MAIN_PYRAMINX-2",
+    "MAIN_SKEWB-0",
+    "MAIN_SKEWB-1",
+    "MAIN_SKEWB-2",
+    "MAIN_SKEWB-3",
+    "MAIN_SKEWB-4",
+    "MAIN_SKEWB-5",
     "MEGAMINX-0",
     "MEGAMINX-1",
     "MEGAMINX-2",
@@ -2312,6 +2049,18 @@
     "PYRAMINX_4X4-4",
     "PYRAMINX_4X4-5",
     "PYRAMINX_4X4-6",
+    "REDI-0",
+    "REDI-1",
+    "SKEWB-0",
+    "SKEWB-1",
+    "SKEWB-2",
+    "SKEWB-3",
+    "SKEWB-4",
+    "SKEWB-5",
+    "TW_SKEWB-0",
+    "TW_SKEWB-1",
+    "TW_SKEWB-2",
+    "TW_SKEWB-3",
     "YAU_4X4-0",
     "YAU_4X4-1",
     "YAU_4X4-2"

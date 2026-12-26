@@ -48,12 +48,6 @@
     const dx=100/cols,dy=100/rows;
     const corner=Math.min(dx,dy)*.145;
     let tiles=rect(0,0,100,100,corner*.85,'#243146');
-    if(style==='skewb'||style==='ivy'||style==='redi'||style==='clover'){
-      const diamond=style==='ivy'?'M2 97 Q2 5 97 2 Q97 96 2 97Z':style==='clover'?'M50 4 Q58 42 96 50 Q58 58 50 96 Q42 58 4 50 Q42 42 50 4Z':'M50 2L98 50L50 98L2 50Z';
-      const alt=style==='redi';
-      return tiles+rect(1,1,98,98,4,paint(colours[0]))+
-        shape(diamond,colours[1]||colours[0],3.1)+(alt?line('M0 0L100 100M100 0L0 100','#213040',2.6):'');
-    }
     const mirror=style==='mirror';
     const edges=mirror?[0,21,54,100]:null;
     const inset=Math.min(dx,dy)*.027;
@@ -142,7 +136,7 @@
 
   const gear=repeat(8,i=>group(rect(57,28,14,24,3,paint('N')),'rotate('+45*i+' 64 71)'))+
     circle(64,71,33,paint('N'))+circle(64,71,21,paint('S'))+circle(64,71,12,paint('B'));
-  const skewbs={SKEWB:'skewb',IVY:'ivy',CLOVER:'clover',REDI:'redi',CONTAINER:'skewb',TW_SKEWB:'skewb'};
+  const skewbs={SKEWB:1,TW_SKEWB:1,IVY:1,REDI:1,CLOVER:1,CONTAINER:1};
   const variant={
     MAIN3X3:()=>cube({twist:-19}), G2F:()=>cube({faces:cross}), BLIND:()=>cube({extra:band}),
     BLIND_4X4:()=>cube({n:4,extra:band}), BLIND_5X5:()=>cube({n:5,extra:band}), 'MAIN_2X2-4':()=>cube({n:2,extra:band}),
@@ -177,14 +171,11 @@
   };
 
   function cover(key){
+    if(key==='MAIN_SKEWB')key='SKEWB';
+    if(Object.hasOwn(skewbs,key))return 'skewb/art/'+key+'.png';
     return render('cover-'+key,()=>{
       if(Object.hasOwn(variant,key))return variant[key]();
       if(/^SIZE_(?:[89]|[1-4][0-9]|50)$/.test(key))return cube({n:Number(key.slice(5))});
-      const cut=key==='MAIN_SKEWB'?'skewb':skewbs[key];
-      if(cut)return cube({n:2,style:cut,faces:({
-        IVY:['WG','GB','BW'],CLOVER:['WY','GG','BB'],CONTAINER:['WW','OO','BB'],
-        TW_SKEWB:['WO','GY','BR'],REDI:['WW','Gg','Bb']
-      })[key]||['WY','Gg','Bb']});
       return cube();
     });
   }
@@ -215,6 +206,7 @@
     });
   }
   function tile(item){
+    if(item.skewb)return 'skewb/art/'+(item.target_phase||item.id)+'.png';
     if(item.dodeca)return cover("MEGAMINX");
     if(item.pyramid){
       const size=item.pyrSize||3;

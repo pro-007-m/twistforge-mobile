@@ -403,7 +403,7 @@ public final class OfflineSmokeInstrumentation extends Instrumentation {
                 const pairs=c.phases.some(p=>p.id==='F2L_CASES');
                 const coll=c.phases.some(p=>p.id==='COLL_CASES');
                 const phaseCount=85+Number(pairs)+Number(coll);
-                const itemCount=841+(pairs?42:0)+(coll?40:0);
+                const itemCount=850+(pairs?42:0)+(coll?40:0);
                 if(c.phases.length!==phaseCount||a.items.size!==itemCount)throw Error('catalog counts '+c.phases.length+'/'+a.items.size);
                 const checked=[];
                 for(const asset of sample){
@@ -476,13 +476,33 @@ public final class OfflineSmokeInstrumentation extends Instrumentation {
                 q('button[data-focus]').click();
                 const frame=(await wait('.tc-focus')).getBoundingClientRect();
                 if(Math.abs(frame.height-innerHeight)>2||frame.top!==0||!RG2Mobile.back()||q('.tc-focus'))throw Error('Timer fullscreen');
+                const oldSk=localStorage.getItem('twistforge.training.skewb.v1');
+                try{
+                  RG2App.navigate({type:'tools'});
+                  (await wait('.tr-home [data-tool=solver]')).click();
+                  (await wait('[data-sk-switch]')).click();
+                  await wait('[data-sk-open=SKEWB]');
+                  if(document.querySelectorAll('[data-sk-open]').length!==6)throw Error('Skewb picker');
+                  q('[data-sk-open=SKEWB]').click();
+                  (await wait('[data-do=random]')).click();
+                  (await wait('[data-do=solve]')).click();
+                  await wait('[data-jump]');
+                  q('#category-nav [title="Скьюбы"]').click();
+                  (await wait('[data-sk-open=CLOVER]')).click();
+                  (await wait('[data-sk-item="CLOVER-1"]')).click();
+                  await wait('[data-do=jumble]');
+                  if(q('.sk-stage canvas').width<50||!q('[data-private]'))throw Error('Clover model');
+                }finally{
+                  if(oldSk===null)localStorage.removeItem('twistforge.training.skewb.v1');
+                  else localStorage.setItem('twistforge.training.skewb.v1',oldSk);
+                }
                 RG2App.navigate({type:'settings'});
                 for(const theme of ['graphite','atelier','graphite']){
                   const input=document.querySelector('input[name="theme"][value="'+theme+'"]');
                   if(!input)throw Error('theme radio missing');input.checked=true;input.dispatchEvent(new Event('change',{bubbles:true}));
                   if(document.documentElement.dataset.theme!==theme||localStorage.getItem('rg2.theme')!==theme)throw Error('theme failed '+theme);
                 }
-                return {tiles:9,overview:true,timerFullscreen:true,route:RG2App.state.route,theme:RG2App.state.effectiveTheme,storedTheme:localStorage.getItem('rg2.theme')};
+                return {tiles:9,overview:true,timerFullscreen:true,skewbSolver:true,cloverLesson:true,route:RG2App.state.route,theme:RG2App.state.effectiveTheme,storedTheme:localStorage.getItem('rg2.theme')};
                 """, 60000));
             screenshot("03-settings-graphite-portrait");
             JSONObject persistence = evalObject("({article:window.__smokeArticle,theme:localStorage.getItem('rg2.theme')})");

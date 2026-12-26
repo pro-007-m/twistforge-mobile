@@ -64,7 +64,7 @@ export async function mount(host,ctx){
     ctx.remember?.(settings);
   }
   function selectors(){
-    field('kind').innerHTML=options(Object.entries(kinds),spec.kind);
+    field('kind').innerHTML=options(Object.entries({...kinds,skewb:'Скьюбы'}),spec.kind);
     field('size').innerHTML=options(Array.from({length:spec.kind==='cube'?49:19},(_,i)=>[i+2,`${i+2}×${i+2}`]),spec.size);
     if(!timer)field('mode').innerHTML=options(Object.entries(buttons).filter(([id])=>allowed(id,spec)),mode);
   }
@@ -228,6 +228,7 @@ export async function mount(host,ctx){
   }
   const onChange=e=>{
     const f=e.target.dataset.field;
+    if(f==='kind'&&e.target.value==='skewb')return go(ctx.id,{kind:'skewb'});
     if(f==='kind')switchSpec({kind:e.target.value,size:Math.min(spec.size,e.target.value==='cube'?50:20)});
     if(f==='size')switchSpec({kind:spec.kind,size:+e.target.value});
     if(f==='mode'){mode=e.target.value;family=null;pick=null;save();parameters(true,mode==='own'?text:'');}

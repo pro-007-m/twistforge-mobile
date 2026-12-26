@@ -8,7 +8,7 @@
   const icon = (name, cls = '') => `<svg class="${esc(cls)}" aria-hidden="true"><use href="#i-${esc(name)}"/></svg>`;
   const read = (key, fallback) => { try { const value=localStorage.getItem(key); return value === null ? fallback : JSON.parse(value); } catch { return fallback; } };
   const write = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch {} };
-  const APP_VERSION='1.18.0';
+  const APP_VERSION='1.19.0';
   const UPDATE_RELEASE_URL='https://github.com/pro-007-m/twistforge-mobile/releases/latest';
   const updateState={status:'idle',currentVersion:APP_VERSION};
   function refreshUpdateControls(){const label=$('#app-version');if(label)label.textContent='TwistForge · Android '+APP_VERSION;}
@@ -350,6 +350,22 @@
   }
   function collectionFooter() {return `<div class="collection-footer"><span class="footer-text">${icon('book')} TwistForge · Библиотека алгоритмов</span><span class="footer-mark">learn. solve. repeat.</span></div>`;}
   function phaseName(phase) {return phases.get(phase.id)?.title || phaseTrail(phase.id).slice(-1)[0]?.title || phase.id;}
+  function renderSkewb(phase,item,tool){
+    const host=document.createElement('section'),controller=new AbortController(),{signal}=controller;
+    host.className='sk-school';host.id=tool?'tool-host':'sk-course';
+    toolDisposer=()=>controller.abort();
+    $('#content').replaceChildren(host);
+    const current=route;
+    if(tool){
+      const crumbs=[{title:'Тренажёры',route:{type:'tools'}},{title:tool.title,route:{type:'tool',id:tool.id,params:{}}},{title:'Скьюбы',route:{type:'tool',id:tool.id,kind:'skewb'}}];
+      if(phases.get(current.params?.sk)?.skewb)crumbs.push({title:phases.get(current.params.sk).title});
+      setBreadcrumbs(crumbs);
+    }
+    host.textContent='Подготавливаю модели…';
+    import('./skewb/course.mjs').then(mod=>{
+      if(!signal.aborted)return mod.mount(host,{...trainingContext(),phase,item,tool,signal,route:current});
+    }).catch(error=>{if(!signal.aborted)host.textContent='Не удалось открыть скьюбы. '+error.message;});
+  }
   function renderDodeca(phase,item,solver=false){
     const size=Number(route.size)||item?.dodecaSize||phase?.dodecaSize||0;
     const host=document.createElement('section'),controller=new AbortController(),{signal}=controller;
@@ -458,6 +474,7 @@
   function renderPhase() {
     const phase=phases.get(route.id);if(!phase){renderMissing();return;}
     const title=phaseName(phase);setBreadcrumbs(phaseTrail(phase.id));
+    if(phase.skewb)return renderSkewb(phase);
     if(phase.dodeca)return renderDodeca(phase);
     if(phase.pyramid)return renderPyr(phase);
     if(phase.id==='BIG_MAIN')return renderBigMenu();
@@ -629,6 +646,7 @@
   function renderArticle() {
     const item=items.get(route.id);if(!item){renderMissing();return;}
     const trail=isAboutItem(item)?[{title:'Настройки',route:{type:'settings'}}]:phaseTrail(item.phaseId);setBreadcrumbs([...trail,{title:item.title}]);
+    if(item.skewb)return renderSkewb(phases.get(item.target_phase||item.phaseId),item.target_phase?undefined:item);
     if(item.dodeca)return renderDodeca(phases.get(item.target_phase||item.phaseId),item.target_phase?undefined:item);
     if(item.pyramid)return renderPyr(phases.get(item.target_phase||item.phaseId),item.target_phase?undefined:item);
     if(item.four||item.five||item.nxn)return renderLargeCourse(phases.get(item.target_phase||item.phaseId),item.target_phase?undefined:item);
@@ -755,6 +773,8 @@
   }
   function renderTool() {
     const tool=training?.def(route.id);if(!tool){renderMissing();return;}
+    if(['solver','virtual-puzzles','timer','scramble','recognition','execution','stages'].includes(tool.id)
+       && (route.kind==='skewb'||route.params?.kind==='skewb'))return renderSkewb(null,null,tool);
     const selected=tool.id==='solver'&&route.size;
     setBreadcrumbs([{title:'Тренажёры',route:{type:'tools'}},{title:tool.title,route:{type:'tool',id:tool.id}},...(selected?[{title:selected+'×'+selected}]:[])]);
     if(tool.id==='blind-3x3'){
@@ -777,7 +797,7 @@
       let cancelled=false,dispose=null;toolDisposer=()=>{cancelled=true;dispose?.();};
       const initialSpec=route.kind||route.size?{kind:route.kind||'cube',size:Number(route.size)||3}:route.source==='cfop'?{kind:'cube',size:3}:null;
       const initialState=route.source==='cfop'?read('rg2.cfop.input',null):null;
-      import('./puzzles/tool.mjs').then(module=>{if(!cancelled&&host.isConnected)dispose=module.mount(host,{initialSpec,initialState,lesson:route.source==='training'?{setup:route.scramble,training:true,crossColor:route.params?.crossColor??3}:route.source==='dodeca'&&initialSpec?.kind==='dodecahedron'?{setup:route.scramble,paint:route.paint}:route.source==='pyramid'&&initialSpec?.kind==='pyramid'?{setup:route.scramble,paint:route.paint}:route.source==='nxn'&&initialSpec?.size>=6&&initialSpec.size<=50?{setup:route.scramble,paint:route.paint,method:'reduction'}:((route.source==='four'&&initialSpec?.size===4)||(route.source==='five'&&initialSpec?.size===5))?{setup:route.scramble,method:'reduction'}:route.source?.startsWith('pocket-')&&initialSpec?.size===2?{setup:route.scramble,method:route.source.slice(7)}:null,onOpenSolver:(spec,state)=>spec?.kind==='dodecahedron'?navigate({type:'tool',id:'solver',kind:'dodecahedron',size:spec.size,paint:Array.from(state,x=>x.toString(16)).join('')}):spec?.kind==='pyramid'?navigate({type:'tool',id:'solver',kind:'pyramid',size:spec.size,paint:state.join('')}):navigate({type:'tool',id:'cfop-solver'})});}).catch(error=>{if(!cancelled)host.textContent='Не удалось открыть головоломку: '+error.message;});
+      import('./puzzles/tool.mjs').then(module=>{if(!cancelled&&host.isConnected)dispose=module.mount(host,{initialSpec,initialState,onSkewb:()=>goTraining('virtual-puzzles',{kind:'skewb'}),lesson:route.source==='training'?{setup:route.scramble,training:true,crossColor:route.params?.crossColor??3}:route.source==='dodeca'&&initialSpec?.kind==='dodecahedron'?{setup:route.scramble,paint:route.paint}:route.source==='pyramid'&&initialSpec?.kind==='pyramid'?{setup:route.scramble,paint:route.paint}:route.source==='nxn'&&initialSpec?.size>=6&&initialSpec.size<=50?{setup:route.scramble,paint:route.paint,method:'reduction'}:((route.source==='four'&&initialSpec?.size===4)||(route.source==='five'&&initialSpec?.size===5))?{setup:route.scramble,method:'reduction'}:route.source?.startsWith('pocket-')&&initialSpec?.size===2?{setup:route.scramble,method:route.source.slice(7)}:null,onOpenSolver:(spec,state)=>spec?.kind==='dodecahedron'?navigate({type:'tool',id:'solver',kind:'dodecahedron',size:spec.size,paint:Array.from(state,x=>x.toString(16)).join('')}):spec?.kind==='pyramid'?navigate({type:'tool',id:'solver',kind:'pyramid',size:spec.size,paint:state.join('')}):navigate({type:'tool',id:'cfop-solver'})});}).catch(error=>{if(!cancelled)host.textContent='Не удалось открыть головоломку: '+error.message;});
       return;
     }
     if(tool.id==='solver'&&route.kind==='dodecahedron')return renderDodeca(null,null,true);
