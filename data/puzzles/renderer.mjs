@@ -1,3 +1,4 @@
+import {interiorMaterial} from '../solver/interior.mjs';
 import * as THREE from '../solver/vendor/three.module.js';
 import {EffectComposer} from '../solver/vendor/addons/postprocessing/EffectComposer.js';
 import {RenderPass} from '../solver/vendor/addons/postprocessing/RenderPass.js';
@@ -84,7 +85,7 @@ export function createPuzzleRenderer(container,options={}){
   webgl.outputColorSpace=THREE.SRGBColorSpace;webgl.toneMapping=THREE.NoToneMapping;webgl.setPixelRatio(profile.dpr);
   const canvas=webgl.domElement;canvas.tabIndex=0;canvas.style.touchAction='none';canvas.style.display='block';canvas.style.width='100%';canvas.style.height='100%';
   canvas.setAttribute('role','application');canvas.setAttribute('aria-label','Игровой куб. Потяни наклейку для хода, фон для камеры. Два пальца — камера и масштаб. R U F D L B — ходы; Ctrl — обратный; Alt — двойной.');container.append(canvas);
-  const capMaterial=new THREE.MeshBasicMaterial({color:0xffffff,vertexColors:true}),bodyMaterial=new THREE.MeshBasicMaterial({color:0x141922});
+  const capMaterial=new THREE.MeshBasicMaterial({color:0xffffff,vertexColors:true}),bodyMaterial=interiorMaterial(THREE);
   capMaterial.onBeforeCompile=shader=>{
     shader.vertexShader='#ifdef PUZZLE_TILE_GRID\nvarying vec2 vPuzzleTileUv;\n#endif\n'+shader.vertexShader;
     shader.vertexShader=shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n#ifdef PUZZLE_TILE_GRID\nvPuzzleTileUv=uv;\n#endif');
@@ -117,7 +118,7 @@ export function createPuzzleRenderer(container,options={}){
     if(!capMesh||!state)return;
     colorsCache=[...PALETTE,'#747e8a'].map(hex=>{const c=new THREE.Color().setRGB(...imageColor(hex,imageSettings),THREE.SRGBColorSpace);if(neon)c.multiplyScalar(1+imageSettings.glow/100*.65);return c;});
     for(let i=0;i<state.length;i++)capMesh.setColorAt(i,colorsCache[state[i]>=0&&state[i]<6?state[i]:6]);
-    capMesh.instanceColor.needsUpdate=true;bodyMaterial.color.setRGB(...imageColor('#141922',imageSettings),THREE.SRGBColorSpace);
+    capMesh.instanceColor.needsUpdate=true;bodyMaterial.userData.setCutAppearance(imageSettings);
   }
   function updateAppearance(){
     if(disposed)return;

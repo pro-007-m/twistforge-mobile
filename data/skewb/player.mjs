@@ -1,7 +1,8 @@
-import {solved,apply,moves,describe,inverse,isSolved} from './engine.mjs';
+import * as standard from './engine.mjs';
 import {stage} from './render.mjs';
 
-function player(host,{id,signal,settings,toast,esc,copy,onChange=()=>{},onFinish=()=>{}}){
+function player(host,{id,model,signal,settings,toast,esc,copy,onChange=()=>{},onFinish=()=>{}}){
+  const {solved,apply,moves,describe,inverse,isSolved}=model||standard;
   const $=s=>host.querySelector(s),keys=moves(id);
   let input=solved(id),steps=[],state=input,index=0,busy=false,running=false,frame=0,free=false;
   let special=false,groups=[],marks=[],hint='',manual=false,speed=1;
@@ -10,7 +11,8 @@ function player(host,{id,signal,settings,toast,esc,copy,onChange=()=>{},onFinish
   host.innerHTML=`<div class="sk-view"><div class="sk-seq" aria-label="Последовательность"></div>
     <div class="sk-stage"><canvas tabindex="0" aria-label="Модель головоломки. Перетащите для вращения"></canvas>
     <div class="sk-zoom"><button data-act="plus" aria-label="Приблизить">+</button><button data-act="minus" aria-label="Отдалить">−</button></div>
-    <button data-act="home" class="sk-reset">Исходный вид</button></div>
+    <button data-act="home" class="sk-reset">Исходный вид</button>
+    ${model?.frameScene&&id!==model.domino&&id!=='GEAR'?'<button data-act="frame" class="sk-reset sk-frame" title="Те же ходы на обычном кубе. Метки на центрах показывают их поворот." aria-pressed="false">Каркас 3×3</button>':''}</div>
     <div class="sk-hint"></div>
     <div class="sk-controls">
       <button data-act="rewind" title="В начало">↤</button><button data-act="prev" aria-label="Предыдущий ход">←</button>
@@ -21,9 +23,9 @@ function player(host,{id,signal,settings,toast,esc,copy,onChange=()=>{},onFinish
     <div class="sk-movebox" hidden>
       <div class="sk-row"><button data-act="rotate" aria-pressed="false">Осмотр</button><button data-act="undo">Отменить ход</button></div>
       <div class="sk-keys">${keys.map(t=>`<button data-key="${t}" title="${esc(describe(id,t))}">${t}</button>`).join('')}</div>
-      <p class="sk-muted">Свайп по детали делает ход. Чтобы осмотреть модель, тяните за фон или включите «Осмотр». Для обратного хода удерживайте Ctrl. Две буквы набирайте подряд. Если первая сама задаёт ход, удерживайте Shift при её вводе.</p>
+      <p class="sk-muted">Свайп по детали делает ход. Чтобы осмотреть модель, тяните за фон или включите «Осмотр». Для обратного хода удерживайте Ctrl. ${model?(id==='GEAR'?'Одна буква даёт полуоборот внешней грани.':'Shift и буква дают полуоборот.'):'Две буквы набирайте подряд. Если первая сама задаёт ход, удерживайте Shift при её вводе.'}</p>
     </div></div>`;
-  const canvas=$('canvas'),painter=stage(canvas,{signal,settings,onMove:playMove,canMove:()=>free&&!manual&&!busy,toast});
+  const canvas=$('canvas'),painter=stage(canvas,{model,signal,settings,onMove:playMove,canMove:()=>free&&!manual&&!busy,toast});
   function labels(){
     const seq=$('.sk-seq');
     seq.innerHTML=steps.length?groups.map(({name,start,end})=>`<span class="sk-brace">${esc(name)}</span>`+
@@ -63,7 +65,7 @@ function player(host,{id,signal,settings,toast,esc,copy,onChange=()=>{},onFinish
   }
   function animate(token,dir,cb){
     busy=true;hint='';painter.highlight(null);update();
-    const length=(free?300:690)/speed,startTime=performance.now();
+    const length=(free?300:690)*(id==="GHOST"&&(isSolved(state)||isSolved(apply(state,[token])))?1.6:1)/speed,startTime=performance.now();
     function tick(time){
       const frac=Math.min(1,Math.max(0,(time-startTime)/length));
       if(frac<1){const t=frac*frac*(3-2*frac);if(special)painter.jumble((index+dir*t)/8);else painter.draw(state,token,t);frame=requestAnimationFrame(tick);return;}
@@ -96,6 +98,11 @@ function player(host,{id,signal,settings,toast,esc,copy,onChange=()=>{},onFinish
   const action={play,rewind:()=>jump(0),prev:()=>{running=false;step(-1);},next:()=>{running=false;step(1);},
     copy:()=>copy(steps.join(' ')),home:()=>painter.reset(),plus:()=>painter.zoom(1.13),minus:()=>painter.zoom(1/1.13),
     rotate:()=>{manual=!manual;$('[data-act=rotate]').setAttribute('aria-pressed',String(manual));update();},
+    frame:()=>{
+      const b=$('[data-act=frame]'),active=b.getAttribute('aria-pressed')!=='true';
+      b.setAttribute('aria-pressed',String(active));b.textContent=active?'К модели':'Каркас 3×3';
+      painter.mechanism(active);
+    },
     undo:()=>step(-1)};
   host.addEventListener('click',e=>{
     const b=e.target.closest('button');if(!b)return;
@@ -121,6 +128,11 @@ function player(host,{id,signal,settings,toast,esc,copy,onChange=()=>{},onFinish
     }
     const k=e.code.match(/^Key([A-Z])$/)?.[1];
     if(!k)return;
+    if(model){
+      if(!keys.some(t=>t[0]===k))return;
+      e.preventDefault();
+      playMove(keys.includes(k+'2')&&(e.shiftKey||!keys.includes(k))?k+'2':k+(e.ctrlKey?"'":""));return;
+    }
     if(performance.now()-last>1500)prefix='';
     let code=prefix+k;
     if(!keys.some(t=>t.startsWith(code)))code=k;

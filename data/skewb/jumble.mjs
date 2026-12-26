@@ -29,7 +29,7 @@ function closeSeams(faces){
       const u=ps[i],v=ps[(i+1)%ps.length];
       const k=[key(u),key(v)].sort().join(';');
       if(edges.has(k))edges.delete(k);
-      else edges.set(k,{...f,sticker:-1,points:[[0,0,0],v,u],color:bodyColor});
+      else edges.set(k,{...f,sticker:-1,interior:true,points:[[0,0,0],v,u],color:bodyColor});
     }
   }
   return [...faces,...edges.values()];
@@ -61,6 +61,6 @@ export function jumble(state,progress=0){
     if(f.sticker<0||parts[f.slot].kind!=='petal')return [f];
     const center=centers[f.slot];
     const points=f.points.map(v=>v.map((x,j)=>x+(center[j]-x)*inlayInset));
-    return [{...f,sticker:-1,color:bodyColor},{...f,points}];
+    return [{...f,sticker:-1,interior:true,color:bodyColor},{...f,points}];
   });
 }

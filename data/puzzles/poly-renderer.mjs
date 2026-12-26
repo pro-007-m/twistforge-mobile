@@ -1,3 +1,4 @@
+import {interiorMaterial} from '../solver/interior.mjs';
 import * as THREE from '../solver/vendor/three.module.js';
 import {EffectComposer} from '../solver/vendor/addons/postprocessing/EffectComposer.js';
 import {RenderPass} from '../solver/vendor/addons/postprocessing/RenderPass.js';
@@ -38,7 +39,7 @@ export function createPolyRenderer(container,options={}){
   profile=makeProfile();adaptive=createAdaptiveQuality(profile);
   const webgl=new THREE.WebGLRenderer({alpha:false,antialias:profile.antialias,powerPreference:mobile?'low-power':'high-performance'});webgl.outputColorSpace=THREE.SRGBColorSpace;webgl.toneMapping=THREE.NoToneMapping;webgl.setPixelRatio(profile.dpr);
   const canvas=webgl.domElement;canvas.tabIndex=0;canvas.style.cssText='touch-action:none;display:block;width:100%;height:100%';canvas.setAttribute('role','application');canvas.setAttribute('aria-label','Игровая головоломка. Потяни цветную деталь для хода, фон для камеры. Два пальца — камера и масштаб. Ctrl — обратный ход, Alt — двойной.');container.append(canvas);
-  const capMaterial=new THREE.MeshBasicMaterial({color:0xffffff,vertexColors:true}),bodyMaterial=new THREE.MeshBasicMaterial({color:0x141922});
+  const capMaterial=new THREE.MeshBasicMaterial({color:0xffffff,vertexColors:true}),bodyMaterial=interiorMaterial(THREE);
   capMaterial.onBeforeCompile=shader=>{
     shader.vertexShader='#ifdef POLY_TILE_GRID\nattribute float capBoundary;\nvarying float vPolyBoundary;\n#endif\n'+shader.vertexShader;
     shader.vertexShader=shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n#ifdef POLY_TILE_GRID\nvPolyBoundary=capBoundary;\n#endif');
@@ -65,7 +66,7 @@ export function createPolyRenderer(container,options={}){
     if(!state)return;
     const colors=[...palette,'#141922','#747e8a'].map((hex,index)=>{const color=new THREE.Color().setRGB(...imageColor(hex,imageSettings),THREE.SRGBColorSpace);if(neon&&index<palette.length)color.multiplyScalar(1+imageSettings.glow/100*.65);return color;});
     for(const group of groups){group.indices.forEach((index,i)=>group.mesh.setColorAt(i,colors[state[index]===(puzzle.blackColor??12)?palette.length:state[index]>=0&&state[index]<palette.length?state[index]:palette.length+1]));if(group.mesh.instanceColor)group.mesh.instanceColor.needsUpdate=true;}
-    bodyMaterial.color.setRGB(...imageColor('#141922',imageSettings),THREE.SRGBColorSpace);
+    bodyMaterial.userData.setCutAppearance(imageSettings);
   }
   function updateAppearance(){
     if(disposed)return;imageSettings=imageOverride||normalizeImageSettings(appearance?.imageSettings||readImageSettings(doc.documentElement.dataset.modelImage));theme=appearance?.theme||doc.documentElement.dataset.theme||'atelier';neon=theme==='graphite'&&(appearance?.neon??(doc.documentElement.dataset.modelNeon==='on'));bloomEnabled=neon&&profile.bloom&&imageSettings.glow>0;

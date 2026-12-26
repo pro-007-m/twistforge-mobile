@@ -4,7 +4,7 @@ import {mountProgress} from './progress.mjs';
 export const definitions=[
   ['timer','Таймер','Сессии, инспекция и этапы сборки','timer'],
   ['scramble','Скрамблы','Перемешивание и просмотр по ходам','scramble'],
-  ['solver','Решатель','Кубы, скьюбы, пирамидки и додекаэдры','solver'],
+  ['solver','Решатель','Кубы, модификации 3×3, скьюбы, пирамидки и додекаэдры','solver'],
   ['virtual-puzzles','Виртуальные головоломки','Свободная сборка и подсказки','virtual-puzzles'],
   ['recognition','Распознавание','Узнайте ситуацию по схеме или модели','pll'],
   ['execution','Исполнение','Сетапы, повторы и личные алгоритмы','tools'],
@@ -128,7 +128,7 @@ export function hub(host,ctx){
 }
 export async function mount(host,ctx){
   const {id,signal,icon}=ctx;
-  if(!ctx.fresh&&home().options[id]?.kind!=='skewb')ctx.params={...home().options[id],...ctx.params};
+  if(!ctx.fresh&&!['mods','skewb'].includes(home().options[id]?.kind))ctx.params={...home().options[id],...ctx.params};
   if(id!=='progress')remember(id,ctx.params);
   const star=host.parentElement.querySelector('[data-tr-star]');
   function refresh(){

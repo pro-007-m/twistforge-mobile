@@ -25,7 +25,7 @@ function geometry(axis,shapeShifts) {
     if(moving) face.turn = 0;
     if(!round) face.round = false;
     // Container's rectangular cut can remain visible after its turn.
-    if(color===BODY && !shapeShifts) face.cap = true;
+    if(color===BODY){face.interior=true;if(!shapeShifts)face.cap=true;}
     faces.push(face);
   }
   // Opposite sides of the same cut. These surfaces separate during a turn.

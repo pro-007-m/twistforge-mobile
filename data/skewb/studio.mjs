@@ -1,17 +1,21 @@
-import {apply,solved,inverse,parse,moves,describe,isSolved,scramble} from './engine.mjs';
+import * as standard from './engine.mjs';
 import {player} from './player.mjs';
-import {prefs,initial,options,save} from './course.mjs';
+import * as course from './course.mjs';
 import {record,history,remember,format,addSkewbTime,skewbTimes} from '../training/store.mjs';
 
 const sample=a=>a[Math.floor(Math.random()*a.length)];
 function studio(host,ctx){
+  const {model,profile}=ctx,kindId=model?'mods':'skewb';
+  const {apply,solved,inverse,parse,moves,describe,isSolved,scramble}=model||standard;
+  const {prefs,initial,options,save}=profile||course;
   const {id,mode,signal,title,list,lesson,route,esc,icon,copy,toast,goPuzzle,goLesson,link,modelImageSettings}=ctx;
   const $=s=>host.querySelector(s),guide=mode==='guide',virtual=mode==='virtual-puzzles',quiz=mode==='recognition';
+  const scrambleInput=route.scramble??route.params?.scramble;
   const base=solved(id),labels={solver:'Решатель',scramble:'Скрамбл','virtual-puzzles':'Собрать самому',timer:'Таймер',recognition:'Распознавание',execution:'Исполнение',stages:'По этапам'};
   let setup=[],active=lesson||list[0],ticket=0,controller,began=null,clockFrame,when=0,measured=false,answered=false,personal=!!route.params?.personal&&!!lesson&&!!options(id,lesson).custom,practice=false;
-  const params=()=>({kind:'skewb',sk:id,exerciseLabel:title,...(guide||quiz||mode==='execution'||mode==='stages'?{lesson:active.id}:{})});
+  const params=()=>({kind:kindId,sk:id,exerciseLabel:title,...(guide||quiz||mode==='execution'||mode==='stages'?{lesson:active.id}:{})});
   function log(kind,data){
-    record(kind,{kind:'skewb',label:title+(guide||quiz||mode==='execution'||mode==='stages'?' · '+active.title:''),params:params(),...data});
+    record(kind,{kind:kindId,label:title+(guide||quiz||mode==='execution'||mode==='stages'?' · '+active.title:''),params:params(),...data});
   }
   if(!guide)remember(mode,params());
   function value(ts){return esc(ts.join(' '));}
@@ -19,17 +23,19 @@ function studio(host,ctx){
   const tab=(name)=>`<button class="sk-btn" data-mode="${name}" aria-pressed="${name===mode}">${labels[name]}</button>`;
   const formula=(label,ts)=>`<div class="sk-formula"><div><small>${label}</small><code>${value(ts)||'Собранная головоломка'}</code></div>
     ${ts.length?`<button data-copy="${value(ts)}" aria-label="Скопировать · ${label}" title="Копировать">${icon('copy')}</button>`:''}</div>`;
+  const grip=model?profile.topics[id][3]+' Буквы привязаны к исходному виду, даже если вы повернули камеру.':'Перед перемешиванием белый сверху, зелёный спереди, красный справа. Буквы указывают ось в исходном хвате. Осмотр модели не меняет обозначения.';
   const notation=`<details class="sk-box"><summary>Обозначения и хват</summary>
-    <p>Перед перемешиванием белый сверху, зелёный спереди, красный справа. Буквы указывают ось в исходном хвате. Осмотр модели не меняет обозначения.</p>
+    <p>${esc(grip)}</p>
+    ${model&&id!==model.domino&&id!=='GEAR'?'<p>«Каркас 3×3» показывает те же детали на обычном кубе. В исходном хвате белый сверху, зелёный спереди, красный справа. Треугольники показывают поворот центров.</p>':''}
     ${id==='CLOVER'?'<p>Только полные повороты рёбер на 180°. Промежуточные положения с джамблингом не используются.</p>':'<p>Смотрите на ось снаружи. Штрих меняет направление поворота.</p>'}
-    ${moves(id).filter(t=>!t.endsWith("'")).map(t=>`<div class="sk-legend"><b>${t}</b><span>${esc(describe(id,t))}</span></div>`).join('')}</details>`;
+    ${moves(id).filter(t=>!t.endsWith("'")&&(!model||!t.endsWith('2')||!moves(id).includes(t[0]))).map(t=>`<div class="sk-legend"><b>${t}</b><span>${esc(describe(id,t))}</span></div>`).join('')}</details>`;
   const tools=guide?['execution','recognition','solver','virtual-puzzles']:Object.keys(labels);
   host.innerHTML=`${guide?'':`<nav class="sk-row sk-tabs">${tools.map(tab).join('')}</nav>`}
     <div class="sk-layout"><div class="sk-left"><div data-player></div><div data-live aria-live="polite"></div></div>
     <div class="sk-right"><div data-panel></div>${notation}
     ${guide?`<div class="sk-row">${tools.map(tab).join('')}</div>`:''}</div></div>`;
   const panel=$('[data-panel]'),live=$('[data-live]');
-  const p=player($('[data-player]'),{id,signal,settings:modelImageSettings,toast,esc,copy,
+  const p=player($('[data-player]'),{id,model,signal,settings:modelImageSettings,toast,esc,copy,
     onChange({group,index,total,free,busy,state}){
       if(free){
         const counter=$('[data-score]');
@@ -91,7 +97,7 @@ function studio(host,ctx){
       <div data-feedback role="status"></div><div class="sk-row">${btn('measure','Замерить на своём')}</div>${guide?stats('execution'):''}</details>`;
   }
   function stats(which){
-    const rows=which==='timer'?skewbTimes().filter(t=>t.size===id):history().filter(x=>x.id===which&&x.params?.sk===id&&x.ms>0&&(which!=='execution'||x.params.lesson===active.id));
+    const rows=which==='timer'?skewbTimes(kindId).filter(t=>t.size===id):history().filter(x=>x.id===which&&x.params?.sk===id&&x.ms>0&&(which!=='execution'||x.params.lesson===active.id));
     if(!rows.length)return '<p class="sk-muted">Здесь появятся результаты.</p>';
     const recent=rows.slice(-5);
     const mean=recent.reduce((n,x)=>n+x.ms,0)/recent.length;
@@ -113,7 +119,7 @@ function studio(host,ctx){
     }else{
       const ms=Math.max(1,Math.round(performance.now()-began));
       stopTimer();const kind=mode==='timer'?'timer':'execution';
-      if(kind==='timer')addSkewbTime(id,title,ms);
+      if(kind==='timer')addSkewbTime(id,title,ms,kindId);
       else log(kind,{ms,mode:personal?'personal':'physical',detail:setup.join(' ')});
       el.textContent=format(ms);note.textContent='Сохранено · повторить';
       $('[data-stats]').innerHTML=stats(kind);
@@ -176,7 +182,7 @@ function studio(host,ctx){
     panel.innerHTML=`${mode==='timer'?timerBlock():''}<section class="sk-box">${mode==='stages'?exerciseSelect():''}
       <small>${solver?'Исходное положение':'Перемешивание'}</small>
       <h2>${solver?'Укажите скрамбл':'Повторите ходы на головоломке'}</h2>
-      <p>Начните с собранной головоломки. Белый сверху, зелёный спереди, красный справа.</p>
+      <p>Начните с собранной головоломки. ${model?esc(grip):'Белый сверху, зелёный спереди, красный справа.'}</p>
       <textarea aria-label="Скрамбл" data-input placeholder="Введите последовательность ходов" maxlength="2700">${value(setup)}</textarea>
       <div class="sk-row">${btn('random','Новый скрамбл')}${btn('showMix','Показать')}${btn('copyMix','Копировать')}</div>
       ${solver?`<label class="sk-label">Способ решения<select data-method><option value="learn">Учебный · по этапам</option><option value="auto">Поиск короткого пути</option><option value="reverse">Обратить скрамбл</option></select></label>
@@ -197,7 +203,7 @@ function studio(host,ctx){
     result.replaceChildren();msg.textContent='Подбираю ходы…';
     const start=apply(base,setup);
     p.start({from:start});
-    const {solve}=await import('./solve.mjs');
+    const {solve}=model?await import('../mods/solve.mjs'):await import('./solve.mjs');
     if(n!==ticket)return;
     const plan=await solve(id,setup,{mode:$('[data-method]').value,signal:controller.signal});
     if(n!==ticket)return;
@@ -319,13 +325,14 @@ function studio(host,ctx){
   if(quiz)return question();
   if(mode==='execution')return showTraining();
   if(mode==='stages'){setup=initial(id,active);position();findSolution().catch(fail);return;}
-  if(virtual&&route.scramble===undefined&&!lesson){
+  if(virtual&&scrambleInput===undefined&&!lesson){
     const game=prefs().games?.[id];
     try{setup=checked(game?.setup||[]);return virtualGame(checked(game?.trace||[]));}catch{setup=[];}
   }
-  try{setup=route.scramble!==undefined?checked(route.scramble):lesson?initial(id,lesson):mode==='solver'?[]:scramble(id);}
+  try{setup=scrambleInput!==undefined?checked(scrambleInput):lesson?initial(id,lesson):mode==='solver'?[]:scramble(id);}
   catch(e){toast(e.message);setup=[];}
   if(virtual)virtualGame();else position();
+  if(model&&mode==='solver'&&scrambleInput===profile.example(id))findSolution().catch(fail);
 }
 
 export {studio};

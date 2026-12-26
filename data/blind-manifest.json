@@ -20,7 +20,7 @@
     },
     {
       "path": "data/solver/renderer.mjs",
-      "sha256": "570fe16ac5e720d0c715ce882accda07f14678d12d87e08c1189062621203310"
+      "sha256": "802043b42b644858eee17f340759c4011a64275a5f2ec9e4cef860421fa9b4e6"
     },
     {
       "path": "tests/blind-core.test.mjs",

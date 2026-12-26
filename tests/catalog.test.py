@@ -76,7 +76,12 @@ def main():
     for alias, target in catalog.get("phaseAliases", {}).items():
         assert alias and target in phases, "Invalid phase alias: " + alias
 
-    assert len(records) == 850
+    assert len(records) == 852
+    mods = [p for p in phases.values() if p.get('mods')]
+    assert len(mods) == 15 and sum(len(p['items']) for p in mods) == 119
+    assert all(i['module'] == 'TwistForge' and i.get('mods') and i['summary'].strip()
+               for p in mods for i in p['items'])
+    assert not any(i['path'].startswith('images/main_other3x3/') for i in manifest)
     skewbs = [p for p in phases.values() if p.get('skewb')]
     assert len(skewbs) == 7 and sum(len(p['items']) for p in skewbs) == 38
     assert all(i['module'] == 'TwistForge' and i.get('skewb') and i['summary'].strip()
@@ -102,7 +107,7 @@ def main():
     assert all(i["module"] == "TwistForge" and i["summary"].strip() for p in pocket for i in p["items"])
     assert not any(i["path"].startswith("images/main_2x2/") for i in manifest)
     retired = reference.get("retired", [])
-    assert sum(item.get("module") == "TwistForge" for item in records) == 548 + len(retired)
+    assert sum(item.get("module") == "TwistForge" for item in records) == 550 + len(retired)
     blind_entry = phases["MAIN3X3"]["items"][4]
     assert blind_entry["id"] == "MAIN3X3-4" and blind_entry["target_phase"] == "BLIND"
     assert blind_entry["module"] == "TwistForge"

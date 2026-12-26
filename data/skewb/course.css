@@ -149,3 +149,15 @@
   .sk-title h1{font-size:26px}
   .sk-school [data-player]{scroll-margin-top:145px}
 }
+/* Family navigation is also displayed on narrow phones. */
+.py-switch,.dd-switch,.sk-school .py-switch{flex-wrap:wrap;max-width:100%}
+.sk-school .sk-movebox .sk-keys{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+.sk-school .sk-movebox .sk-keys button{min-width:0;min-height:39px}
+@media(max-width:520px){.sk-school .sk-movebox .sk-keys button{padding-inline:1px;font-size:15px}}
+
+.sk-school .sk-reset.sk-frame{left:auto;right:10px}
+.sk-school .sk-reset.sk-frame[aria-pressed=true]{color:var(--text);border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+
+.sk-school .sk-intro{margin:18px 0}
+.sk-school .sk-intro li{line-height:1.55}
+.sk-school .sk-intro h2{margin-top:0}

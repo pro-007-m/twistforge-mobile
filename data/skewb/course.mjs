@@ -34,23 +34,30 @@ function options(id,l) {
   try{custom=validate(prefs().custom?.[l.id]);}catch{}
   return {alg,custom,validate,start,result};
 }
-function mount(host,ctx){
+function mount(host,ctx,profile){
+  const cfg=profile||{ids,topics,lessons,prefs,save};
+  return gallery(host,ctx,cfg);
+}
+function gallery(host,ctx,profile){
+  const {ids,topics,lessons,prefs,save,model}=profile;
+  const family=model?'mods':'skewb',root=model?'MAIN_OTHER3X3':'MAIN_SKEWB';
+  const titleGroup=model?'Модификации 3×3':'Скьюбы';
   const {phase,item,route,tool,esc,icon,favorites,navigate,openItem,signal}=ctx;
   const mode=tool?.id||'guide';
   const id=tool?route.params?.sk:phase?.id;
   const puzzle=ids.includes(id)?id:null;
-  const goPuzzle=(sk,toolId=mode,params={})=>toolId==='guide'?navigate({type:'phase',id:sk||'MAIN_SKEWB'}):
-    ctx.go(toolId,{kind:'skewb',sk,exerciseLabel:topics[sk]?.[0],...params});
+  const goPuzzle=(sk,toolId=mode,params={})=>toolId==='guide'?navigate({type:'phase',id:sk||root}):
+    ctx.go(toolId,{kind:family,sk,exerciseLabel:topics[sk]?.[0],...params});
   const goLesson=l=>openItem(l.id);
   const favorite=(key,title)=>`<button class="card-favorite" aria-label="Избранное · ${esc(title)}" aria-pressed="${favorites.has(key)}" data-favorite="${key}">${icon('star')}</button>`;
-  const img=(name,alt='')=>`<img class="sk-art" src="skewb/art/${name}.png" alt="${esc(alt)}">`;
+  const img=(name,alt='')=>`<img class="sk-art" src="${model?'mods':'skewb'}/art/${name}.png" alt="${esc(alt)}">`;
   const link=(target,text,cls='')=>`<button class="sk-btn ${cls}" data-sk-to="${target}">${text}</button>`;
   const back=(text)=>`<button class="back-link" data-sk-up>${icon('back')} ${esc(text)}</button>`;
   const lesson=puzzle&&lessons[puzzle].find(l=>l.id===(item?.id||route.params?.lesson));
   const all=ids.flatMap(sk=>lessons[sk]);
   const last=all.find(l=>l.id===prefs().last);
   const done=new Set(all.filter(l=>prefs().done?.includes?.(l.id)).map(l=>l.id));
-  const familySwitch=mode==='solver'?`<nav class="py-switch" aria-label="Головоломка"><button data-family="cube">Кубики</button><button data-family="pyramid">Пирамидки</button><button data-family="dodecahedron">Додекаэдры</button><button disabled aria-pressed="true">Скьюбы</button></nav>`:'';
+  const familySwitch=mode==='solver'?`<nav class="py-switch" aria-label="Головоломка"><button data-family="cube">Кубики</button><button data-family="pyramid">Пирамидки</button><button data-family="dodecahedron">Додекаэдры</button><button data-family="skewb" ${!model?'disabled aria-pressed="true"':''}>Скьюбы</button><button data-family="mods" ${model?'disabled aria-pressed="true"':''}>Модификации 3×3</button></nav>`:'';
   host.addEventListener('click',e=>{
     const b=e.target.closest('button');
     if(!b)return;
@@ -61,13 +68,14 @@ function mount(host,ctx){
       if(!puzzle)return navigate({type:'tool',id:mode,params:{}});
       return goPuzzle(null);
     }
+    if(model&&d.skWalk!==undefined)return goPuzzle(puzzle,'solver',{scramble:profile.example(puzzle)});
     if(d.skTo)return goPuzzle(puzzle,d.skTo,lesson?{lesson:lesson.id}:{});
     if(d.skOpen)return goPuzzle(d.skOpen);
     if(d.skItem)return openItem(d.skItem);
   },{signal});
   if(!puzzle){
     const guide=!tool;
-    const subtitle=guide?'От угловых поворотов до головоломок, меняющих форму. Выберите модель и соберите её по шагам.':({
+    const subtitle=guide&&model?'Выберите головоломку. В каждом уроке можно рассмотреть разрезы, повторить подготовку и разобрать решение на модели.':guide?'От угловых поворотов до головоломок, меняющих форму. Выберите модель и соберите её по шагам.':({
       solver:'Выберите модель и введите скрамбл. В решателе можно разобрать сборку по этапам или найти короткий путь.',
       'virtual-puzzles':'Выберите модель. Вращайте её мышью или пальцем, делайте ходы и проверяйте решение.',
       recognition:'Определите, какая формула подходит к позиции на модели.',
@@ -77,18 +85,18 @@ function mount(host,ctx){
     })[mode];
     host.innerHTML=`${familySwitch}${tool&&mode!=='solver'?back(tool.title):''}
       <header class="sk-hero">
-        <div><div class="eyebrow">${guide?'Школа TwistForge':esc(tool.title)}</div><h1>Скьюбы</h1>
-          <p>${subtitle}</p>${guide?`<div class="sk-row"><button class="sk-btn primary" data-sk-item="${last?.id||lessons.SKEWB[0].id}">${last?'Продолжить · '+esc(last.title):'Начать со скьюба'}</button>
+        <div><div class="eyebrow">${guide?'Школа TwistForge':esc(tool.title)}</div><h1>${titleGroup}</h1>
+          <p>${subtitle}</p>${guide?`<div class="sk-row"><button class="sk-btn primary" data-sk-item="${last?.id||lessons[ids[0]][0].id}">${last?'Продолжить · '+esc(last.title):model?'Начать с Mirror Blocks':'Начать со скьюба'}</button>
           ${link('solver','Открыть решатель')}${link('virtual-puzzles','Виртуальная сборка')}</div>`:''}</div>
-        <div class="sk-emblem">${img('SKEWB')}</div>
+        <div class="sk-emblem">${img(model?'AXIS':'SKEWB')}</div>
       </header>
-      <div class="sk-caption"><h2>${guide?'Шесть головоломок':'Выберите головоломку'}</h2>${guide?`<span>Пройдено ${done.size} из ${all.length}</span>`:''}</div>
+      <div class="sk-caption"><h2>${guide?model?'14 головоломок':'Шесть головоломок':'Выберите головоломку'}</h2>${guide?`<span>Пройдено ${done.size} из ${all.length}</span>`:''}</div>
       <div class="sk-grid">${ids.map((sk,i)=>{
         const [title,desc,kind]=topics[sk],count=lessons[sk].filter(l=>done.has(l.id)).length;
         return `<article class="sk-card"><button data-sk-open="${sk}">${img(sk)}
           <span><small>${esc(kind)}</small><strong>${title}</strong><span>${desc}</span>
           <em>${guide?`${count} / ${lessons[sk].length} · ${count?'Пройдено':'Уроки'}`:'Выбрать'} ${icon('arrow')}</em></span></button>
-          ${guide?favorite('MAIN_SKEWB-'+i,title):''}</article>`;
+          ${guide?favorite(root+'-'+i,title):''}</article>`;
       }).join('')}</div>`;
     return;
   }
@@ -97,11 +105,14 @@ function mount(host,ctx){
     let filter='Все';
     const levels=['Все',...new Set(list.map(l=>l.level).filter(Boolean))];
     const next=list.find(l=>!done.has(l.id))||list[0];
-    host.innerHTML=`${back('Все скьюбы')}<header class="sk-hero compact">
+    host.innerHTML=`${back(model?'Все модификации':'Все скьюбы')}<header class="sk-hero compact">
       <div><div class="eyebrow">${kind}</div><h1>${title}</h1><p>${desc}</p><div class="sk-row">
         <button class="sk-btn primary" data-sk-item="${next.id}">${next===list[0]?'Первый урок':'Продолжить'}</button>
         ${link('solver','Решатель')}${link('virtual-puzzles','Собрать самому')}${link('recognition','Распознавание')}</div></div>${img(id)}</header>
-      <div class="sk-caption"><h2>План сборки</h2><span>Пройдено ${list.filter(l=>done.has(l.id)).length} из ${list.length}</span></div>
+      ${model?`<section class="sk-box sk-intro"><h2>Как собрать ${esc(title)}</h2>
+        <ol>${profile.guides[id].map(step=>`<li>${esc(step)}</li>`).join('')}</ol>
+        <button class="sk-btn" data-sk-walk>Разобрать полную сборку ${icon('arrow')}</button></section>`:''}
+      <div class="sk-caption"><h2>${model?'Упражнения по этапам':'План сборки'}</h2><span>Пройдено ${list.filter(l=>done.has(l.id)).length} из ${list.length}</span></div>
       <div class="sk-row" data-tabs></div><div class="sk-grid" data-lessons></div>`;
     function filterList(){
       if(levels.length>2)host.querySelector('[data-tabs]').innerHTML=levels.map(l=>`<button class="sk-btn" aria-pressed="${filter===l}" data-level="${esc(l)}">${esc(l)}</button>`).join('');
@@ -120,7 +131,7 @@ function mount(host,ctx){
     <div class="sk-title"><div class="eyebrow">${tool?kind:title+' · '+esc(lesson.level)}</div><h1>${heading}</h1></div>
     <div data-studio></div>`;
   return import('./studio.mjs').then(mod=>{
-    if(!signal.aborted)return mod.studio(host.querySelector('[data-studio]'),{...ctx,id,mode,list,title,lesson,goPuzzle,goLesson,link});
+    if(!signal.aborted)return mod.studio(host.querySelector('[data-studio]'),{...ctx,model,profile:model?profile:undefined,id,mode,list,title,lesson,goPuzzle,goLesson,link});
   });
 }
 

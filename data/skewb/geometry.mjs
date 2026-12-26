@@ -160,7 +160,7 @@ export function geometry({id,p},list,axis,angle,turns) {
     if(rigid)points=points.map(frames[index]);
     if(id==='CONTAINER')points=points.map(container);
     if(moving[slot]&&rotate)points=points.map(rotate);
-    faces.push({points,sticker,slot,moving:moving[slot],color:body?BODY:list[sticker].color});
+    faces.push({points,sticker,slot,interior:body,moving:moving[slot],color:body?BODY:list[sticker].color});
   }
   for(const {points,index} of panels)put(points,index);
   // Seal both sides of each exposed seam. The apex lies on the motion

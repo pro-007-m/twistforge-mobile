@@ -145,13 +145,6 @@
     BLIND_NXN:()=>cube({n:6,extra:band}), SIZE_6:()=>cube({n:6}), SIZE_7:()=>cube({n:7}), BIG_MAIN:()=>cube({n:5,twist:-20}), BIG_CUBES:()=>cube({n:6,twist:19}),
     BEGIN_4X4:()=>cube({n:4}), YAU_4X4:()=>cube({n:4,faces:['WYYWWYYWWYYWWYYW','GGGGghhgggghhhhh','BBBBbccbbcbccccc']}),
     BEGIN_5X5:()=>cube({n:5}), CUB_3X3X2:()=>cube({height:2}), CUBOID_2X2X3:()=>group(cube({n:2,height:3,faces:['W','GGgghh','BBbbcc']}),'translate(11 6) scale(.83)'),
-    MAIN_OTHER3X3:()=>cube({style:'mirror',faces:['W','S','B']}), MIRROR:()=>cube({style:'mirror',faces:['W','S','D']}),
-    SUDOKU:()=>cube({style:'sudoku',faces:['W','G','B']}), GHOST:()=>cube({style:'mirror',faces:['W','S','D'],topMark:line('M10 0L73 100 M0 54L100 13','#253445',2)}),
-    GEAR:()=>cube({faces:['W','g','b'],extra:gear}), CYLINDER:drawCylinder,
-    FISHER:()=>cube({twist:32}), PRISMA:()=>pyramid(2), PYRAMORPHIX:()=>pyramid(3),
-    AXIS:()=>cube({twist:-23,faces:['W','B','G'],topMark:line('M0 0L100 100M0 100L100 0','#233450',3)}),
-    WINDMILL:()=>cube({twist:-29,faces:['W','g','O']}), TW_CUBE:()=>cube({twist:25,faces:['W','G','P']}),
-    PENROSE:()=>cube({faces:['G','W','R']}), BRICK:()=>cube({faces:['W','G','b'],height:2,twist:-10}),
     MAIN_OTHER:dodeca, MAIN_PYRAMINX:()=>pyramid(3), PYRAMINX:()=>pyramid(3), KEYHOLE:()=>pyramid(3)+circle(64,76,10,'#223049')+path('M61 79L57 97H71L67 79Z','#223049'),
     PYRAMINX_4X4:()=>pyramid(4), MEGAMINX:dodeca, SQUARE:()=>cube({twist:-26,topMark:line('M0 0L100 100M0 100L100 0','#233450',3)}),
     SQ_STAR:()=>cube({twist:27,extra:star}), PENTACLE:()=>cube({faces:['W','G','B'],extra:group(star,'translate(-26 -22)')}),
@@ -170,7 +163,10 @@
     'virtual-puzzles':()=>group(cube({n:2}),'translate(0 0) scale(.81)')+group(pyramid(3),'translate(49 47) scale(.63)')
   };
 
+  const mods=new Set(["MIRROR", "AXIS", "PYRAMORPHIX", "SUDOKU", "GHOST", "CUB_3X3X2", "PENROSE", "TW_CUBE", "WINDMILL", "BRICK", "FISHER", "PRISMA", "CYLINDER", "GEAR"]);
   function cover(key){
+    if(key==='MAIN_OTHER3X3')key='AXIS';
+    if(mods.has(key))return 'mods/art/'+key+'.png';
     if(key==='MAIN_SKEWB')key='SKEWB';
     if(Object.hasOwn(skewbs,key))return 'skewb/art/'+key+'.png';
     return render('cover-'+key,()=>{
@@ -206,6 +202,7 @@
     });
   }
   function tile(item){
+    if(item.mods)return 'mods/art/'+(item.target_phase||item.id)+'.png';
     if(item.skewb)return 'skewb/art/'+(item.target_phase||item.id)+'.png';
     if(item.dodeca)return cover("MEGAMINX");
     if(item.pyramid){

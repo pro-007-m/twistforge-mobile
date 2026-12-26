@@ -128,7 +128,7 @@ public final class MainActivity extends Activity {
             getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
                 android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT, this::handleBack);
         }
-        webView.loadUrl(START_URL + (BuildConfig.DEBUG && getPackageName().endsWith(".preview") ? "#view=phase&id=MAIN_SKEWB" : ""));
+        webView.loadUrl(START_URL + (BuildConfig.DEBUG && getPackageName().endsWith(".preview") ? "#view=phase&id=MAIN_OTHER3X3" : ""));
     }
 
     @SuppressWarnings("deprecation")

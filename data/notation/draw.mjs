@@ -1,3 +1,4 @@
+import {cutPalette,cutTone} from '../solver/interior.mjs';
 import {imageColor,normalizeImageSettings} from '../solver/image-settings.mjs';
 
 // A shared CPU projection avoids a WebGL context (and a render loop) per tile.
@@ -64,6 +65,11 @@ export function paintModel(canvas,scene,settings,small=false) {
     const rgb=imageColor(color,image).map(x=>Math.round(x*255));
     colors.set(color,'rgb('+rgb.join(',')+')');
   }
+  const cuts=cutPalette(image);
+  function wallColor(level){
+    const i=3*Math.max(0,Math.min(255,Math.round(level*255)));
+    return 'rgb('+cuts[i]+','+cuts[i+1]+','+cuts[i+2]+')';
+  }
   let bounds,oldYaw,oldPitch;
   return (fraction,view= camera(scene),hint=false)=>{
     const ratio=Math.min(small?1.8:2,window.devicePixelRatio||1);
@@ -97,8 +103,15 @@ export function paintModel(canvas,scene,settings,small=false) {
     const unit=Math.max(ratio/scale,.011);
     for(const {face,points} of faces){
       path(ctx,points,!face.cap&&face.round!==false&&points.length<=5);
-      ctx.fillStyle=colors.get(face.color);ctx.fill();
-      ctx.strokeStyle='#151b28';ctx.lineWidth=unit*(small?1.16:1.55);ctx.stroke();
+      const inside=face.cap||face.interior;
+      if(inside){
+        const level=cutTone(points);
+        const grad=ctx.createLinearGradient?.(-.4,-1.2,.4,1.2);
+        if(grad){grad.addColorStop(0,wallColor(level+.17));grad.addColorStop(1,wallColor(level-.15));}
+        ctx.fillStyle=grad||wallColor(level);
+      }else ctx.fillStyle=colors.get(face.color);
+      ctx.fill();
+      ctx.strokeStyle=inside?'#586981':'#151b28';ctx.lineWidth=unit*(inside?.65:small?1.16:1.55);ctx.stroke();
       if(hint&&face.turn===undefined){
         ctx.fillStyle='#18223455';ctx.fill();
       }

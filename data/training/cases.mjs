@@ -78,7 +78,7 @@ export async function mount(host,ctx){
     const viewOptions=cfg.kind==='cube'?views:cfg.kind==='dodecahedron'?{diagram:'Схема',free:'3D · свободно',top:'Сверху'}:{diagram:'Схема',free:'3D · свободно'};
     cfg.view=allowed(cfg.view,viewOptions);
     const entries=options(),names=cfg.size===3&&cfg.kind==='cube'&&cfg.family==='PLL';
-    const args=`${option('kind','Головоломка',{...FAMILY_NAMES,skewb:'Скьюбы'},cfg.kind)}${option('size','Размер',sizes(),cfg.size)}
+    const args=`${option('kind','Головоломка',{...FAMILY_NAMES,skewb:'Скьюбы',mods:'Модификации 3×3'},cfg.kind)}${option('size','Размер',sizes(),cfg.size)}
       ${stages?'':option('family','Раздел',entries,cfg.family)}
       ${option('mode',quiz?'Ответ':'Где собирать',quiz?controls:checks,cfg.mode)}
       ${quiz?option('view','Обзор',viewOptions,cfg.view):''}`;
@@ -458,7 +458,7 @@ export async function mount(host,ctx){
   root.addEventListener('change',e=>{
     const key=e.target.dataset.config;
     if(!key)return;
-    if(key==='kind'&&e.target.value==='skewb')return ctx.go(id,{kind:'skewb'});
+    if(key==='kind'&&['skewb','mods'].includes(e.target.value))return ctx.go(id,{kind:e.target.value});
     if(key==='variant')return variant(answer,+e.target.value);
     configure({[key]:e.target.type==='checkbox'?e.target.checked:e.target.value});
   },{signal});

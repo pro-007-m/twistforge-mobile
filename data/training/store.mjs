@@ -60,15 +60,15 @@ export function record(id,event={}){
 export function dateKey(at){
   const d=new Date(at);return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
 }
-const skTimes=prefix+'skewb-times.v1';
-export function skewbTimes(){
-  const raw=read(skTimes,[]);
-  return Array.isArray(raw)?raw.filter(t=>t?.kind==='skewb'&&Number.isFinite(t.at)&&Number.isFinite(t.ms)&&t.ms>0&&typeof t.session==='string'&&typeof t.size==='string'):[];
+const skTimes=kind=>prefix+kind+'-times.v1';
+export function skewbTimes(kind='skewb'){
+  const raw=read(skTimes(kind),[]);
+  return Array.isArray(raw)?raw.filter(t=>t?.kind===kind&&Number.isFinite(t.at)&&Number.isFinite(t.ms)&&t.ms>0&&typeof t.session==='string'&&typeof t.size==='string'):[];
 }
-export function addSkewbTime(size,session,ms){
-  const times=skewbTimes();
-  times.push({kind:'skewb',size,session,ms,at:Date.now(),dnf:false});
-  return write(skTimes,times.slice(-10000));
+export function addSkewbTime(size,session,ms,kind='skewb'){
+  const times=skewbTimes(kind);
+  times.push({kind,size,session,ms,at:Date.now(),dnf:false});
+  return write(skTimes(kind),times.slice(-10000));
 }
 export function solves(){
   const raw=read(timerKey,{}),result=[];
@@ -79,7 +79,7 @@ export function solves(){
         session:String(s.name??''),size:Number(r.puzzle||s.size||3),kind:r.kind||s.kind||'cube',parts:r.parts});
     }
   }
-  return result.concat(skewbTimes()).sort((a,b)=>a.at-b.at);
+  return result.concat(skewbTimes(),skewbTimes('mods')).sort((a,b)=>a.at-b.at);
 }
 export function summary(now=Date.now()){
   const days=read(prefix+'totals.v1',{}),timed=solves(),attempts=history();

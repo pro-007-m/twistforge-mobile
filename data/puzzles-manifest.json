@@ -48,11 +48,11 @@
     },
     {
       "path": "poly-renderer.mjs",
-      "sha256": "a17b1c42617215b0eaf3cb30cbd807919f1966fd4c70d7177ad46818f8353533"
+      "sha256": "6ece53c6c2e789a5762e28f5e52ef1416802fcbdadb4809684e08ea0e10a6c5a"
     },
     {
       "path": "renderer.mjs",
-      "sha256": "0ade5c3db9939a729417df4b607064f4938d07b8d57b84d8d42002dbdaf3d1cb"
+      "sha256": "8f77a014bba9608e978c79a0a3cf459da98fb49bf546bd420b19ec363daa50df"
     },
     {
       "path": "scramble.mjs",
@@ -96,7 +96,7 @@
     },
     {
       "path": "tool.mjs",
-      "sha256": "8c9ec868280414a259d289f199e157e21fac02408f45779c33097b9758fc250f"
+      "sha256": "1729f9b16e7dabbead248d9c0168e19596102dd9df2cfda0258370623d7aa939"
     },
     {
       "path": "vendor/cubing/alg/index.js",

@@ -14,7 +14,7 @@ export function mountProgress(host,ctx){
   const measured=attempts.filter(e=>e.id==='recognition'&&e.ms>0);
   const mean=measured.reduce((sum,e)=>sum+e.ms,0)/Math.max(measured.length,1);
   const devices=new Map();
-  for(const item of timed.slice().reverse())devices.set(item.kind+':'+item.size,item.kind==='skewb'?item.session:family(item.kind)+' '+item.size+'×'+item.size);
+  for(const item of timed.slice().reverse())devices.set(item.kind+':'+item.size,['skewb','mods'].includes(item.kind)?item.session:family(item.kind)+' '+item.size+'×'+item.size);
   const timedGroups=[...devices];
   const picks=topics.filter(row=>!row.mastered||row.score>=2).slice(0,5);
   const list=(items)=>items.map(row=>`<button data-repeat="${topics.indexOf(row)}"><span><small>${names[row.last.id]} · ${esc(row.last.params?.family||row.last.params?.mode||'Практика')}</small><b>${esc(row.last.label)}</b><small>${row.reason}${row.avg?' · '+msText(row.avg):''}</small></span>${icon('arrow')}</button>`).join('');

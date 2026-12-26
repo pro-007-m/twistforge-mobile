@@ -16,7 +16,7 @@ const visual=(n,setup='',focus='all',top=false)=>`<span class="dd-art">${art(n,s
 const button=(id,label,primary=false)=>`<button type="button" class="dd-btn${primary?' dd-primary':''}" data-dd="${id}">${label}</button>`;
 const groupTitles={basics:'Основы',method:'Пошаговая сборка',speed:'Скоростная сборка'};
 function switcher(){
- return `<nav class="py-switch" aria-label="Головоломка"><button data-dd="cubes">Кубики</button><button data-dd="pyramids">Пирамидки</button><button aria-pressed="true" disabled>Додекаэдры</button><button data-dd="skewb" aria-label="Решатель для скьюбов">Скьюбы</button></nav>`;
+ return `<nav class="py-switch" aria-label="Головоломка"><button data-dd="cubes">Кубики</button><button data-dd="pyramids">Пирамидки</button><button aria-pressed="true" disabled>Додекаэдры</button><button data-dd="skewb" aria-label="Решатель для скьюбов">Скьюбы</button><button data-dd="mods">Модификации 3×3</button></nav>`;
 }
 function picker(h,c){
  const last=load('last');
@@ -76,6 +76,7 @@ export async function mount(host,ctx){
    if(!cmd)return;
    const [action,value]=cmd.split(':');
    switch(action){
+    case 'mods':return navigate({type:'tool',id:'solver',kind:'mods'});
     case 'skewb':return navigate({type:'tool',id:'solver',kind:'skewb'});
     case 'cubes':return navigate({type:'tool',id:'solver'});
     case 'pyramids':return navigate({type:'tool',id:'solver',kind:'pyramid'});

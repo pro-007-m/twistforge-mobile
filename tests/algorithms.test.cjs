@@ -197,8 +197,8 @@ test('blind entries match the 39 lessons and stay out of HTML algorithm extracti
   }
 });
 
-test('catalog-wide preparation preserves all 186 article texts, images and prior copyable sequences', async t => {
-  assert.equal(records.length, 186, 'Unexpected article corpus: review source migration before changing this count');
+test('catalog-wide preparation preserves all 83 article texts, images and prior copyable sequences', async t => {
+  assert.equal(records.length, 83, 'Unexpected article corpus: review source migration before changing this count');
   const oldCandidate = text => {
     const value = text.trim();
     return value.length >= 7 && value.length <= 500 &&
@@ -249,7 +249,7 @@ test('catalog-wide preparation preserves all 186 article texts, images and prior
   const cards = ['advanced','basics'].flatMap(file=>JSON.parse(read('pocket/'+file+'.json')));
   assert.equal(cards.length,158);
   assert.ok(cards.every(c=>c.setup && c.algorithms.length===3 && new Set(c.algorithms).size===3));
-  assert.ok(linkedSequences >= 7, 'Linked formula coverage unexpectedly shrank');
+  assert.ok(linkedSequences >= 3, 'Linked formula coverage unexpectedly shrank');
   // 17 old 4x4 articles moved to interactive lessons. Check the migrated corpus separately.
   const four = (await import('../data/four/cases.mjs')).lessons.flatMap(l=>l.cases);
   assert.equal(four.length,36);
@@ -263,10 +263,15 @@ test('catalog-wide preparation preserves all 186 article texts, images and prior
   assert.equal(skewb.length, 6);
   assert.equal(skewb.flat().length, 32);
   assert.ok(skewb.flat().every(lesson => lesson.alg && lesson.setup));
-  assert.ok(priorSequences >= 236, `Legacy copy coverage unexpectedly shrank: ${priorSequences}`);
+  // The previous 103 static articles were migrated to 14 shape-mod courses.
+  const mods = Object.values((await import('../data/mods/lessons.mjs')).lessons);
+  assert.equal(mods.length, 14);
+  assert.equal(mods.flat().length, 105);
+  assert.ok(mods.flat().every(lesson => lesson.alg && lesson.setup));
+  assert.ok(priorSequences >= 83, `Legacy copy coverage unexpectedly shrank: ${priorSequences}`);
   assert.ok(squareSequences >= 26, `Numeric notation coverage unexpectedly shrank: ${squareSequences}`);
-  assert.ok(formulaCount >= 389, `New extraction missed the labeled/plain formulas: only ${formulaCount}`);
-  assert.ok(pagesWithFormulas >= 146, `Too few article pages expose formulas: ${pagesWithFormulas}`);
+  assert.ok(formulaCount >= 205, `New extraction missed the labeled/plain formulas: only ${formulaCount}`);
+  assert.ok(pagesWithFormulas >= 74, `Too few article pages expose formulas: ${pagesWithFormulas}`);
   assert.equal(digest(read('catalog.json')), digest(catalogSource), 'Tests or preparation modified the source catalog');
   assert.equal(digest(read('trainer-data.json')), digest(trainerSource), 'Tests or preparation modified trainer source data');
   t.diagnostic(`${records.length} articles; ${pagesWithFormulas} pages with formulas; ${formulaCount} copy blocks; ${priorSequences} legacy, ${squareSequences} numeric and ${linkedSequences} linked sequences retained.`);

@@ -3,7 +3,7 @@ import {createPolyPuzzle} from '../puzzles/poly-core.mjs';
 const CUT='#222934';
 const WHITE='#F8F8F8', YELLOW='#FFE600', RED='#F52A32', GREEN='#00C853', BLUE='#1565E8', ORANGE='#FF7A00';
 const direction=prime=>prime?'против часовой стрелки':'по часовой стрелке';
-const face=(points,color,turn)=>turn===undefined?{points,color,band:0}:{points,color,turn,band:1};
+const face=(points,color,turn)=>({points,color,interior:color===CUT,...(turn===undefined?{band:0}:{turn,band:1})});
 
 function pyramid(order,move){
   if(!/^(?:[URLB]w?|[urlb]|[yz])'?$/.test(move))throw new RangeError('Неизвестный ход пирамидки.');

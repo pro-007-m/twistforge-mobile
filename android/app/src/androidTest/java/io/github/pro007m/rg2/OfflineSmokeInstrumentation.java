@@ -403,7 +403,7 @@ public final class OfflineSmokeInstrumentation extends Instrumentation {
                 const pairs=c.phases.some(p=>p.id==='F2L_CASES');
                 const coll=c.phases.some(p=>p.id==='COLL_CASES');
                 const phaseCount=85+Number(pairs)+Number(coll);
-                const itemCount=850+(pairs?42:0)+(coll?40:0);
+                const itemCount=852+(pairs?42:0)+(coll?40:0);
                 if(c.phases.length!==phaseCount||a.items.size!==itemCount)throw Error('catalog counts '+c.phases.length+'/'+a.items.size);
                 const checked=[];
                 for(const asset of sample){
@@ -501,13 +501,31 @@ public final class OfflineSmokeInstrumentation extends Instrumentation {
                   if(oldSk===null)localStorage.removeItem('twistforge.training.skewb.v1');
                   else localStorage.setItem('twistforge.training.skewb.v1',oldSk);
                 }
+                const oldMods=localStorage.getItem('twistforge.training.mods.v1');
+                try{
+                  q('#category-nav [title="Модификации 3×3"]').click();
+                  const ghost=await wait('[data-sk-open=GHOST]');
+                  if(document.querySelectorAll('[data-sk-open]').length!==14)throw Error('Mod picker');
+                  ghost.click();
+                  (await wait('[data-sk-item="GHOST-0"]')).click();
+                  const frame=await wait('[data-act=frame]');
+                  frame.click();
+                  if(frame.getAttribute('aria-pressed')!=='true'||q('.sk-stage canvas').width<50)throw Error('Ghost frame');
+                  q('[data-sk-up]').click();
+                  (await wait('[data-sk-walk]')).click();
+                  await wait('[data-jump]');
+                  if(document.querySelectorAll('[data-jump]').length<2)throw Error('Mod walkthrough');
+                }finally{
+                  if(oldMods===null)localStorage.removeItem('twistforge.training.mods.v1');
+                  else localStorage.setItem('twistforge.training.mods.v1',oldMods);
+                }
                 RG2App.navigate({type:'settings'});
                 for(const theme of ['graphite','atelier','graphite']){
                   const input=document.querySelector('input[name="theme"][value="'+theme+'"]');
                   if(!input)throw Error('theme radio missing');input.checked=true;input.dispatchEvent(new Event('change',{bubbles:true}));
                   if(document.documentElement.dataset.theme!==theme||localStorage.getItem('rg2.theme')!==theme)throw Error('theme failed '+theme);
                 }
-                return {tiles:9,overview:true,timerFullscreen:true,skewbSolver:true,cloverLesson:true,route:RG2App.state.route,theme:RG2App.state.effectiveTheme,storedTheme:localStorage.getItem('rg2.theme')};
+                return {tiles:9,overview:true,timerFullscreen:true,skewbSolver:true,cloverLesson:true,modsLesson:true,modsSolver:true,route:RG2App.state.route,theme:RG2App.state.effectiveTheme,storedTheme:localStorage.getItem('rg2.theme')};
                 """, 60000));
             screenshot("03-settings-graphite-portrait");
             JSONObject persistence = evalObject("({article:window.__smokeArticle,theme:localStorage.getItem('rg2.theme')})");
@@ -1331,7 +1349,7 @@ public final class OfflineSmokeInstrumentation extends Instrumentation {
             if(d.spec.kind!=='cube'||d.spec.size!==3||d.state.length!==54||d.state[31]!==0||!d.solved)throw Error('initial cube/frame invalid');
             if(!gl||gl.isContextLost()||d.visual.contextLost||!d.visual.opaqueCaps||d.visual.caps!==54||rect.width<100||rect.height<100)throw Error('virtual WebGL2 cube unavailable');
             if(d.visual.state.some((v,i)=>v!==d.state[i]))throw Error('virtual renderer disagrees with logical state');
-            if(Array.from(h.querySelectorAll('[data-setting="kind"] option'),o=>o.value).join(',')!=='cube,pyramid,dodecahedron,skewb')throw Error('virtual puzzle families missing');
+            if(Array.from(h.querySelectorAll('[data-setting="kind"] option'),o=>o.value).join(',')!=='cube,pyramid,dodecahedron,skewb,mods')throw Error('virtual puzzle families missing');
             return {spec:d.spec,whiteDown:true,webgl2:true,opaqueCaps:d.visual.opaqueCaps,quality:d.visual.quality,canvas:{width:canvas.width,height:canvas.height}};
             """, 10000));
         screenshot("07-virtual-cube-portrait");

@@ -1,3 +1,4 @@
+import {interiorMaterial} from './interior.mjs';
 import * as THREE from './vendor/three.module.js';
 import {RoundedBoxGeometry} from './vendor/addons/geometries/RoundedBoxGeometry.js';
 import {EffectComposer} from './vendor/addons/postprocessing/EffectComposer.js';
@@ -24,7 +25,7 @@ export function createRenderer(container,{onPaint=()=>{},appearance=null}={}){
   // Unlit materials keep the editor's colors identical on every cube face.
   const colors=[...PALETTE,'#747e8a'].map(color=>new THREE.MeshBasicMaterial({color,vertexColors:true}));
   const fillColors=[...PALETTE,'#747e8a'].map(color=>new THREE.MeshBasicMaterial({color}));
-  const bodyMaterial=new THREE.MeshBasicMaterial({color:0x141922});
+  const bodyMaterial=interiorMaterial(THREE);
   const bodyGeometry=new RoundedBoxGeometry(.90,.90,.90,3,.075);
   const coreGeometry=new THREE.SphereGeometry(.77,20,16),core=new THREE.Mesh(coreGeometry,bodyMaterial);root.add(core);
   const capGeometries=new Map(),caps=[],cubies=[];
@@ -60,7 +61,7 @@ export function createRenderer(container,{onPaint=()=>{},appearance=null}={}){
       if(neon)material.color.multiplyScalar(1+imageSettings.glow/100*.65);
       fillColors[index].color.copy(material.color).multiplyScalar(.70);
     });
-    bodyMaterial.color.setRGB(...imageColor('#141922',imageSettings),THREE.SRGBColorSpace);
+    bodyMaterial.userData.setCutAppearance(imageSettings);
     draw();
   }
   function setState(next){
@@ -71,7 +72,8 @@ export function createRenderer(container,{onPaint=()=>{},appearance=null}={}){
       const group=new THREE.Group(),position=[x,y,z];group.position.set(x*CELL_PITCH,y*CELL_PITCH,z*CELL_PITCH);group.userData.position=position;
       const stickers=FACELETS.filter(f=>f.position.every((v,i)=>v===position[i]));
       const bodyColors=[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]].map(n=>{
-        const f=stickers.find(f=>f.normal.every((v,i)=>v===n[i]))||stickers[0];
+        const f=stickers.find(f=>f.normal.every((v,i)=>v===n[i]));
+        if(!f)return bodyMaterial;
         return fillColors[state[f.index]>=0&&state[f.index]<6?state[f.index]:6];
       });
       group.add(new THREE.Mesh(bodyGeometry,bodyColors));root.add(group);cubies.push(group);positions.set(position.join(','),group);

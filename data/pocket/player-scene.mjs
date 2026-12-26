@@ -1,3 +1,4 @@
+import {interiorMaterial} from '../solver/interior.mjs';
 import * as THREE from '../solver/vendor/three.module.js';
 import {PALETTE} from '../puzzles/renderer.mjs';
 import {capRadii,createCapGeometry,CELL_PITCH} from '../solver/model-geometry.mjs';
@@ -73,7 +74,7 @@ export function createScene(host,{ids,colors,labels,marked,signal,onUnavailable}
   const own=x=>{owned.add(x);return x;};
   const paint=options=>own(new THREE.MeshBasicMaterial(options));
   const palette=COLORS.map(()=>paint({vertexColors:true}));
-  const bodyPaint=paint({color:0x151b26});
+  const bodyPaint=own(interiorMaterial(THREE));
   const bodyGeometry=own(new RoundedBoxGeometry(.98,.98,.98,2,.095));
   scene.add(new THREE.Mesh(own(new THREE.SphereGeometry(.73,20,16)),bodyPaint));
   const cap=own(cornerCap());
@@ -147,6 +148,7 @@ export function createScene(host,{ids,colors,labels,marked,signal,onUnavailable}
     const neon=root.dataset.theme==='graphite'&&root.dataset.modelNeon==='on';
     const surface=win.getComputedStyle(host).getPropertyValue('--surface').trim();
     scene.background=new THREE.Color(surface||'#fffefa');
+    bodyPaint.userData.setCutAppearance(image);
     palette.forEach((mat,i)=>{
       mat.color.setRGB(...imageColor(COLORS[i],image),THREE.SRGBColorSpace);
       if(neon&&i<6)mat.color.multiplyScalar(1+image.glow*.0065);

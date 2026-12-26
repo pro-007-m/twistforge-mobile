@@ -18,7 +18,7 @@ function favorite(c,i){
 const tile=(target,title,body,image,note,star='')=>`<article class="fc-tile"><button data-py="${target}">${image}<span><small>${note}</small><b>${title}</b><span>${body}</span></span></button>${star}</article>`;
 function picker(h,c){
  const solve=c.solver;
- h.innerHTML=`${solve?'<div class="py-switch"><button data-py="cubes">Кубики</button><button aria-pressed="true" disabled>Пирамидки</button><button data-py="dodeca">Додекаэдры</button><button data-py="skewb" aria-label="Решатель для скьюбов">Скьюбы</button></div>':''}
+ h.innerHTML=`${solve?'<div class="py-switch"><button data-py="cubes">Кубики</button><button aria-pressed="true" disabled>Пирамидки</button><button data-py="dodeca">Додекаэдры</button><button data-py="skewb" aria-label="Решатель для скьюбов">Скьюбы</button><button data-py="mods">Модификации 3×3</button></div>':''}
  <header class="fc-hero"><div><div class="eyebrow">${solve?'Решатель':'Школа TwistForge'}</div><h1>${solve?'Выберите размер':'Пирамидки'}</h1>
  <p>${solve?'Укажите число треугольников вдоль ребра. Затем введите скрамбл или раскрасьте грани. Для 3×3 доступна камера.':'Начните с классической пирамидки или выберите число делений на ребре своей модели.'}</p>
  <div class="fc-actions"><button class="fc-primary" data-py="n:3">${solve?'Решить 3×3':'Открыть 3×3'}</button><button data-py="custom">Свой размер · до 20</button></div></div>${cover(3)}</header>
@@ -84,7 +84,8 @@ export async function mount(host,ctx){
   const [action,id]=b.dataset.py.split(':');
   switch(action){
    case 'dodeca':return navigate({type:'tool',id:'solver',kind:'dodecahedron'});
-   case 'skewb':return navigate({type:'tool',id:'solver',kind:'skewb'});
+   case 'mods':return navigate({type:'tool',id:'solver',kind:'mods'});
+    case 'skewb':return navigate({type:'tool',id:'solver',kind:'skewb'});
     case 'cubes':return navigate({type:'tool',id:'solver'});
    case 'custom':{const f=host.querySelector('[data-order]');f.hidden=!f.hidden;if(!f.hidden){f.querySelector('input').focus();f.querySelector('input').select();}return;}
    case 'menu':return choose();
