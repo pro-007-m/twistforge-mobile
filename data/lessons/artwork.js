@@ -167,6 +167,7 @@
     'ROUX-2':()=>cube({faces:['YDYDYDYDY','GDBggghhh','RDObbbccc']}),
     'ROUX-3':()=>cube({faces:['YNYNNNYNY','GNGggghhh','BNBbbbccc']}),
     favorites:()=>cube({extra:star}), tools:()=>cube({faces:mixed,twist:-19}),
+    progress:()=>group(clock,'translate(0 28) scale(.74)')+group(cube({n:2,twist:17}),'translate(58 1) scale(.56)'),
     timer:()=>clock, scramble:()=>cube({faces:mixed,extra:group(arrows,'translate(0 21)')}),
     pll:()=>cube({faces:['Y','GRGggghhh','BOBbbbccc'],twist:-14}),
     alphabet:()=>cube({faces:['W','G','B'],extra:`<text x="64" y="92" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="59" stroke="#1f2c46" stroke-width="7" paint-order="stroke" fill="#fff5df">А</text>`}),

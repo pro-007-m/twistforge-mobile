@@ -65,7 +65,7 @@ export async function mount(host,ctx){
   if(size===3){
     const cfop=await import('./tool.mjs');
     if(signal.aborted)return;
-    const dispose=cfop.mount(host);
+    const dispose=cfop.mount(host,ctx.scramble);
     signal.addEventListener('abort',dispose,{once:true});
     return;
   }

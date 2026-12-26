@@ -2208,34 +2208,6 @@
       ],
       "visibleTextSha256": "322f112ca3a1f8a55fc5ff4ea6e0ffa1c5eca28dd8e7aa8119e6f57566efb1b2"
     },
-    "GAMES-0": {
-      "sha256": "3803c696309a97740729e8b0a912c965b572f0c0b5184a5da225aa77e1a39ad1",
-      "assets": [
-        "images/trainers/scramble_gen.png"
-      ],
-      "visibleTextSha256": "7222e8253539ce9678c30bb3e94624af957e7198ca676796cb308baedc832160"
-    },
-    "GAMES-1": {
-      "sha256": "d09b91249f3e006a37a6951a69e30c609880cab7db126bab514d75f56068ca79",
-      "assets": [
-        "images/trainers/timer.png"
-      ],
-      "visibleTextSha256": "b636cdb0ffdf9408560817b05baec05231d26b95a8053ed1901d0b58ea8a4041"
-    },
-    "GAMES-2": {
-      "sha256": "866e0bfb30407514fc0be66d73c90151bc875776c11ff22369ed5dded3ae2414",
-      "assets": [
-        "images/trainers/pll_trainer.png"
-      ],
-      "visibleTextSha256": "37e0c10f079551f3922fb5ea37b08608186e6b0b883e4b3175a4736e1f9446ad"
-    },
-    "GAMES-3": {
-      "sha256": "45ea1970331c0698526bb41b8735576c311946d3b897bb29e41df1ffddc90ca8",
-      "assets": [
-        "images/trainers/azbuka_trainer.png"
-      ],
-      "visibleTextSha256": "830ccaa092a9d2ff1c57c5f57b1ff0dc26c2e73f7d7f549f126b9781a477abf9"
-    },
     "ABOUT-0": {
       "sha256": "3ba2b72a0873704d7ae2ead04a6b7a6a82d198a639d12b51f758cf651eedf7fd",
       "assets": [
@@ -2274,43 +2246,6 @@
     "images/main_other3x3/tw_cube/tw_cube_8_2.png",
     "images/main_other3x3/windmill/windmill_6.png",
     "images/main_skewb/skewb/skewb_3_6.png",
-    "images/trainers/azbuka_cube/azbuka_slot_0.png",
-    "images/trainers/azbuka_cube/azbuka_slot_1.png",
-    "images/trainers/azbuka_cube/azbuka_slot_2.png",
-    "images/trainers/azbuka_cube/azbuka_slot_3.png",
-    "images/trainers/azbuka_cube/azbuka_slot_4.png",
-    "images/trainers/azbuka_cube/azbuka_slot_5.png",
-    "images/trainers/azbuka_cube/azbuka_slot_6.png",
-    "images/trainers/delete_icon.png",
-    "images/trainers/ic_help.png",
-    "images/trainers/ic_settings.png",
-    "images/trainers/ok_icon.png",
-    "images/trainers/pll_cube_2side/pll_2s.png",
-    "images/trainers/pll_cube_2side/pll_2s_front.png",
-    "images/trainers/pll_cube_2side/pll_2s_front_1.png",
-    "images/trainers/pll_cube_2side/pll_2s_front_2.png",
-    "images/trainers/pll_cube_2side/pll_2s_front_3.png",
-    "images/trainers/pll_cube_2side/pll_2s_right.png",
-    "images/trainers/pll_cube_2side/pll_2s_right_1.png",
-    "images/trainers/pll_cube_2side/pll_2s_right_2.png",
-    "images/trainers/pll_cube_2side/pll_2s_right_3.png",
-    "images/trainers/pll_cube_2side/pll_2s_top.png",
-    "images/trainers/pll_cube_3side/pll_3s.png",
-    "images/trainers/pll_cube_3side/pll_3s_front.png",
-    "images/trainers/pll_cube_3side/pll_3s_front_1.png",
-    "images/trainers/pll_cube_3side/pll_3s_front_2.png",
-    "images/trainers/pll_cube_3side/pll_3s_front_3.png",
-    "images/trainers/pll_cube_3side/pll_3s_left.png",
-    "images/trainers/pll_cube_3side/pll_3s_left_1.png",
-    "images/trainers/pll_cube_3side/pll_3s_left_2.png",
-    "images/trainers/pll_cube_3side/pll_3s_left_3.png",
-    "images/trainers/pll_cube_3side/pll_3s_right.png",
-    "images/trainers/pll_cube_3side/pll_3s_right_1.png",
-    "images/trainers/pll_cube_3side/pll_3s_right_2.png",
-    "images/trainers/pll_cube_3side/pll_3s_right_3.png",
-    "images/trainers/pll_cube_3side/pll_3s_top.png",
-    "images/trainers/timer/left_hand.png",
-    "images/trainers/timer/right_hand.png",
     "sounds/metronom.mp3"
   ],
   "retired": [
@@ -2347,6 +2282,10 @@
     "BLIND_4X4-3",
     "BLIND_4X4-4",
     "BLIND_4X4-5",
+    "GAMES-0",
+    "GAMES-1",
+    "GAMES-2",
+    "GAMES-3",
     "KEYHOLE-0",
     "KEYHOLE-1",
     "KEYHOLE-2",

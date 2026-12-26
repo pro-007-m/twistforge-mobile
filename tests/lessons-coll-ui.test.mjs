@@ -105,12 +105,13 @@ test('COLL catalogue, player, personal AUF confirmation, timer, favourites, sear
   w.injectedPlayer={mount:(host,options)=>mount(host,{...options,renderCube})};
   w.eval(read('algorithms.js'));
   w.eval(read('lessons/boot.js').replace("import('./oll.mjs')","Promise.resolve(window.injectedLessons)"));
-  w.eval(read('app.js').replace("import('./lessons/snowflake.mjs')","Promise.resolve(window.injectedPlayer)"));
+  w.trainingUI=await import('../data/training/hub.mjs');
+  w.eval(read('app.js').replace("import('./training/hub.mjs')","Promise.resolve(window.trainingUI)").replace("import('./lessons/snowflake.mjs')","Promise.resolve(window.injectedPlayer)"));
   const app=w.RG2App;
   assert.equal(await app.ready,true);
   assert.equal(all('.coll-collection .oll-open').length,40);
   app.navigate({type:'tools'});
-  click('.menu-grid [data-route*="COLL_CASES"]');
+  click('.tr-catalogs [data-route*="COLL_CASES"]');
   for(const [i,count] of [6,4,6,6,6,6,6].entries()){
     click('.pair-filters [data-filter="'+i+'"]');
     assert.equal(all('.oll-tile:not([hidden])').length,count);

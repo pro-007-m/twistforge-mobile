@@ -1,0 +1,89 @@
+/* TwistForge practice workspace */
+.tr-home,.tr-progress,.tr-page{min-width:0;container:tf-work / inline-size}
+.tr-page.tc-expanded{container:none}
+.tr-home .tr-catalog-title{margin:28px 0 12px;font-size:18px}
+.tr-home .tr-catalogs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(144px,100%),1fr));gap:10px}
+.tr-home .tr-catalogs button{justify-content:space-between}
+.tr-head [data-tr-star][aria-pressed=true] svg{fill:currentColor}
+.tr-title,.tr-between,.tr-actions,.tr-arrange,.tr-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.tr-head{margin:0 0 12px}.tr-head .back-link{margin:0}
+.tr-home h1,.tr-page>h1{font:700 clamp(28px,4vw,46px)/1.14 var(--heading-font);letter-spacing:-.03em;margin:0}
+.tr-page>h1{font-size:clamp(26px,3vw,37px);margin:0 0 20px}
+.tr-home h2,.tr-progress h2{font:650 21px/1.26 'Segoe UI Variable Display','Segoe UI',sans-serif;letter-spacing:-.018em;margin:0}
+.tr-home button,.tr-quiet,.tr-cta,.tr-progress button{transition:background-color .15s,border-color .15s,box-shadow .15s}
+.tr-quiet,.tr-cta,.tr-arrange button,.tr-progress select{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 15px;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;font-weight:600;line-height:1.3;color:var(--ink);font-size:14px}
+.tr-quiet svg,.tr-cta svg,.tr-home svg,.tr-progress svg{width:18px;height:18px;flex:none}
+.tr-quiet:hover,.tr-quiet[aria-pressed=true],.tr-arrange button:hover,.tr-arrange button[aria-pressed=true]{color:var(--accent);border-color:var(--accent);background:var(--soft)}
+.tr-cta{background:var(--accent);color:var(--accent-contrast);border-color:var(--accent)}
+.tr-cta:hover{filter:brightness(1.09)}
+.tr-splash{display:grid;grid-template-columns:1.3fr minmax(100px,.52fr) 1fr;align-items:center;gap:18px;background:linear-gradient(112deg,var(--soft),var(--surface));border:1px solid var(--line);padding:24px 26px;border-radius:20px;margin-top:22px;position:relative;overflow:hidden}
+.tr-splash .eyebrow{margin-bottom:9px}
+.tr-splash h2{font:700 clamp(21px,2.4vw,30px)/1.16 var(--heading-font);max-width:22em;text-wrap:balance;overflow-wrap:anywhere}
+.tr-actions{margin-top:19px;justify-content:flex-start;gap:9px}
+.tr-sculpt{display:grid;place-items:center;isolation:isolate;position:relative;aspect-ratio:1;max-width:176px;width:100%;justify-self:center}
+.tr-sculpt:before,.tr-sculpt:after{content:'';position:absolute;inset:0;border:1px solid color-mix(in srgb,var(--accent) 21%,transparent);border-radius:50%;z-index:-1}
+.tr-sculpt:after{inset:10%;background:var(--soft);border:0}
+.tr-sculpt img{width:72%;transform:rotate(-9deg);filter:drop-shadow(0 10px 11px #19274026)}
+.tr-overview{text-align:left;color:var(--ink);border:1px solid var(--line);padding:18px;border-radius:15px;background:var(--surface);display:grid;gap:12px;min-width:0}
+.tr-overview>span:first-child{display:flex;justify-content:space-between;align-items:center;font-size:16px;font-weight:650}
+.tr-overview>span:first-child svg{color:var(--accent)}
+.tr-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;font-size:13px;color:var(--muted)}
+.tr-metrics span{display:grid;gap:1px}
+.tr-metrics b{color:var(--ink);font-size:clamp(18px,2vw,24px);font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.tr-home small,.tr-progress small{font-size:13px;color:color-mix(in srgb,var(--muted) 80%,var(--ink));font-weight:400;line-height:1.45}
+.tr-home h2.tr-caption{display:flex;align-items:center;gap:12px;margin:27px 0 14px;font-size:18px}
+.tr-caption span{color:var(--accent);background:var(--soft);padding:3px 8px;border-radius:7px;letter-spacing:.08em;font:600 12px/1.4 Consolas,monospace}
+.tr-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.tr-tile{min-width:0;display:grid;grid-template-rows:1fr auto;border-radius:15px;border:1px solid var(--line);background:var(--surface);transition:box-shadow .18s,border-color .18s}
+.tr-open{display:grid;grid-template-columns:clamp(55px,6cqw,76px) 1fr 16px;align-items:center;gap:13px;background:none;border:0;text-align:left;width:100%;padding:20px 16px;min-height:128px;border-radius:inherit}
+.tr-open>span{display:grid;gap:5px;min-width:0}
+.tr-open strong{font-size:17px;font-weight:650;line-height:1.22;letter-spacing:-.02em;overflow-wrap:anywhere}
+.tr-open img.tf-cover{width:100%;height:auto;max-width:86px;filter:drop-shadow(0 5px 5px #1f28311a)}
+.tr-open svg{color:var(--muted);align-self:end}
+.tr-tile:hover,.tr-overview:hover{border-color:var(--accent);box-shadow:var(--shadow)}
+.tr-help{margin:20px 0;padding:16px;background:var(--soft);border-radius:14px}
+.tr-help button{background:transparent;border:0;text-decoration:underline;color:var(--accent)}
+.tr-arrange{justify-content:flex-end;gap:5px;padding:10px;border-top:1px solid var(--line)}
+.tr-arrange button{padding:9px;min-width:40px}.tr-arrange button:first-child{margin-right:auto}.tr-arrange button:disabled{opacity:.3}
+.tr-progress{display:grid;gap:16px}
+.tr-progress article,.tr-progress details,.tr-boxes>div{padding:22px;border-radius:16px;border:1px solid var(--line);background:var(--surface);min-width:0;overflow-wrap:anywhere}
+.tr-progress summary{cursor:pointer;font-size:17px;font-weight:650}
+.tr-boxes,.tr-pair{display:grid;gap:13px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.tr-pair{grid-template-columns:1fr 1fr}.tr-boxes>div{padding:16px}
+.tr-boxes strong{display:block;font-variant-numeric:tabular-nums;font-size:clamp(18px,2.1vw,26px)}
+.tr-repeats{margin-top:12px;max-height:460px;overflow:auto}
+.tr-repeats [data-repeat]{width:100%;display:flex;align-items:center;text-align:left;justify-content:space-between;gap:12px;background:none;padding:12px 4px;border:0;border-top:1px solid var(--line)}
+.tr-repeats [data-repeat]:hover{background:var(--soft)}
+.tr-repeats [data-repeat] span{display:grid;gap:2px}.tr-repeats b{font-size:16px}
+.tr-progress .tr-between{margin:10px 0}
+.tr-bars{display:flex;gap:3px;align-items:end;height:103px;padding:10px 0 3px}
+.tr-bars button{display:flex;align-items:end;padding:0;flex:1;background:transparent;border:0;height:100%}
+.tr-bars button:before{content:'';display:block;width:100%;background:var(--accent);height:max(3px,var(--height));border-radius:5px}
+.tr-bars button:focus,.tr-bars button:hover{background:var(--soft)}
+.tr-results{max-height:240px;overflow:auto}
+.tr-transfer p{max-width:65ch}
+@container tf-work (max-width:1000px){
+  .tr-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tr-grid>.tr-tile:last-child:nth-child(odd){grid-column:1/-1}
+  .tr-splash{grid-template-columns:1.2fr 1fr;padding:20px}.tr-sculpt{display:none}
+}
+@container tf-work (max-width:680px){
+  .tr-splash{grid-template-columns:1fr;gap:14px;padding:16px;border-radius:16px;margin-top:15px}
+  .tr-splash h2{font-size:22px}.tr-overview{padding:12px;gap:6px}.tr-overview small{display:none}
+  .tr-splash .tr-actions{margin-top:14px}.tr-actions button,.tr-title button,.tr-head button{padding:10px;min-height:44px;font-size:13px}
+  .tr-pair{grid-template-columns:1fr}.tr-boxes{grid-template-columns:1fr 1fr;gap:8px}.tr-progress article,.tr-progress details,.tr-boxes>div{padding:14px}
+  .tr-grid{gap:9px}.tr-open{padding:14px;min-height:0;display:flex;align-items:flex-start;flex-direction:column;justify-content:start;gap:10px;position:relative}
+  .tr-open img.tf-cover{width:50px;height:52px}.tr-open>svg{position:absolute;right:12px;top:17px}
+  .tr-open strong{font-size:16px}.tr-open small{font-size:13px}
+  .tr-arrange{justify-content:space-between}.tr-arrange button:first-child{width:100%}
+  .tr-title h1{font-size:28px}.tr-home h2.tr-caption{margin-top:21px}
+}
+@container tf-work (max-width:365px){
+  .tr-title h1{font-size:25px}.tr-title button svg{display:none}.tr-open{padding:12px 10px}.tr-open strong{font-size:15px}
+  .tr-splash .tr-actions button{flex:auto}
+}
+@container tf-work (min-width:296px) and (max-width:680px){
+  .tr-grid>.tr-tile:last-child:nth-child(odd) .tr-open{display:grid;grid-template-columns:50px minmax(0,1fr) 18px;align-items:center;gap:14px}
+  .tr-grid>.tr-tile:last-child:nth-child(odd) .tr-open>svg{position:static;align-self:center}
+}
+@container tf-work (max-width:295px){.tr-grid{grid-template-columns:1fr}}

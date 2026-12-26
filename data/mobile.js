@@ -1,7 +1,7 @@
 /* Native Android integration. The library and solver stay fully local. */
 (() => {
   'use strict';
-  const VERSION='1.17.0', RELEASES='https://github.com/pro-007-m/twistforge-mobile/releases/latest';
+  const VERSION='1.18.0', RELEASES='https://github.com/pro-007-m/twistforge-mobile/releases/latest';
   const $=selector=>document.querySelector(selector);
   let nativeInfo=null,menuObserver=null,initialized=false,updateUi=null;
   function post(type,values={}) {
@@ -43,6 +43,10 @@
     const editor=document.querySelector('dialog.oll-panel[open].editing .lab-edit');
     if(editor){editor.click();return true;}
     if(window.TwistForgeReview?.handleBack?.())return true;
+    const timerCancel=document.querySelector('.tc-timer.tc-busy [data-cancel]');
+    if(timerCancel){timerCancel.click();return true;}
+    const timerExit=document.querySelector('.tc-timer.tc-focus [data-focus]');
+    if(timerExit){timerExit.click();return true;}
     const fullscreen=document.querySelector('.puz-fullscreen');
     if(fullscreen){fullscreen.classList.remove('puz-fullscreen');fullscreen.dispatchEvent(new Event('rg2:puzzle-fullscreen-change',{bubbles:true}));return true;}
     if(document.fullscreenElement){document.exitFullscreen().catch(()=>{});return true;}
@@ -65,7 +69,7 @@
     return false;
   }
   function exportData(){
-    const data={};for(let i=0;i<localStorage.length;i++){const key=localStorage.key(i);if(key?.startsWith('rg2.'))data[key]=localStorage.getItem(key);}
+    const data={};for(let i=0;i<localStorage.length;i++){const key=localStorage.key(i);if(window.RG2Storage.backupKey(key))data[key]=localStorage.getItem(key);}
     return JSON.stringify({format:'rg2-backup',version:1,appVersion:VERSION,data},null,2);
   }
   function validateImport(text){
@@ -73,16 +77,17 @@
     const value=JSON.parse(text);
     if(value?.format!=='rg2-backup'||value.version!==1||!value.data||typeof value.data!=='object'||Array.isArray(value.data))throw new Error('Это не резервная копия TwistForge.');
     const entries=Object.entries(value.data);
-    if(entries.length>300||!entries.every(([key,item])=>/^rg2\.[A-Za-z0-9._-]{1,120}$/.test(key)&&typeof item==='string'&&item.length<=2*1024*1024))throw new Error('В копии есть неподдерживаемые данные.');
+    if(entries.length>2500||!entries.every(([key,item])=>window.RG2Storage.backupKey(key)&&typeof item==='string'&&item.length<=2*1024*1024))throw new Error('В копии есть неподдерживаемые данные.');
     if(typeof window.RG2Storage?.validateEntries!=='function')throw new Error('Не удалось проверить резервную копию. Перезапусти приложение.');
     window.RG2Storage.validateEntries(entries);
     return entries;
   }
   function receiveImport(text){
     try {
+      if(JSON.parse(text)?.scope==='training')return window.TwistForgeTraining?.receiveImport(text)??false;
       const entries=validateImport(text);
       if(!window.confirm('Заменить сохранённые данные TwistForge данными из этой копии?'))return false;
-      const old=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k?.startsWith('rg2.'))old.push([k,localStorage.getItem(k)]);}
+      const old=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(window.RG2Storage.backupKey(k))old.push([k,localStorage.getItem(k)]);}
       try {for(const [k]of old)localStorage.removeItem(k);for(const [k,v]of entries)localStorage.setItem(k,v);}
       catch(error){for(const[k]of entries)localStorage.removeItem(k);for(const[k,v]of old)localStorage.setItem(k,v);throw error;}
       location.reload();return true;

@@ -34,6 +34,7 @@ const methodHints={
 export function mountSolver(host,ctx){
   const {esc,signal,navigate}=ctx;
   const draft=restore(),history=[];
+  if(ctx.scramble){draft.mode='scramble';draft.scramble=String(ctx.scramble);}
   const $=sel=>host.querySelector(sel);
   const all=sel=>Array.from(host.querySelectorAll(sel));
   let selected=0,revision=0,player;

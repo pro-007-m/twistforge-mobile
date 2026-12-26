@@ -151,10 +151,21 @@ def main():
     assert len(originals) + len(retired) == 302
     assert all(not row["path"].startswith(("images/main3x3/blind/", "images/azbuka/", "images/main_other/megaminx"))
                and row["path"] != "images/main3x3/main_5.png" for row in manifest)
-    for entry in trainer["pll"]:
-        local_file(entry["image"])
-    for layer in trainer["azbuka"]["layerPaths"]:
-        local_file(layer)
+    tools = phases[catalog["toolsPhase"]]["items"]
+    assert [(entry["id"], entry["tool"]) for entry in tools] == [
+        ("GAMES-0", "scramble"), ("GAMES-1", "timer"), ("GAMES-2", "pll"), ("GAMES-3", "azbuka")]
+    assert all(entry["id"] in retired and entry["kind"] == "tool" and
+               entry["module"] == "TwistForge" and entry["summary"].strip() for entry in tools)
+    assert not any(row["path"].startswith("images/trainers/") for row in manifest)
+    assert not any(name.startswith("images/trainers/") for name in reference["reserved"])
+    assert "help" not in trainer
+    assert len(trainer["pll"]) == len({row["name"] for row in trainer["pll"]}) == 21
+    assert all(set(row) == {"name", "russianName"} and all(s.strip() for s in row.values())
+               for row in trainer["pll"])
+    mapping = trainer["azbuka"]
+    assert set(mapping) == {"alphabets", "mainEdge", "mainCorner", "dopEdge", "dopCorner"}
+    assert set(mapping["alphabets"]) == {"maxim", "anton"}
+    assert all(len(letters) == 54 for letters in mapping["alphabets"].values())
 
     groups = trainer["notation"]
     assert len(groups) == 11 and len({group["id"] for group in groups}) == 11

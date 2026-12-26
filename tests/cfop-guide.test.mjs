@@ -17,7 +17,8 @@ test('3×3 course navigates from the real category, keeps bookmarks, articles an
   w.eval(read('algorithms.js'));
   for(const s of all('script[src^="lessons/"]'))w.eval(read(s.getAttribute('src')).replace("import('./oll.mjs')","Promise.resolve(window.ui)"));
   w.blindUI=await import('../data/blind/course.mjs');
-  w.eval(read('app.js').replace("import('./blind/course.mjs')","Promise.resolve(window.blindUI)").replace("import('./lessons/snowflake.mjs')","Promise.resolve({mount(){}})"));
+  w.trainingUI=await import('../data/training/hub.mjs');
+  w.eval(read('app.js').replace("import('./training/hub.mjs')","Promise.resolve(window.trainingUI)").replace("import('./blind/course.mjs')","Promise.resolve(window.blindUI)").replace("import('./lessons/snowflake.mjs')","Promise.resolve({mount(){}})"));
   const app=w.RG2App;
   assert.equal(await app.ready,true,String(app.state.bootError));
   const ids=()=>all('#content [data-open-item]').map(b=>b.dataset.openItem);

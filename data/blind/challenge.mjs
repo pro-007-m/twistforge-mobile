@@ -56,7 +56,7 @@ function keyMove(e){
   return base+(e.altKey?'2':e.ctrlKey?"'":'');
 }
 
-const modeNames={recall:'По памяти',chain:'По кубу',virtual:'Виртуальная сборка',physical:'Свой куб'};
+const modeNames={recall:'По памяти',chain:'По кубу',drill:'Установки',virtual:'Виртуальная сборка',physical:'Свой куб'};
 const countOptions=n=>'<option value="">Любое</option>'+Array.from({length:n+1},(_,i)=>`<option value="${i}">${i}</option>`).join('');
 const yesNo='<option value="any">Не важно</option><option value="yes">Есть</option><option value="no">Нет</option>';
 const timeMarkup='<time class="bch-clock" data-time>00:00.00</time>';
@@ -67,7 +67,7 @@ export function mountChallenge(host,ctx){
   if(signal.aborted)return;
   const doc=host.ownerDocument,win=doc.defaultView;
   const settings=ctx.settings||{};
-  const order=settings.order==='corners'?['corners','edges']:['edges','corners'];
+  let order=settings.order==='corners'?['corners','edges']:['edges','corners'];
   let mode=Object.hasOwn(modeNames,ctx.mode)?ctx.mode:'chain';
   let raw=ctx.initialScramble||'U',result=null,phase='setup',started=0,memoMs=0,executionMs=0,interval=0;
   let renderer=null,net=false,drawing=hiddenState,marks=[],animation=null;
@@ -75,7 +75,7 @@ export function mountChallenge(host,ctx){
   let moves=[],state=null,frames=[],modifier='',wide=false;
   const algorithms=shortcuts(azbuka,ctx.overrides);
   let actions=[],practice=false,stepIndex=0,checkpoint=0;
-  let attempts=0,feedback='',initialResult=null;
+  let attempts=0,feedback='',initialResult=null,limit=0,delay=0,distraction=false;
   host.innerHTML=`<section class="bch-root">
     <div data-panel="setup" class="bch-panel">
       <div class="bch-segment">${Object.entries(modeNames).map(([k,v])=>`<button type="button" data-mode="${k}">${v}</button>`).join('')}</div>
@@ -85,6 +85,8 @@ export function mountChallenge(host,ctx){
           <option value="first">Первый цикл · два ребра</option>
           <option value="u">Один ход · U</option>
           <option value="random">Случайный скрамбл</option>
+          <option value="edges">Только рёбра</option>
+          <option value="corners">Только углы</option>
           <option value="custom">Свой уровень</option>
           <option value="input">Ввести скрамбл</option>
         </select></label>
@@ -94,6 +96,17 @@ export function mountChallenge(host,ctx){
           <option value="off">Без подсказок</option>
         </select></label>
       </div>
+      <label data-part="block-size" hidden>Букв в блоке<select name="blockSize">
+        ${[2,4,6,8,10,12,14].map(n=>`<option value="${n}">${n}</option>`).join('')}</select>
+        <small>Для отдельного блока доступно чётное число букв. Остальные детали уже собраны.</small></label>
+      <details class="bch-memory" data-part="pace">
+        <summary>Условия запоминания</summary>
+        <div class="bch-row bch-fields">
+          <label>Лимит, с · 0 без лимита<input name="limit" type="number" inputmode="numeric" min="0" max="600" value="0"></label>
+          <label data-part="delay">Пауза перед ответом, с<input name="delay" type="number" inputmode="numeric" min="0" max="180" value="0"></label>
+        </div>
+        <label class="bch-row" data-part="distraction"><input type="checkbox" name="distraction"> Пример на счёт перед ответом</label>
+      </details>
       <div class="bch-filters" data-part="filters" hidden>
         <label>Букв рёбер<select name="edges">${countOptions(22)}</select></label>
         <label>Букв углов<select name="corners">${countOptions(14)}</select></label>
@@ -127,6 +140,14 @@ export function mountChallenge(host,ctx){
   const scene=$('.bch-canvas'),flat=$('.bch-net'),task=$('.bch-task'),clock=$('[data-time]');
   const setup=$('[data-panel="setup"]'),work=$('.bch-work');
   const support=()=>field('support').value;
+  const filterKeys=['edges','corners','parity','breaks','flipped','twisted'];
+  const block=()=>['edges','corners'].includes(field('preset').value)?field('preset').value:null;
+  function remember(){
+    const config={mode,preset:field('preset').value,support:support(),limit:+field('limit').value,delay:+field('delay').value,
+      blockSize:+field('blockSize').value,distraction:field('distraction').checked};
+    if(config.preset==='custom')for(const name of filterKeys)config[name]=field(name).value;
+    ctx.remember?.(config);
+  }
   const now=()=>win.performance.now();
   const elapsed=()=>Math.round(now()-started);
   const status=text=>{const el=$('.bch-message');el.textContent=text;el.hidden=!text;};
@@ -179,11 +200,15 @@ export function mountChallenge(host,ctx){
     part('intro').textContent={
       recall:'Запомните буквы по кубу. После кнопки «Запомнил» куб и подсказки исчезнут. Введите цепочки рёбер и углов и отметьте экватор, если он нужен.',
       chain:'Проследите путь от буферов по неподвижному кубу. Запишите буквы рёбер и углов и решите, нужен ли экватор.',
+      drill:'Вводите установочные ходы, выберите базовый алгоритм и верните детали. Каждый шаг сверяется с назначением.',
       virtual:'После запоминания цвета скроются. Вводите установку и возврат ходами. Запад, Юг, Австралия и Экватор выполняются одной кнопкой.',
       physical:'Перемешайте свой куб по скрамблу, затем запустите таймер. После запоминания закройте глаза. Итог отметьте самостоятельно.'
     }[mode];
-    action('start').textContent=mode==='chain'?'Начать проверку':'Начать запоминание';
+    part('pace').hidden=mode==='drill'||mode==='chain';
+    part('delay').hidden=part('distraction').hidden=mode!=='recall';
+    action('start').textContent=mode==='chain'?'Начать проверку':mode==='drill'?'Начать отработку':'Начать запоминание';
     if(mode==='physical'&&raw)preview();
+    if(mode!=='drill'&&mode!=='chain'&&+field('limit').value)part('pace').open=true;
   }
   function preview(){
     raw=field('raw').value.trim();status('');
@@ -200,13 +225,17 @@ export function mountChallenge(host,ctx){
     const preset=field('preset').value;
     field('raw').readOnly=preset!=='input';
     part('filters').hidden=preset!=='custom';
-    part('generate').hidden=!['custom','random'].includes(preset);
+    part('generate').hidden=!['custom','random','edges','corners'].includes(preset);
+    part('block-size').hidden=!block();
     field('raw').value='';
     status('');part('ready').textContent='';
     try{
-      if(preset==='custom'){
+      if(block()){
+        const n=Number(field('blockSize').value);
+        raw=generateBlind(azbuka,{edges:preset==='edges'?n:0,corners:preset==='corners'?n:0,overrides:ctx.overrides}).scramble.join(' ');
+      }else if(preset==='custom'){
         const config={overrides:ctx.overrides};
-        for(const name of ['edges','corners','parity','breaks','flipped','twisted']){
+        for(const name of filterKeys){
           const val=field(name).value;
           config[name]=val===''?null:/^\d+$/.test(val)?Number(val):val;
         }
@@ -221,9 +250,14 @@ export function mountChallenge(host,ctx){
 
   function start(){
     ctx.stopSpeech?.();
+    limit=+field('limit').value;delay=+field('delay').value;distraction=field('distraction').checked;
+    if(!part('pace').hidden&&(!field('limit').reportValidity()||(mode==='recall'&&!field('delay').reportValidity())))return;
+    order=block()?[block()]:settings.order==='corners'?['corners','edges']:['edges','corners'];
+    remember();
     result=initialResult=preview();
     if(!result){if(!raw)status('Сначала подготовьте скрамбл.');return;}
     setup.hidden=true;work.hidden=false;
+    ctx.setActive?.(true);
     phase=mode==='chain'?'chain':'memo';
     action('stop').hidden=false;action('stop').textContent='Прервать';
     for(const k of ['restart','settings','solver'])action(k).hidden=true;
@@ -235,9 +269,17 @@ export function mountChallenge(host,ctx){
     memoMs=0;executionMs=0;attempts=0;feedback='';assisted=false;
     practice=false;actions=[];stepIndex=0;checkpoint=0;
     moves=[];state=result.initial;frames=[state];modifier='';wide=false;
+    if(mode==='drill'){
+      beginDrill();work.scrollIntoView?.({block:'start'});return;
+    }
     renderer?.resetCamera?.();view();draw(state);createScene();
     started=now();clearTimer();
-    interval=win.setInterval(()=>{clock.textContent=format(elapsed());},75);
+    interval=win.setInterval(()=>{
+      if(phase==='memo'&&limit){
+        if(elapsed()>=limit*1000){execute();return;}
+        clock.textContent=format(Math.max(0,limit*1000-elapsed()));
+      }else clock.textContent=format(elapsed());
+    },75);
     if(phase==='chain')beginChain();else beginMemo();
     work.scrollIntoView?.({block:'nearest'});
   }
@@ -255,9 +297,10 @@ export function mountChallenge(host,ctx){
       <p data-part="verdict" aria-live="polite"></p>
       <div class="bch-row">${button('check','Проверить',true)}${button('break','Переплавка')}${button('reveal','Завершить и сверить')}</div>`;
     action('erase').setAttribute('aria-label','Удалить последнюю букву');
+    action('switch').hidden=field('equator').closest('label').hidden=order.length===1;
     action('next').hidden=action('break').hidden=phase==='recall'||support()==='off';
     if(phase==='recall'){
-      task.insertAdjacentHTML('afterbegin','<h3>Восстановите цепочки по памяти</h3><p>Введите буквы с клавиатуры или кнопками. Пустой блок оставьте без букв. Отметьте экватор при нечётности.</p>');
+      task.insertAdjacentHTML('afterbegin','<h3>Восстановите цепочки по памяти</h3><p>Введите буквы с клавиатуры или кнопками.'+(order.length===1?'':' Пустой блок оставьте без букв. Отметьте экватор при нечётности.')+'</p>');
       action('check').textContent='Сверить ответ';
     }
     refreshChain();
@@ -367,7 +410,7 @@ export function mountChallenge(host,ctx){
 
   function beginMemo(){
     task.innerHTML=`<h3>Запомните цепочки букв</h3>
-      <p>${order[0]==='corners'?'Сначала углы, затем рёбра.':'Сначала рёбра, затем углы.'} Исполнение всегда начинается с рёбер.</p>
+      <p>${order.length===1?'Один блок · '+names[order[0]]+'.':(order[0]==='corners'?'Сначала углы, затем рёбра.':'Сначала рёбра, затем углы.')+' Исполнение всегда начинается с рёбер.'}${limit?' На запоминание '+limit+' с.':''}</p>
       <div data-part="memo" class="bch-hint" hidden></div>
       <div class="bch-row">${button('help','Показать подсказку')}${button('speak','Озвучить')}</div>
       <p>${mode==='recall'?'Когда будете готовы, скройте куб и запишите буквы по памяти.':mode==='physical'?'После нажатия закройте глаза. Когда закончите, остановите таймер пробелом или нажатием на большую кнопку.':'После нажатия цвета куба скроются. Выполните ходы по памяти.'}</p>
@@ -401,8 +444,14 @@ export function mountChallenge(host,ctx){
     part('grip').textContent='Цвета скрыты. Рёбра → экватор при нечётности → углы.';
     if(mode==='recall'){
       $('.bch-scene').hidden=true;
-      part('phase').textContent='Ответ по памяти';
-      beginChain();started=now();work.scrollIntoView?.({block:'start'});return;
+      if(delay){
+        clearTimer();phase='delay';part('phase').textContent='Пауза перед ответом';
+        task.innerHTML='<p>Восстановите порядок букв про себя.</p>'+button('skip','Пропустить паузу');
+        const end=now()+delay*1000;
+        clock.textContent=format(delay*1000);
+        interval=win.setInterval(()=>{if(now()>=end)afterDelay();else clock.textContent=format(end-now());},75);
+      }else afterDelay();
+      work.scrollIntoView?.({block:'start'});return;
     }
     if(mode==='physical'){
       $('.bch-scene').hidden=true;
@@ -413,6 +462,23 @@ export function mountChallenge(host,ctx){
     }
     started=now();
     action('finish').focus({preventScroll:true});work.scrollIntoView?.({block:'nearest'});
+  }
+  function afterDelay(){
+    clearTimer();clock.textContent=format(0);
+    if(!distraction){recall();return;}
+    phase='math';part('phase').textContent='Посчитайте в уме';
+    const a=12+Math.floor(Math.random()*60),b=8+Math.floor(Math.random()*16);
+    task.innerHTML=`<form><label>${a} + ${b}<input name="sum" inputmode="numeric" autocomplete="off" required></label>
+      <p role="status"></p><button type="submit" class="bch-primary">Проверить</button></form>`;
+    task.querySelector('form').onsubmit=e=>{
+      e.preventDefault();
+      if(Number(field('sum').value)===a+b)recall();
+      else task.querySelector('[role=status]').textContent='Попробуйте ещё раз.';
+    };
+  }
+  function recall(){
+    phase='recall';part('phase').textContent='Ответ по памяти';beginChain();started=now();
+    interval=win.setInterval(()=>{clock.textContent=format(elapsed());},75);
   }
 
   function beginActions(){
@@ -429,6 +495,7 @@ export function mountChallenge(host,ctx){
     updateKeys();
   }
   function beginDrill(){
+    ctx.setActive?.(true);
     host.closest('.bc-lesson')?.classList.add('bc-testing');
     practice=true;checkpoint=0;stepIndex=0;
     phase='virtual';moves=[];actions=[];state=result.initial;frames=[state];modifier='';wide=false;
@@ -504,6 +571,7 @@ export function mountChallenge(host,ctx){
   }
   function finish(correct){
     clearTimer();stopMotion();phase='result';
+    ctx.setActive?.(false);
     const replay=mode==='virtual'||practice;
     host.closest('.bc-lesson')?.classList.remove('bc-testing');
     clock.textContent=format(memoMs+executionMs);
@@ -551,6 +619,7 @@ export function mountChallenge(host,ctx){
     action('prev').disabled=!index;action('forward').disabled=index===moves.length;
   }
   function reset(){
+    ctx.setActive?.(false);
     clearTimer();stopMotion();ctx.stopSpeech?.();
     host.closest('.bc-lesson')?.classList.remove('bc-testing');
     phase='setup';setup.hidden=false;work.hidden=true;status('');updateMode();
@@ -576,12 +645,13 @@ export function mountChallenge(host,ctx){
   });
   on('change',e=>{
     const name=e.target.name;
-    if(name==='preset')generate();
+    if(name==='preset'||name==='blockSize')generate();
     else if(name==='raw')preview();
     else if(part('filters').contains(e.target)){
       field('raw').value=raw='';status('');
       part('ready').textContent='Нажмите «Сгенерировать», чтобы применить условия.';
     }
+    if(phase==='setup')remember();
   });
   let gesture=null,swiped=null;
   on('pointerdown',e=>{
@@ -606,7 +676,7 @@ export function mountChallenge(host,ctx){
     if(b===swiped&&e.detail){swiped=null;return;}
     const {mode:choice,face,letter,breakAt,do:key}=b.dataset;
     if(choice){
-      if(choice!==mode){mode=choice;field('support').value=mode==='chain'?'guide':'ask';updateMode();}
+      if(choice!==mode){mode=choice;field('support').value=mode==='chain'?'guide':'ask';updateMode();remember();}
       return;
     }
     if(b.dataset.base){turn(null,b.dataset.base);return;}
@@ -637,6 +707,7 @@ export function mountChallenge(host,ctx){
         case 'help':helpMemo();break;
         case 'speak':ctx.speak?.([...part('memo').children].map(el=>el.textContent).join('. '));break;
         case 'remember':execute();break;
+        case 'skip':if(phase==='delay')afterDelay();break;
         case 'drill':beginDrill();break;
         case 'verify':verifyExchange();break;
         case 'formula':hintExchange();break;
@@ -680,8 +751,19 @@ export function mountChallenge(host,ctx){
     if(e.repeat)return;
     if(stop)stopSolve();else turn(token);
   },{signal,capture:true});
-  field('preset').value=ctx.initialScramble?'input':'u';
+  field('preset').value=ctx.initialScramble?'input':ctx.training?(mode==='drill'?'first':'random'):'u';
   field('support').value=mode==='chain'?'guide':'ask';
-  updateMode();generate();
+  for(const name of ['preset','support','blockSize',...filterKeys]){
+    const value=ctx.params?.[name];
+    if(name==='preset'&&ctx.initialScramble)continue;
+    if(value!=null&&Array.from(field(name).options).some(o=>o.value===String(value)))field(name).value=value;
+  }
+  for(const name of ['limit','delay']){
+    const value=Number(ctx.params?.[name]);
+    if(Number.isInteger(value)&&value>=0&&value<=+field(name).max)field(name).value=value;
+  }
+  field('distraction').checked=ctx.params?.distraction===true;
+  if(+field('limit').value||+field('delay').value||field('distraction').checked)part('pace').open=true;
+  updateMode();generate();remember();
   return dispose;
 }

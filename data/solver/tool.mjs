@@ -1,4 +1,4 @@
-import {SOLVED,applyMove,validate,stateKey,isCross,isF2L,isOLL,isSolved,areCornersSolved} from './core.mjs';
+import {SOLVED,applyAlg,parseAlg,applyMove,validate,stateKey,isCross,isF2L,isOLL,isSolved,areCornersSolved} from './core.mjs';
 import {createSolverView} from './view.mjs';
 import {createScramble,restoreScramble} from './scramble.mjs';
 import {createTrace,createSegment,appendSegment,rewindTrace} from './trace.mjs';
@@ -6,10 +6,16 @@ const read=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fa
 const save=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value));}catch{}};
 const labels={CROSS:'креста',F2L:'пары F2L',LAST_LAYER:'OLL / COLL',COLL:'COLL',EPLL:'EPLL',PLL:'PLL'};
 const SCRAMBLE_KEY='rg2.cfop.scramble.v1';
-export function mount(container){
+export function mount(container,supplied){
  let disposed=false,worker=null,jobId=0,revision=0,pending=null,abort=null,running=false,paused=true,active=false,stage=null,decision=null,queue=[],executed=[],history=[],more=0,normalize=true,branch=null;
  let initial=read('rg2.cfop.input',Array.from(SOLVED)),settings=read('rg2.cfop.settings',{});
  if(!Array.isArray(initial)||initial.length!==54)initial=Array.from(SOLVED);
+ if(supplied){
+  const moves=parseAlg(String(supplied));
+  initial=Array.from(applyAlg(SOLVED,moves));
+  if(!validate(initial).valid)throw Error('Проверьте скрамбл 3×3.');
+ }
+ const fromPractice=supplied?{hash:stateKey(initial),moves:parseAlg(String(supplied)),centers:[0,1,2,3,4,5]}:null;
  let state=Uint8Array.from(initial),frameCenters=[],scrambleRecord=restoreScramble(read(SCRAMBLE_KEY,null),initial),lastRandomMoves=scrambleRecord?.moves;
  let trace=createTrace(),segmentSerial=0;
  const segmentChoices=new Map();
@@ -51,7 +57,9 @@ export function mount(container){
   getWorker().postMessage({id:pending.id,revision,state:Array.from(state),inputState:[...initial],frameCenters:[...frameCenters],stage,settings,more,normalize:first});
  }
  function clearScramble(){scrambleRecord=null;try{localStorage.removeItem(SCRAMBLE_KEY);}catch{}view.setScramble?.(null);}
- function syncScramble(input){scrambleRecord=restoreScramble(scrambleRecord,input);if(!scrambleRecord){clearScramble();return;}view.setScramble?.(scrambleRecord);save(SCRAMBLE_KEY,scrambleRecord);}
+ function syncScramble(input){
+  if(fromPractice&&stateKey(input)===fromPractice.hash){view.setScramble?.(fromPractice);return;}
+  scrambleRecord=restoreScramble(scrambleRecord,input);if(!scrambleRecord){clearScramble();return;}view.setScramble?.(scrambleRecord);save(SCRAMBLE_KEY,scrambleRecord);}
  function onInputChange(next){cancel();active=false;paused=true;initial=Array.from(next);rebaseInput();executed=[];history=[];resetTrace();decision=null;stage=null;branch=null;clearScramble();save('rg2.cfop.input',next);view.showValidation({errors:[]});view.showCandidates([]);view.showStatus('Раскраска изменена. Нажми «Проверить и найти решение».');timeline();}
  function restoreDecision(){if(!decision)return;view.setFrameColor(decision.frameColor,{render:false});frameCenters=[...decision.frameCenters];state=Uint8Array.from(decision.state);executed=[...decision.executedPrefix];history=[...decision.historyPrefix];setTrace(decision.tracePrefix);queue=[];decision={...decision,selected:false};view.renderer.setState(state);}
  function moreSearch(){if(running||pending||!decision)return;restoreDecision();paused=true;more++;request(decision.stage,normalize);}

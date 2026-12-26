@@ -4,7 +4,7 @@
   "files": [
     {
       "path": "data/blind/core.mjs",
-      "sha256": "986a16f5153f197e6a6520e019c73c28a4f45ac17cf9efe8ff0e0fda10dd0455"
+      "sha256": "8f433569f349b03c58b327b4119e33eede64b61ec3a77e140307e42c9fd05d3d"
     },
     {
       "path": "data/blind/tool.mjs",

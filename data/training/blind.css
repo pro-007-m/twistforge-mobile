@@ -1,0 +1,46 @@
+.bt-work{
+  display:grid;gap:14px;min-width:0;container-type:inline-size;
+  color:var(--ink);font-size:15px;line-height:1.45
+}
+.bt-work [hidden],.bt-work.bt-active :is(.bt-top,.bt-options,.bt-dict,.bt-last){display:none!important}
+.bt-work :is(.bt-top,.bt-switch,.bt-actions,.bt-options,.bt-dict){
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0
+}
+.bt-work .bt-top{justify-content:space-between}
+.bt-work .bt-switch{padding:5px;border-radius:14px;background:var(--soft);gap:4px}
+.bt-work .bt-btn,.bt-work .bt-options select,.bt-work .bt-dict input{
+  border-radius:10px;border:1px solid var(--line);font-size:15px;line-height:1.3;min-height:42px;
+  min-width:0;max-width:100%;padding:9px 13px;background:var(--surface);color:var(--ink)
+}
+.bt-work .bt-switch .bt-btn{background:transparent;border-color:transparent}
+.bt-work .bt-btn{cursor:pointer;touch-action:manipulation;font-weight:600;overflow-wrap:anywhere}
+.bt-work .bt-btn[aria-pressed=true],.bt-work .bt-dict button[type=submit]{background:var(--accent);color:var(--accent-contrast)}
+.bt-work .bt-btn:is(:hover,:focus-visible){border-color:var(--accent)}
+.bt-work .bt-options{gap:12px 18px;font-size:14px;font-weight:550}
+.bt-work .bt-options label{display:flex;align-items:center;gap:8px;cursor:pointer}
+.bt-work .bt-options input{accent-color:var(--accent);width:18px;height:18px;margin:0}
+.bt-work .bt-options .bt-btn{margin-left:auto}
+.bt-work .bt-dict,.bt-work .bt-last{
+  padding:clamp(12px,2.1cqw,20px);background:var(--surface);border:1px solid var(--line);border-radius:16px;margin:0
+}
+.bt-work .bt-dict{align-items:flex-end}
+.bt-work .bt-dict label{display:grid;gap:4px;flex:0 1 124px;font-size:14px;min-width:0}
+.bt-work .bt-dict label:nth-child(2){flex:1 1 175px}
+.bt-work .bt-dict input{background:var(--bg);font-size:16px}
+.bt-work .bt-dict output{flex:1 0 100%;min-width:0;overflow-wrap:anywhere}
+.bt-work .bt-dict output:empty{display:none}
+.bt-work .bt-last{font-variant-numeric:tabular-nums;color:var(--accent)}
+.bt-work .bt-stage{min-width:0}
+.bt-work .bt-stage .blt,.bt-work .bt-stage .bch-root{font-size:16px}
+@container(max-width:680px){
+  .bt-work .bt-switch,.bt-work .bt-actions{width:100%}
+  .bt-work .bt-btn{padding:8px 10px;font-size:14px;flex:1 1 auto}
+  .bt-work .bt-switch .bt-btn{flex:1 1 24%;padding-inline:6px;min-height:44px}
+  .bt-work .bt-options{gap:8px 14px}
+  .bt-work .bt-options :is(label,.bt-btn){min-height:42px}
+  .bt-work .bt-options .bt-btn{margin-left:0}
+}
+@container(max-width:390px){
+  .bt-work .bt-switch .bt-btn{flex:1 1 min-content}
+  .bt-work .bt-dict label{flex:1 1 100%}
+}

@@ -143,7 +143,7 @@ function mapAlphabet(azbuka, kind) {
     throw new Error('Порядок переплавки не покрывает все детали.');
   }
   const labels = Array.from(originalToModel, ([original, target]) => ({
-    letter: stickers[original], target, group: groupBySticker.get(target),
+    letter: stickers[original], original, target, group: groupBySticker.get(target),
     buffer: bufferGroup.includes(target), primary: target === bufferSticker,
   }));
   return { recipes, breakTargets, groupBySticker, bufferSticker, bufferGroup, indices: groups.flat(), labels };

@@ -33,12 +33,12 @@
   const imageRules={contrast:value=>numberIn(value,70,150),saturation:value=>numberIn(value,0,180),brightness:value=>numberIn(value,70,130),gamma:value=>numberIn(value,.7,1.3),sharpness:value=>numberIn(value,0,100),glow:value=>numberIn(value,0,100)};
   function timer(value){
     return allOptional(value,{
-      size:value=>integerIn(value,2,7),inspection:value=>typeof value==='boolean',activeId:id,
+      size:value=>integerIn(value,2,50),inspection:value=>typeof value==='boolean',activeId:id,
       sessions:arrayOf(session=>isObject(session)&&id(session.id)&&Array.isArray(session.results)&&
         optional(session,'name',value=>text(value,4096))&&optional(session,'createdAt',value=>numberIn(value,0,Number.MAX_SAFE_INTEGER))&&
         arrayOf(result=>isObject(result)&&id(result.id)&&numberIn(result.ms,0,Number.MAX_SAFE_INTEGER)&&
           optional(result,'penalty',enums('','+2','DNF'))&&optional(result,'at',value=>numberIn(value,0,Number.MAX_SAFE_INTEGER))&&
-          optional(result,'puzzle',value=>integerIn(value,2,7))&&optional(result,'scramble',value=>text(value,65536)))(session.results),10000)
+          optional(result,'puzzle',value=>integerIn(value,2,50))&&optional(result,'scramble',value=>text(value,65536)))(session.results),10000)
     });
   }
   function alphabet(value){
@@ -77,15 +77,25 @@
     ['rg2.cfop.settings',{label:'настройки решателя',check:solverSettings}],
     ['rg2.cfop.scramble.v1',{label:'скрамбл решателя',check:scramble}]
   ]);
+  function backupKey(k){
+    return typeof k==='string'&&/^(?:rg2|twistforge\.(?:training|oll|py|pyramid|four|five|nxn))\.[A-Za-z0-9][A-Za-z0-9._-]{0,119}$/.test(k);
+  }
   function validateEntries(entries){
-    if(!Array.isArray(entries)||entries.length>MAX_ENTRIES)fail('содержимое копии');
+    if(!Array.isArray(entries)||entries.length>2500||entries.filter(e=>!Array.isArray(e)||!/(?:^twistforge\.|^rg2\.(?:pocket|coll|oll|f2l|pll|cross|roux)\.)/.test(e[0])).length>MAX_ENTRIES)fail('содержимое копии');
     const seen=new Set();let total=0;
     for(const entry of entries){
       if(!Array.isArray(entry)||entry.length!==2)fail('содержимое копии');
       const [key,raw]=entry;
-      if(typeof key!=='string'||!/^rg2\.[A-Za-z0-9][A-Za-z0-9._-]{0,119}$/.test(key)||key.split('.').some(part=>!part||forbidden.has(part))||seen.has(key))fail('ключи RG2');
+      if(!backupKey(key)||key.split('.').some(part=>!part||forbidden.has(part))||seen.has(key))fail('ключи RG2');
       if(typeof raw!=='string'||raw.length>MAX_VALUE_CHARS||(total+=key.length+raw.length)>MAX_TOTAL_CHARS)fail('размер копии');
       seen.add(key);
+      if(key.startsWith('twistforge.training.')){
+        const v=json(raw,'тренировки');
+        if(!isObject(v)&&!Array.isArray(v))fail('тренировки');
+        if(key.endsWith('.journal.v1')&&(!Array.isArray(v)||v.length>2400||!v.every(x=>isObject(x)&&finite(x.at)&&text(x.id,64,false)&&text(x.label,140))))fail('журнал тренировок');
+        if(key.endsWith('.totals.v1')&&(!isObject(v)||!Object.values(v).every(x=>isObject(x)&&[x.tries,x.hits,x.judged,x.time].every(n=>finite(n)&&n>=0))))fail('итоги тренировок');
+        if(key.endsWith('.bookmarks.v1')&&(!isObject(v)||!Object.values(v).every(x=>isObject(x)&&text(x.title,142)&&isObject(x.params)&&text(x.id,64,false))))fail('закладки');
+      }
       if(/^rg2\.(?:oll|f2l|pll|coll|cross|roux)\./.test(key)){
         const family=key.split('.')[1],limit={oll:57,f2l:41,pll:21,coll:40,cross:3,roux:5}[family];
         const label='мои замеры '+family.toUpperCase(),v=json(raw,label);
@@ -109,5 +119,5 @@
     }
     return entries;
   }
-  return Object.freeze({validateEntries,knownKeys:Object.freeze(['rg2.theme',...validators.keys()]),MAX_ENTRIES,MAX_VALUE_CHARS,MAX_TOTAL_CHARS});
+  return Object.freeze({backupKey,validateEntries,knownKeys:Object.freeze(['rg2.theme',...validators.keys()]),MAX_ENTRIES,MAX_VALUE_CHARS,MAX_TOTAL_CHARS});
 });

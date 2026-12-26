@@ -82,7 +82,7 @@ public final class MainActivity extends Activity {
     private boolean documentPickerOpen;
     private int pendingDocumentRequest;
     private String pendingExport;
-    private enum DocumentKind { BACKUP, PUZZLE, REVIEW }
+    private enum DocumentKind { BACKUP, PUZZLE, REVIEW, TRAINING }
     private DocumentKind pendingDocumentKind;
     private String resolvedTheme;
 
@@ -128,7 +128,7 @@ public final class MainActivity extends Activity {
             getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
                 android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT, this::handleBack);
         }
-        webView.loadUrl(START_URL + (BuildConfig.DEBUG && getPackageName().endsWith(".preview") ? "#view=phase&id=MAIN_DODECA" : ""));
+        webView.loadUrl(START_URL + (BuildConfig.DEBUG && getPackageName().endsWith(".preview") ? "#view=tools" : ""));
     }
 
     @SuppressWarnings("deprecation")
@@ -281,6 +281,12 @@ public final class MainActivity extends Activity {
                 break;
             case "open-external":
                 if (!openExternal(data.getString("url"))) throw new IllegalArgumentException();
+                break;
+            case "export-training":
+                beginExport(data.getString("text"), "TwistForge-progress.json", DocumentKind.TRAINING);
+                break;
+            case "import-training":
+                beginImport(DocumentKind.TRAINING);
                 break;
             case "export-data":
                 beginExport(data.getString("text"), "TwistForge-backup.json", DocumentKind.BACKUP);
@@ -499,7 +505,9 @@ public final class MainActivity extends Activity {
                     // Import validation and explicit replacement confirmation belong to the UI.
                     String jsonText = text.startsWith("\uFEFF") ? text.substring(1) : text;
                     JSONObject parsed = new JSONObject(jsonText);
-                    if (kind == DocumentKind.REVIEW) {
+                    if (kind == DocumentKind.TRAINING) {
+                        runOnUiThread(() -> evaluate("window.TwistForgeTraining?.receiveImport(" + JSONObject.quote(jsonText) + ");"));
+                    } else if (kind == DocumentKind.REVIEW) {
                         validateReview(parsed);
                         runOnUiThread(() -> evaluate("window.TwistForgeReview?.receiveImport(" + JSONObject.quote(jsonText) + ");"));
                     } else {

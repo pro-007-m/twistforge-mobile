@@ -33,7 +33,16 @@
 .bch-row,.bch-root .bch-parity,.bch-status{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .bch-fields label{flex:1 1 190px}
 .bch-segment,.bch-filters,.bch-columns,.bch-timegrid,.bch-chain,.bch-letters,.bch-keys{display:grid;gap:8px}
-.bch-segment{grid-template-columns:repeat(4,1fr);padding:5px;background:var(--bg);border-radius:15px}
+.bch-segment{grid-template-columns:repeat(5,1fr);padding:5px;background:var(--bg);border-radius:15px}
+.bch-chain label:only-child{grid-column:1/-1}
+.bch-root .bch-memory{padding:11px 15px;border-radius:13px;border:1px solid var(--line);background:var(--bg)}
+.bch-root .bch-memory summary{cursor:pointer;color:var(--accent);font-weight:600}
+.bch-root .bch-memory label[data-part=distraction]{display:flex;align-items:center}
+.bch-root .bch-memory input[type=checkbox]{width:19px;height:19px}
+.bch-root .bch-memory .bch-row{margin-top:11px}
+.bch-root [data-part=block-size] small{display:block;color:var(--muted);font-size:14px;font-weight:450;margin-top:8px}
+.bch-root .bch-task form input{margin-bottom:10px}
+.bch-root .bch-task form [role=status]{margin-block:10px}
 .bch-root .bch-segment button[aria-pressed=false]{background:transparent;border-color:transparent}
 .bch-filters{grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));align-items:end;gap:12px}
 .bch-filters p{grid-column:1/-1}
@@ -64,7 +73,8 @@
 .bch-root [data-part=verdict]{font-weight:600}
 .bch-root [data-part=phase]{flex:1 1 130px}
 .bch-root .bch-range{margin:0;min-height:38px}
-@container(max-width:680px){
+@container(max-width:760px){
+  .bch-root .bch-segment button:last-child{grid-column:1/-1}
   .bch-columns{grid-template-columns:1fr}
   .bch-panel,.bch-work,.bch-columns,.bch-task{gap:10px}
   .bch-canvas{height:clamp(180px,29vh,275px)}

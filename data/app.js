@@ -8,7 +8,7 @@
   const icon = (name, cls = '') => `<svg class="${esc(cls)}" aria-hidden="true"><use href="#i-${esc(name)}"/></svg>`;
   const read = (key, fallback) => { try { const value=localStorage.getItem(key); return value === null ? fallback : JSON.parse(value); } catch { return fallback; } };
   const write = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch {} };
-  const APP_VERSION='1.17.0';
+  const APP_VERSION='1.18.0';
   const UPDATE_RELEASE_URL='https://github.com/pro-007-m/twistforge-mobile/releases/latest';
   const updateState={status:'idle',currentVersion:APP_VERSION};
   function refreshUpdateControls(){const label=$('#app-version');if(label)label.textContent='TwistForge · Android '+APP_VERSION;}
@@ -47,25 +47,18 @@
   const phases = new Map(), items = new Map(), parents = new Map(), categories = [], extraItems = [];
   let resolveReady; const ready = new Promise(resolve => {resolveReady=resolve;});
   const fallbackIcon = 'app-icon.png';
-  const toolDefinitions = [
-    {id:'timer', title:'Таймер', description:'Время сборок и результаты.'},
-    {id:'scramble', title:'Генератор скрамблов', description:'Новая последовательность для перемешивания.'},
-    {id:'pll', title:'PLL тренажер', description:'Распознавание PLL по сторонам кубика.'},
-    {id:'alphabet', title:'Тренажер азбуки', description:'Буквы элементов для слепой сборки.'},
-    {id:'blind-3x3', title:'Блайнд 3×3', description:'Разбери скрамбл по азбуке Чечнева, запомни образы и проверь шаги на 3D-кубе.'},
-    {id:'solver', title:'Решатель', description:'Выбери кубик 2×2, 3×3, 4×4 или 5×5 и получи пошаговое решение на 3D-модели.'},
-    {id:'virtual-puzzles', title:'Виртуальные головоломки', description:'Собирай кубы 2×2–50×50, пирамиды и додекаэдры. Касания, свайпы и подсказки.'}
-  ];
+  let training;
   function normalizeTool(id) { return ({azbuka:'alphabet',plltest:'pll',scrmbl:'scramble',scrambler:'scramble'})[String(id).toLowerCase()] || String(id).toLowerCase(); }
-  function orderedTools() {
-    const original=phases.get(catalog?.toolsPhase || 'GAMES')?.items.filter(item=>item.kind==='tool') || [];
-    const ordered=original.length?original.map(item=>{
-      const id=normalizeTool(item.tool || item.id),base=toolDefinitions.find(tool=>tool.id===id);
-      return {...base,id,title:item.title,icon:item.icon || base?.icon};
-    }):[...toolDefinitions];
-    for(const tool of toolDefinitions)if(!ordered.some(item=>item.id===tool.id))ordered.push(tool);
-    return ordered.sort((a,b)=>Number(b.id==='solver')-Number(a.id==='solver'));
+  function goTraining(id,params,options){
+    const data=params||{};
+    const next={type:'tool',id,params:data};
+    if(['virtual-puzzles','blind-3x3','solver'].includes(id)){
+      Object.assign(next,{kind:data.kind,size:data.size,scramble:data.scramble,paint:data.paint});
+      if(id==='virtual-puzzles'&&data.scramble)next.source='training';
+    }
+    navigate(next,options);
   }
+  function trainingContext(){return {esc,icon,illustration,navigate,go:goTraining,copyText,copy:copyText,toast,trainerData,catalog,favorites,modelImageSettings,openItem,toggleFavorite,phases,items};}
   function applyModelNeon(resolved=document.documentElement.dataset.theme) {
     const available=resolved==='graphite';
     document.documentElement.dataset.modelNeon=modelNeon&&available?'on':'off';
@@ -193,7 +186,7 @@
     searchIndex.forEach(entry=>{entry.normalizedText=norm(entry.text);});
   }
   function phaseTrail(phaseId) {
-    if(phaseId==='COLL_CASES' && route?.source==='tools')return [{title:'Тренажеры',route:{type:'tools'}},{title:phases.get(phaseId).title,route:{type:'phase',id:phaseId}}];
+    if(phaseId==='COLL_CASES' && route?.source==='tools')return [{title:'Тренажёры',route:{type:'tools'}},{title:phases.get(phaseId).title,route:{type:'phase',id:phaseId}}];
     if(phaseId==='__EXTRAS__') return [{title:'Дополнительные материалы',route:{type:'extras'}}];
     const result=[],seen=new Set();let id=String(phaseId);
     while(id && !seen.has(id)){
@@ -216,6 +209,7 @@
     if(result.type==='item' && result.id==='G2F-0' && window.TwistForgeCourse)return {type:'phase',id:'G2F'};
     if(result.type==='tool'){
       result.id=normalizeTool(result.id);
+      if(result.id==='pll'){result.id='recognition';result.params={kind:'cube',size:3,family:'PLL'};}
       if(result.id==='cfop-solver'){result.id='solver';result.size=3;}
       if(result.id==='solver'){
         if(Number.isInteger(Number(result.size))&&Number(result.size)>=2&&Number(result.size)<=50)result.size=Number(result.size);
@@ -236,11 +230,14 @@
   function hashFor(value) {
     const params=new URLSearchParams({view:value.type});
     for(const key of ['id','q','scramble','kind','size','source','paint'])if(value[key]!==undefined)params.set(key,String(value[key]));
+    if(value.params)params.set('practice',JSON.stringify(value.params));
     return '#'+params.toString();
   }
   function routeFromHash() {
     const params=new URLSearchParams(location.hash.slice(1));if(!params.has('view'))return null;
-    const result={type:params.get('view')};for(const key of ['id','q','scramble','kind','size','source','paint'])if(params.has(key))result[key]=params.get(key);return result;
+    const result={type:params.get('view')};for(const key of ['id','q','scramble','kind','size','source','paint'])if(params.has(key))result[key]=params.get(key);
+    try{const p=JSON.parse(params.get('practice'));if(p&&typeof p==='object'&&!Array.isArray(p))result.params=p;}catch{}
+    return result;
   }
   function navigate(value,{replace=false,restoreScroll=false}={}) {
     if(!catalog)return;const next=normalizeRoute(value);
@@ -259,6 +256,7 @@
     return title.replace(/[67]×[67]/g,`${size}×${size}`).replace(/[67]BLD/g,size+'BLD');
   }
   function savedLesson(key) {
+    if(String(key).startsWith('exercise:'))return training?.saved(String(key));
     const dd=/^dd:(\d+):([\w-]+)$/.exec(key);
     if(dd){
       const item=items.get(dd[2]),n=Number(dd[1]);
@@ -282,6 +280,7 @@
   }
   function openItem(id) {
     const item=savedLesson(String(id));if(!item){toast('Материал не найден.');return;}
+    if(item.kind==='training')return goTraining(item.dest,item.params);
     if(item.dodeca){
       const size=item.dodecaSize||undefined;
       navigate(item.target_phase?{type:'phase',id:item.target_phase,size}:{type:'item',id:item.baseId||item.id,size});
@@ -330,7 +329,7 @@
       const destination=favorite?{type:'favorites'}:{type:'phase',id:category.target_phase};
       return `<button class="nav-button ${active?'active':''}" data-route="${esc(JSON.stringify(destination))}" title="${esc(category.title)}" ${active?'aria-current="page"':''}>${icon(navIcon(category,index))}<span>${esc(category.title)}</span>${favorite && favorites.size?`<span class="nav-count">${favorites.size}</span>`:active?icon('chevron','nav-chevron'):''}</button>`;
     }).join('');
-    $('#utility-nav').innerHTML=`${!categories.some(category=>isFavorites(category.target_phase))?`<button class="nav-button ${route.type==='favorites'?'active':''}" data-route="${esc(JSON.stringify({type:'favorites'}))}" title="Избранное">${icon('star')}<span>Избранное</span>${favorites.size?`<span class="nav-count">${favorites.size}</span>`:''}</button>`:''}<button class="nav-button ${['tools','tool'].includes(route.type)||route.source==='tools'?'active':''}" data-route="${esc(JSON.stringify({type:'tools'}))}" title="Тренажеры">${icon('timer')}<span>Тренажеры</span></button>${additionalItems.length?`<button class="nav-button ${route.type==='extras' || (route.type==='item' && items.get(route.id)?.phaseId==='__EXTRAS__' && !isAboutItem(items.get(route.id)))?'active':''}" data-route="${esc(JSON.stringify({type:'extras'}))}" title="Дополнительные материалы">${icon('book')}<span>Дополнительные материалы</span></button>`:''}`;
+    $('#utility-nav').innerHTML=`${!categories.some(category=>isFavorites(category.target_phase))?`<button class="nav-button ${route.type==='favorites'?'active':''}" data-route="${esc(JSON.stringify({type:'favorites'}))}" title="Избранное">${icon('star')}<span>Избранное</span>${favorites.size?`<span class="nav-count">${favorites.size}</span>`:''}</button>`:''}<button class="nav-button ${['tools','tool'].includes(route.type)||route.source==='tools'?'active':''}" data-route="${esc(JSON.stringify({type:'tools'}))}" title="Тренажеры">${icon('timer')}<span>Тренажёры</span></button>${additionalItems.length?`<button class="nav-button ${route.type==='extras' || (route.type==='item' && items.get(route.id)?.phaseId==='__EXTRAS__' && !isAboutItem(items.get(route.id)))?'active':''}" data-route="${esc(JSON.stringify({type:'extras'}))}" title="Дополнительные материалы">${icon('book')}<span>Дополнительные материалы</span></button>`:''}`;
     $('#settings-button').classList.toggle('active',route.type==='settings' || (route.type==='item' && isAboutItem(items.get(route.id))));
     if(trainerData?.notation?.length)$('#utility-nav').insertAdjacentHTML('beforeend',`<button class="nav-button ${route.type==='notation'?'active':''}" data-route="${esc(JSON.stringify({type:'notation'}))}" title="Азбука вращений">${icon('cube')}<span>Азбука вращений</span></button>`);
     $('#history-back').disabled=historyIndex<=0;$('#history-forward').disabled=historyIndex>=historyMax;
@@ -339,12 +338,6 @@
     const art=window.TwistForgeArt;
     const source=art?(typeof subject==='string'?art.cover(subject):art.tile(subject)):fallbackIcon;
     return `<img class="tf-cover" src="${esc(source)}" alt="" decoding="async">`;
-  }
-  function trainerDiagram(record){
-    const lesson=phases.get('PLL')?.items.find(i=>i.lesson?.code===record.name)?.lesson;
-    if(!lesson)return null;
-    const svg=lessonsUI.diagram({...lesson.pattern,arrows:[],description:''}).replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" ');
-    return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
   }
   function hero(title,subtitle,image,eyebrow='Библиотека алгоритмов') {
     return `<section class="hero"><div class="hero-copy"><div class="eyebrow">${esc(eyebrow)}</div><h1>${esc(title)}</h1>${subtitle?`<p>${esc(subtitle)}</p>`:''}</div>${image?`<div class="hero-art">${illustration(image)}</div>`:''}</section>`;
@@ -364,7 +357,7 @@
     toolDisposer=()=>controller.abort();
     $('#content').replaceChildren(host);
     const menu={title:'Додекаэдры',route:{type:'phase',id:'MAIN_DODECA'}};
-    const crumbs=solver?[{title:'Тренажеры',route:{type:'tools'}},{title:'Решатель',route:{type:'tool',id:'solver'}},{...menu,route:{type:'tool',id:'solver',kind:'dodecahedron'}}]:[menu];
+    const crumbs=solver?[{title:'Тренажёры',route:{type:'tools'}},{title:'Решатель',route:{type:'tool',id:'solver'}},{...menu,route:{type:'tool',id:'solver',kind:'dodecahedron'}}]:[menu];
     if(size)crumbs.push({title:({2:'Киломинкс',3:'Мегаминкс',4:'Мастер Киломинкс',5:'Гигаминкс'}[size]||'Додекаэдр')+' '+size+'×'+size,route:{type:'phase',id:'MAIN_DODECA',size}});
     if(item)crumbs.push({title:item.title});
     setBreadcrumbs(crumbs);
@@ -382,7 +375,7 @@
     toolDisposer=()=>controller.abort();
     $('#content').replaceChildren(host);
     const menu={title:'Пирамидки',route:{type:'phase',id:'MAIN_PYRAMINX'}};
-    const crumbs=solver?[{title:'Тренажеры',route:{type:'tools'}},{title:'Решатель',route:{type:'tool',id:'solver'}},{...menu,route:{type:'tool',id:'solver',kind:'pyramid'}}]:[menu];
+    const crumbs=solver?[{title:'Тренажёры',route:{type:'tools'}},{title:'Решатель',route:{type:'tool',id:'solver'}},{...menu,route:{type:'tool',id:'solver',kind:'pyramid'}}]:[menu];
     if(size)crumbs.push({title:'Пирамидка '+size+'×'+size,route:{type:'phase',id:'MAIN_PYRAMINX',size}});
     if(phase&&phase.id!=='MAIN_PYRAMINX')crumbs.push({title:phase.title,route:{type:'phase',id:phase.id,size}});
     if(item)crumbs.push({title:item.title});
@@ -729,12 +722,8 @@
     applyTheme();refreshUpdateControls();mountModelImagePreview();
   }
   function renderTools() {
-    setBreadcrumbs([{title:'Тренажеры'}]);
-    $('#content').innerHTML=hero('Тренажеры','Практика, распознавание алгоритмов и время сборок.','tools','Практика')+`<div class="menu-grid">${orderedTools().map((tool,index)=>`<article class="menu-card${tool.id==='solver'?' solver-entry':''}"><button class="menu-open" data-tool="${esc(tool.id)}"><span class="menu-image">${illustration(tool.id)}</span><span class="menu-copy"><span class="menu-index">${String(index+1).padStart(2,'0')}</span><h3 class="menu-title">${esc(tool.title)}</h3><p class="menu-description">${esc(tool.description || '')}</p></span>${icon('arrow','menu-arrow')}</button></article>`).join('')}</div>`+collectionFooter();
-    const coll=phases.get('COLL_CASES');
-    if(coll)$('#content .menu-grid').insertAdjacentHTML('beforeend',`<article class="menu-card"><button class="menu-open" data-route="${esc(JSON.stringify({type:'phase',id:coll.id,source:'tools'}))}">
-      <span class="menu-image">${lessonsUI.diagram(coll.items[0].lesson.pattern)}</span>
-      <span class="menu-copy"><span class="menu-index">3×3</span><h3 class="menu-title">COLL · 40 случаев</h3><p class="menu-description">Распознавание углов, 3D и замеры.</p></span>${icon('arrow','menu-arrow')}</button></article>`);
+    setBreadcrumbs([{title:'Тренажёры'}]);
+    if(training)training.hub($('#content'),trainingContext());
   }
   function notationName(group) {
     if(group.title)return group.title;
@@ -765,9 +754,9 @@
     });
   }
   function renderTool() {
-    const tool=toolDefinitions.find(t=>t.id===route.id);if(!tool){renderMissing();return;}
+    const tool=training?.def(route.id);if(!tool){renderMissing();return;}
     const selected=tool.id==='solver'&&route.size;
-    setBreadcrumbs([{title:'Тренажеры',route:{type:'tools'}},{title:tool.title,route:{type:'tool',id:tool.id}},...(selected?[{title:selected+'×'+selected}]:[])]);
+    setBreadcrumbs([{title:'Тренажёры',route:{type:'tools'}},{title:tool.title,route:{type:'tool',id:tool.id}},...(selected?[{title:selected+'×'+selected}]:[])]);
     if(tool.id==='blind-3x3'){
       const host=document.createElement('div');
       host.id='tool-host';
@@ -788,7 +777,7 @@
       let cancelled=false,dispose=null;toolDisposer=()=>{cancelled=true;dispose?.();};
       const initialSpec=route.kind||route.size?{kind:route.kind||'cube',size:Number(route.size)||3}:route.source==='cfop'?{kind:'cube',size:3}:null;
       const initialState=route.source==='cfop'?read('rg2.cfop.input',null):null;
-      import('./puzzles/tool.mjs').then(module=>{if(!cancelled&&host.isConnected)dispose=module.mount(host,{initialSpec,initialState,lesson:route.source==='dodeca'&&initialSpec?.kind==='dodecahedron'?{setup:route.scramble,paint:route.paint}:route.source==='pyramid'&&initialSpec?.kind==='pyramid'?{setup:route.scramble,paint:route.paint}:route.source==='nxn'&&initialSpec?.size>=6&&initialSpec.size<=50?{setup:route.scramble,paint:route.paint,method:'reduction'}:((route.source==='four'&&initialSpec?.size===4)||(route.source==='five'&&initialSpec?.size===5))?{setup:route.scramble,method:'reduction'}:route.source?.startsWith('pocket-')&&initialSpec?.size===2?{setup:route.scramble,method:route.source.slice(7)}:null,onOpenSolver:(spec,state)=>spec?.kind==='dodecahedron'?navigate({type:'tool',id:'solver',kind:'dodecahedron',size:spec.size,paint:Array.from(state,x=>x.toString(16)).join('')}):spec?.kind==='pyramid'?navigate({type:'tool',id:'solver',kind:'pyramid',size:spec.size,paint:state.join('')}):navigate({type:'tool',id:'cfop-solver'})});}).catch(error=>{if(!cancelled)host.textContent='Не удалось открыть головоломку: '+error.message;});
+      import('./puzzles/tool.mjs').then(module=>{if(!cancelled&&host.isConnected)dispose=module.mount(host,{initialSpec,initialState,lesson:route.source==='training'?{setup:route.scramble,training:true,crossColor:route.params?.crossColor??3}:route.source==='dodeca'&&initialSpec?.kind==='dodecahedron'?{setup:route.scramble,paint:route.paint}:route.source==='pyramid'&&initialSpec?.kind==='pyramid'?{setup:route.scramble,paint:route.paint}:route.source==='nxn'&&initialSpec?.size>=6&&initialSpec.size<=50?{setup:route.scramble,paint:route.paint,method:'reduction'}:((route.source==='four'&&initialSpec?.size===4)||(route.source==='five'&&initialSpec?.size===5))?{setup:route.scramble,method:'reduction'}:route.source?.startsWith('pocket-')&&initialSpec?.size===2?{setup:route.scramble,method:route.source.slice(7)}:null,onOpenSolver:(spec,state)=>spec?.kind==='dodecahedron'?navigate({type:'tool',id:'solver',kind:'dodecahedron',size:spec.size,paint:Array.from(state,x=>x.toString(16)).join('')}):spec?.kind==='pyramid'?navigate({type:'tool',id:'solver',kind:'pyramid',size:spec.size,paint:state.join('')}):navigate({type:'tool',id:'cfop-solver'})});}).catch(error=>{if(!cancelled)host.textContent='Не удалось открыть головоломку: '+error.message;});
       return;
     }
     if(tool.id==='solver'&&route.kind==='dodecahedron')return renderDodeca(null,null,true);
@@ -803,14 +792,15 @@
       }).catch(error=>{if(!signal.aborted)host.textContent='Не удалось открыть решатель. '+error.message;});
       return;
     }
-    $('#content').innerHTML=`<button class="back-link" data-route="${esc(JSON.stringify({type:'tools'}))}">${icon('back')} Тренажеры</button><div class="page-heading"><div class="eyebrow">Практика</div><h1 class="page-title">${tool.title}</h1></div><div id="tool-host" class="tool-host"></div><div id="tool-help"></div>`;
-    if(window.RG2Tools?.mount){
-      toolDisposer=window.RG2Tools.mount($('#tool-host'),tool.id,{catalog,trainerData,assetRoot:'',trainerDiagram,hideSourceHelp:true,initialScramble:route.scramble,navigatePhase:id=>navigate({type:'phase',id}),openItem,toast});
-      const sourceItem=[...items.values()].find(item=>item.kind==='tool' && normalizeTool(item.tool || '')===tool.id);
-      const help=sourceItem?.html || trainerData?.help?.[tool.id] || trainerData?.help?.[tool.id==='alphabet'?'azbuka':tool.id];
-      const helpHtml=typeof help==='string'?help:help?.html;
-      if(helpHtml){$('#tool-help').innerHTML='<details class="tool-help"><summary>Обучалка и помощь</summary><div class="article-body"></div></details>';prepareArticle($('#tool-help .article-body'),helpHtml);}
-    } else $('#tool-host').innerHTML=emptyState('Не удалось открыть тренажер','Откройте другой раздел и попробуйте ещё раз.');
+    const controller=new AbortController(),{signal}=controller;
+    toolDisposer=()=>controller.abort();
+    $('#content').innerHTML=`<section class="tr-page"><div class="tr-head">
+      <button class="back-link" data-route="${esc(JSON.stringify({type:'tools'}))}">${icon('back')} Тренажёры</button>
+      ${tool.id==='progress'?'':`<button class="tr-quiet" data-tr-star title="Добавить текущий набор в избранное">${icon('star')} Сохранить набор</button>`}
+      </div><h1>${esc(tool.title)}</h1><div id="tool-host"><span>Загрузка…</span></div></section>`;
+    const host=$('#tool-host');
+    training.mount(host,{...trainingContext(),id:tool.id,signal,params:route.params||{},fresh:!!route.params})
+      .catch(error=>{if(!signal.aborted){host.textContent='Не удалось открыть упражнение. '+error.message;console.error(error);}});
   }
   function render() {
     if(typeof toolDisposer==='function'){toolDisposer();toolDisposer=null;}
@@ -898,7 +888,7 @@
       const [catalogResult,trainerResult]=await Promise.allSettled([fetch('catalog.json').then(response=>{if(!response.ok)throw new Error('catalog '+response.status);return response.json();}),fetch('trainer-data.json').then(response=>response.ok?response.json():null)]);
       if(catalogResult.status!=='fulfilled')throw catalogResult.reason;
       catalog=catalogResult.value;trainerData=trainerResult.status==='fulfilled'?trainerResult.value:null;
-      if(window.TwistForgeLessons)lessonsUI=await window.TwistForgeLessons(catalog);
+      if(window.TwistForgeLessons){[lessonsUI,training]=await Promise.all([window.TwistForgeLessons(catalog),import('./training/hub.mjs')]);}
       indexCatalog(catalog);
       route=normalizeRoute(routeFromHash() || read('rg2.lastRoute',null) || defaultRoute());
       if(route.type==='phase' && !phases.has(route.id))route=defaultRoute();

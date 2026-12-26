@@ -15,7 +15,7 @@ export function mount(container,{initialSpec=null,initialState=null,lesson=null,
   if(!document.querySelector('#puzzles-styles')){const css=document.createElement('link');css.id='puzzles-styles';css.rel='stylesheet';css.href=new URL('./view.css',import.meta.url);document.head.append(css);}
   const prefs={speed:1,quality:'auto',crossColor:0,pauseForChoice:true,...read(PREFS,{})};
   let setup=lesson?.setup,paint=lesson?.paint;
-  if(lesson){prefs.crossColor=0;prefs.pocketMethod=lesson.method;}
+  if(lesson){prefs.crossColor=lesson.training&&lesson.crossColor===3?3:0;prefs.pocketMethod=lesson.method;}
   prefs.speed=Math.max(.25,Math.min(4,Number(prefs.speed)||1));prefs.crossColor=Number.isInteger(Number(prefs.crossColor))&&Number(prefs.crossColor)>=0&&Number(prefs.crossColor)<6?Number(prefs.crossColor):0;
   if(!['auto','high','medium','low'].includes(prefs.quality))prefs.quality='auto';
   let disposed=false,game=null,renderer=null,epoch=0,running=false,paused=false,queue=[],activeToken=null,animationAbort=null,searchAbort=null,searchGeneration=0,autoSolve=false,decision=null,decisionLimit=6,branch=null,saveTimer=null,qualityReport=null,saveFailure=false,fastForwardPending=false,fastForwarding=false;
@@ -86,6 +86,10 @@ export function mount(container,{initialSpec=null,initialState=null,lesson=null,
         if(!check.valid)throw Error(check.message);
         replacement.initial=state;replacement.state=state.slice();replacement.syncGoal();
         paint=null;setup=null;
+      }
+      if(setup&&lesson?.training&&replacement.spec.kind==='cube'){
+        const moves=replacement.applyInstant(setup,{source:'scramble',stage:'Из тренажёра'});
+        replacement.markScramble(moves);setup=null;
       }
       if(setup&&replacement.spec.size>=4&&replacement.spec.kind==='cube'){
         const moves=replacement.applyInstant(setup,{source:'scramble',stage:`Установка урока ${replacement.spec.size}×${replacement.spec.size}`});

@@ -41,8 +41,7 @@ function isSequence(moves) {
 }
 
 // Matches the existing desktop generator: outer moves with no repeated axis.
-// In the application RG2Tools.generateScramble is reused directly; this small
-// pure fallback keeps the module usable in workers and dependency-free tests.
+// Keep the generator local to the solver so it also runs without a DOM.
 function fallbackGenerate(rng) {
   const moves = [];
   let previousAxis = -1;
@@ -56,7 +55,7 @@ function fallbackGenerate(rng) {
   return moves;
 }
 
-export function generateScrambleMoves({ previousMoves, rng, generator = globalThis.RG2Tools?.generateScramble } = {}) {
+export function generateScrambleMoves({ previousMoves, rng, generator } = {}) {
   const previous = Array.isArray(previousMoves) ? previousMoves.join(' ') : String(previousMoves || '');
   let moves;
   for (let attempt = 0; attempt < 8; attempt++) {

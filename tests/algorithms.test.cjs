@@ -197,8 +197,8 @@ test('blind entries match the 39 lessons and stay out of HTML algorithm extracti
   }
 });
 
-test('catalog-wide preparation preserves all 213 article texts, images and prior copyable sequences', async t => {
-  assert.equal(records.length, 213, 'Unexpected article corpus: review source migration before changing this count');
+test('catalog-wide preparation preserves all 209 article texts, images and prior copyable sequences', async t => {
+  assert.equal(records.length, 209, 'Unexpected article corpus: review source migration before changing this count');
   const oldCandidate = text => {
     const value = text.trim();
     return value.length >= 7 && value.length <= 500 &&

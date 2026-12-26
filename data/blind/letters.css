@@ -10,6 +10,18 @@
 .blt .blt-tabs{background:var(--soft);border-radius:14px;padding:5px}
 .blt .blt-tabs button {flex:1 1 auto;background:transparent;border-color:transparent}
 .blt .blt-filters,.blt .blt-summary {justify-content:space-between}
+.blt .blt-profile{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.blt .blt-profile label{display:flex;align-items:center;gap:8px;font-size:15px;min-width:0}
+.blt .blt-profile button{margin-left:auto}
+.blt .blt-profile+small{font-size:14px;color:var(--blt-muted)}
+.blt .blt-score{margin-bottom:12px;font-size:15px;color:var(--blt-muted);font-variant-numeric:tabular-nums}
+.blt .blt-grids{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.blt .blt-grids fieldset{margin:0;padding:0;min-width:0;border:0}
+.blt .blt-grids legend{padding:0 0 6px;font-weight:600}
+.blt .blt-grids fieldset>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.blt .blt-grids fieldset span{display:grid;place-items:center;background:var(--tile);color:#152030;border:1px solid #25304c44;border-radius:10px;font-weight:700}
+.blt .blt-grids fieldset span.blt-color-5{color:white}
+.blt .blt-grids input[data-custom]{text-align:center;font-size:17px;font-weight:600;padding:6px 1px;background:var(--bg);width:100%;text-transform:uppercase}
 .blt button,.blt input:not([type=checkbox]),.blt select {
   border-radius:10px;border:1px solid var(--line);font:inherit;font-weight:550;font-size:15px;
   background:var(--surface);color:var(--ink);min-height:42px;padding:8px 13px;
@@ -104,6 +116,8 @@
 .blt .blt-images span{padding:10px 12px;background:var(--bg);color:var(--ink);font-size:18px;border:1px solid var(--line);border-radius:12px;max-width:100%}
 .blt .blt-images small{color:var(--accent);margin-right:7px;font-size:14px}
 @container(max-width:780px){
+  .blt .blt-grids{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .blt .blt-profile button{margin-left:0}
   .blt .blt-layout{grid-template-columns:minmax(0,1fr)}
   .blt .blt-stage{--side:clamp(120px,38cqw,181px)}
   .blt .blt-panel{padding:8px 10px 13px}
@@ -111,6 +125,8 @@
   .blt .blt-filters{gap:9px}
 }
 @container(max-width:400px){
+  .blt .blt-profile :is(label,button){width:100%;justify-content:space-between}
+  .blt .blt-grids{grid-template-columns:minmax(0,1fr)}
   .blt .blt-keys{grid-template-columns:repeat(6,minmax(0,1fr))}
   .blt .blt-card{padding:13px;font-size:15px}
   .blt .blt-toolbar{gap:5px}

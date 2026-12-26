@@ -457,18 +457,33 @@ public final class OfflineSmokeInstrumentation extends Instrumentation {
                 return {handled,route:RG2App.state.route};
                 """, 2000));
             record("tools-route", runJs("""
+                const q=s=>document.querySelector(s),wait=async s=>{
+                  for(let i=0;i<200;i++){if(q(s))return q(s);await new Promise(r=>setTimeout(r,60))}
+                  throw Error('Training route missing '+s+' '+location.hash);
+                };
                 RG2App.navigate({type:'tools'});
-                if(document.querySelectorAll('[data-tool]').length<5)throw Error('tools missing');
-                RG2App.navigate({type:'tool',id:'timer'});
-                if(!document.querySelector('#tool-host')?.children.length)throw Error('timer did not mount');
+                const tiles=()=>document.querySelectorAll('.tr-home .tr-open');
+                if(tiles().length!==9||q('[data-tile="progress"]')||!q('.tr-overview[data-stats]'))throw Error('Incorrect training tiles');
+                q('[data-edit]').click();
+                if(tiles().length!==9||q('[data-tile="progress"]'))throw Error('Duplicate settings tile');
+                q('[data-edit]').click();q('[data-stats]').click();
+                await wait('.tr-progress [data-save]');await wait('.tr-progress [data-load]');
+                for(const [id,selector] of [['alphabet','.bt-work [data-scheme]'],['blind-practice','.bt-work'],['recognition','[data-answer]'],['execution','[data-config=mode]'],['stages','[data-family]'],['scramble','.tc-scrambler'],['timer','button[data-focus]']]){
+                  RG2App.navigate({type:'tools'});
+                  q('[data-tool="'+id+'"]').click();await wait(selector);
+                  if(q('#content').scrollWidth>q('#content').clientWidth+3)throw Error('Training overflow '+id);
+                }
+                q('button[data-focus]').click();
+                const frame=(await wait('.tc-focus')).getBoundingClientRect();
+                if(Math.abs(frame.height-innerHeight)>2||frame.top!==0||!RG2Mobile.back()||q('.tc-focus'))throw Error('Timer fullscreen');
                 RG2App.navigate({type:'settings'});
                 for(const theme of ['graphite','atelier','graphite']){
                   const input=document.querySelector('input[name="theme"][value="'+theme+'"]');
                   if(!input)throw Error('theme radio missing');input.checked=true;input.dispatchEvent(new Event('change',{bubbles:true}));
                   if(document.documentElement.dataset.theme!==theme||localStorage.getItem('rg2.theme')!==theme)throw Error('theme failed '+theme);
                 }
-                return {route:RG2App.state.route,theme:RG2App.state.effectiveTheme,storedTheme:localStorage.getItem('rg2.theme')};
-                """, 3000));
+                return {tiles:9,overview:true,timerFullscreen:true,route:RG2App.state.route,theme:RG2App.state.effectiveTheme,storedTheme:localStorage.getItem('rg2.theme')};
+                """, 60000));
             screenshot("03-settings-graphite-portrait");
             JSONObject persistence = evalObject("({article:window.__smokeArticle,theme:localStorage.getItem('rg2.theme')})");
             evalObject("(window.__smokeReloadMarker=true,{marked:true})");

@@ -74,7 +74,8 @@ test('PLL catalogue, player, personal AUF confirmation, timer, favourites, searc
   w.injectedPlayer={mount:(host,options)=>mount(host,{...options,renderCube})};
   w.eval(read('algorithms.js'));
   w.eval(read('lessons/boot.js').replace("import('./oll.mjs')","Promise.resolve(window.injectedLessons)"));
-  w.eval(read('app.js').replace("import('./lessons/snowflake.mjs')","Promise.resolve(window.injectedPlayer)"));
+  w.trainingUI=await import('../data/training/hub.mjs');
+  w.eval(read('app.js').replace("import('./training/hub.mjs')","Promise.resolve(window.trainingUI)").replace("import('./lessons/snowflake.mjs')","Promise.resolve(window.injectedPlayer)"));
   const app=w.RG2App;
   assert.equal(await app.ready,true);
   assert.equal(all('.pll-collection .oll-open').length,21);

@@ -58,7 +58,8 @@ test('each known schema rejects incompatible values before restoration',()=>{
  for(const theme of ['dark','"graphite"','null'])assert.throws(()=>storage.validateEntries([['rg2.theme',theme]]),/тема/);
 });
 test('timer penalties, result shape and alphabet choices are checked',()=>{
- for(const result of [{id:'r',ms:1,penalty:'skip'},{id:'r',ms:1,puzzle:9},{ms:1},{id:'r',ms:'123'}])assert.throws(()=>storage.validateEntries(encode({'rg2.desktop.timer.v1':{sessions:[{id:'s',results:[result]}]}})),/таймер/);
+ for(const puzzle of [2,9,50])assert.doesNotThrow(()=>storage.validateEntries(encode({'rg2.desktop.timer.v1':{size:puzzle,sessions:[{id:'s',results:[{id:'r',ms:1,puzzle}]}]}})));
+ for(const result of [{id:'r',ms:1,penalty:'skip'},{id:'r',ms:1,puzzle:1},{id:'r',ms:1,puzzle:51},{ms:1},{id:'r',ms:'123'}])assert.throws(()=>storage.validateEntries(encode({'rg2.desktop.timer.v1':{sessions:[{id:'s',results:[result]}]}})),/таймер/);
  assert.throws(()=>storage.validateEntries(encode({'rg2.desktop.alphabet.v1':{scheme:'other'}})),/азбука/);
  assert.throws(()=>storage.validateEntries(encode({'rg2.cfop.input':solved.map(()=>7)})),/раскраска/);
 });

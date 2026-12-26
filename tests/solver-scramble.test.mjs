@@ -1,5 +1,4 @@
 import assert from 'node:assert/strict';
-import '../data/tools.js';
 import { SOLVED, FACE_NAMES, applyAlg, invertAlg, centers, stateKey, validate } from '../data/solver/core.mjs';
 import { SCRAMBLE_LENGTH, inputCenters, solvedWithCenters, generateScrambleMoves, createScramble, restoreScramble } from '../data/solver/scramble.mjs';
 
@@ -11,7 +10,7 @@ const equalState = (left, right, message) => assert.deepEqual([...left], [...rig
 const axis = { U: 0, D: 0, R: 1, L: 1, F: 2, B: 2 };
 const clone = value => JSON.parse(JSON.stringify(value));
 assert.equal(SCRAMBLE_LENGTH, 20);
-assert.equal(typeof globalThis.RG2Tools.generateScramble, 'function');
+assert.equal(typeof generateScrambleMoves, 'function');
 
 const inputs = [
   SOLVED,
@@ -55,7 +54,7 @@ equalState(first.state, fallback.state);
 let calls = 0;
 const injected = generateScrambleMoves({ generator(size, length, rng) {
   calls++; assert.equal(size, 3); assert.equal(length, 20);
-  return globalThis.RG2Tools.generateScramble(size, length, rng);
+  return generateScrambleMoves({rng}).join(' ');
 }, rng: seeded(42) });
 assert.equal(calls, 1); assert.equal(injected.length, 20);
 

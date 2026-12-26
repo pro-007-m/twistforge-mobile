@@ -7,6 +7,8 @@ import {CHECHNEV_LETTERS} from './words.mjs';
 import {read,readCourseOverrides,COURSE,DICT,SINGLE,FORMULAS,mnemonic,blocks,makeStory,checkWord,narrator} from './memo.mjs';
 
 import {sample} from './samples.mjs';
+import {blindEvent} from '../training/blind-profile.mjs';
+import {record,home,layout} from '../training/store.mjs';
 const fmt=ms=>((Number(ms)||0)/1000).toFixed(1)+' с';
 export async function mountCourse(host,{signal,azbuka,icon,esc,toast,copy,openItem,navigate,favorites,id}){
   const doc=host.ownerDocument,win=doc.defaultView,$=selector=>host.querySelector(selector);
@@ -130,9 +132,13 @@ export async function mountCourse(host,{signal,azbuka,icon,esc,toast,copy,openIt
     if(value)done.add(id);else done.delete(id);persist();
     $('[data-bc="done"]').textContent=value?'✓ Урок пройден':'Отметить пройденным';
   }
+  let practiceParams={};
   function complete(event){
     if(signal.aborted)return;
     log.push({...event,id,at:Date.now()});
+    if(challenge||mode==='alphabet'||mode==='memory'){
+      record(mode==='alphabet'?'alphabet':'blind-practice',blindEvent(event,practiceParams));
+    }
     if(event.correct&&!event.assisted)mark(true);else persist();
   }
   const jump=delta=>{const n=order[index+delta];if(n!=null)openLesson(n);else goHome();};
@@ -151,9 +157,13 @@ export async function mountCourse(host,{signal,azbuka,icon,esc,toast,copy,openIt
       e.target?.closest?.('input,textarea,select,button,[contenteditable=true],.bc-practice')||$('.bch-work:not([hidden])'))return;
     if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();jump(e.key==='ArrowRight'?1:-1);}
   });
-  const ctx={signal,id,azbuka,toast,esc,copy,settings,complete,openLesson,openSolver,...audio,images,solve,word,story,letters:CHECHNEV_LETTERS,
+  const ctx={signal,id,azbuka,toast,esc,copy,settings,complete,openLesson,openSolver,...audio,images,solve,word,story,letters:CHECHNEV_LETTERS,remember:p=>{practiceParams=p;},
     overrides,initialScramble,mode,startMode,startKind,saveOverrides:value=>save(FORMULAS,value),read:k=>read(win,k),save};
   const stage=$('.bc-practice');
+  ctx.syncAlphabet=p=>{
+    const {options}=home();
+    layout({options:{...options,alphabet:{...options.alphabet,...p}}});
+  };
   if(challenge){
     const {mountChallenge}=await import('./challenge.mjs');if(!signal.aborted)mountChallenge(stage,ctx);
   }else if(['alphabet','memory'].includes(mode)){
