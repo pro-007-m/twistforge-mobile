@@ -459,7 +459,7 @@ public final class OfflineSmokeInstrumentation extends Instrumentation {
             record("tools-route", runJs("""
                 const q=s=>document.querySelector(s),wait=async s=>{
                   for(let i=0;i<200;i++){if(q(s))return q(s);await new Promise(r=>setTimeout(r,60))}
-                  throw Error('Training route missing '+s+' '+location.hash);
+                  throw Error('Training route missing '+s+' '+location.hash+' '+(q('.sk-view [data-feedback]')?.textContent||''));
                 };
                 RG2App.navigate({type:'tools'});
                 const tiles=()=>document.querySelectorAll('.tr-home .tr-open');
@@ -484,7 +484,12 @@ public final class OfflineSmokeInstrumentation extends Instrumentation {
                   await wait('[data-sk-open=SKEWB]');
                   if(document.querySelectorAll('[data-sk-open]').length!==6)throw Error('Skewb picker');
                   q('[data-sk-open=SKEWB]').click();
-                  (await wait('[data-do=random]')).click();
+                  // A new scramble replaces the form in a microtask. Wait for the
+                  // active button instead of clicking a detached copy from the old form.
+                  const random=await wait('[data-do=random]');
+                  random.click();
+                  for(let i=0;i<100 && random.isConnected;i++)await new Promise(r=>setTimeout(r,40));
+                  if(random.isConnected||!q('[data-input]')?.value.trim())throw Error('Missing generated Skewb scramble');
                   (await wait('[data-do=solve]')).click();
                   await wait('[data-jump]');
                   q('#category-nav [title="Скьюбы"]').click();
