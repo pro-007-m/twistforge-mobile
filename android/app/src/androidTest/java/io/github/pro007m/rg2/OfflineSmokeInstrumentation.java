@@ -1331,7 +1331,7 @@ public final class OfflineSmokeInstrumentation extends Instrumentation {
             if(d.spec.kind!=='cube'||d.spec.size!==3||d.state.length!==54||d.state[31]!==0||!d.solved)throw Error('initial cube/frame invalid');
             if(!gl||gl.isContextLost()||d.visual.contextLost||!d.visual.opaqueCaps||d.visual.caps!==54||rect.width<100||rect.height<100)throw Error('virtual WebGL2 cube unavailable');
             if(d.visual.state.some((v,i)=>v!==d.state[i]))throw Error('virtual renderer disagrees with logical state');
-            if(h.querySelectorAll('[data-setting="kind"] option').length!==3)throw Error('three puzzle families missing');
+            if(Array.from(h.querySelectorAll('[data-setting="kind"] option'),o=>o.value).join(',')!=='cube,pyramid,dodecahedron,skewb')throw Error('virtual puzzle families missing');
             return {spec:d.spec,whiteDown:true,webgl2:true,opaqueCaps:d.visual.opaqueCaps,quality:d.visual.quality,canvas:{width:canvas.width,height:canvas.height}};
             """, 10000));
         screenshot("07-virtual-cube-portrait");
