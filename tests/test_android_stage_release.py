@@ -182,6 +182,7 @@ class PublicReleaseTests(unittest.TestCase):
 
     def test_source_zip_rejects_store_signing_private_key_and_traversal(self):
         for name, data in [("binary.aab", b"x"), ("private.p12", b"x"), ("keys/release.keystore", b"x"),
+                           (".twistforge-mobile-signing/internal", b"x"), (".rg2-mobile-signing/internal", b"x"),
                            ("signing.json", b"{}"), (".env", b"PASSWORD=x"), ("../escape.txt", b"x"),
                            ("C:/escape.txt", b"x"), ("certificate.pem", b"-----BEGIN PRIVATE KEY-----\nsecret")]:
             self.source.write_bytes(zip_bytes(name, data))

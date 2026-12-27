@@ -46,7 +46,7 @@ An isolated lower-resource Android 15 profile can be created without using a per
 .\tools\android-emulator.ps1 `
   -ApiLevel 35 -Memory 1536 -Cores 2 `
   -Port 5586 -AdbServerPort 15049 `
-  -ImageDirectory ..\rg2-mobile-build-cache\system-images\android-35-playstore-r9\x86_64
+  -ImageDirectory ..\twistforge-mobile-build-cache\system-images\android-35-playstore-r9\x86_64
 ```
 
 The prepared QA image is the official Google Play x86_64 API 35 revision 9 archive: 1,762,061,559 bytes, SHA-1 `2f0054868e6aab3c098acd3decba17a82aed4176`. Its files live outside the source repository. If the matching image is already installed in the Android SDK, omit `-ImageDirectory`. The helper checks the image's API level, ABI and tag; it refuses shared ADB port 5037, odd console ports, occupied ports and AVD directories without its ownership marker. Existing API 36 / 3072 MiB / 4-core defaults are preserved.

@@ -15,10 +15,10 @@ if ($AdbServerPort -eq 5037) { throw 'Use a dedicated QA ADB port, not the share
 if ($Port % 2) { throw 'The Android emulator console port must be even.' }
 $repoRoot = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
 if (!$SdkDirectory) { $SdkDirectory = Join-Path $env:LOCALAPPDATA 'Android/Sdk' }
-if (!$CacheDirectory) { $CacheDirectory = Join-Path (Split-Path $repoRoot -Parent) 'rg2-mobile-build-cache' }
+if (!$CacheDirectory) { $CacheDirectory = Join-Path (Split-Path $repoRoot -Parent) 'twistforge-mobile-build-cache' }
 $cacheRoot = [IO.Path]::GetFullPath($CacheDirectory)
 $avdHome = Join-Path $cacheRoot 'qa-avd'
-$name = if ($ApiLevel -eq 36 -and $Memory -eq 3072 -and $Cores -eq 4) { 'RG2_Mobile_QA_API36' } else { 'RG2_Mobile_QA_API' + $ApiLevel + '_M' + $Memory + '_C' + $Cores }
+$name = if ($ApiLevel -eq 36 -and $Memory -eq 3072 -and $Cores -eq 4) { 'TwistForge_Mobile_QA_API36' } else { 'TwistForge_Mobile_QA_API' + $ApiLevel + '_M' + $Memory + '_C' + $Cores }
 $avdRoot = Join-Path $avdHome ($name + '.avd')
 $image = if ($ImageDirectory) { [IO.Path]::GetFullPath($ImageDirectory) } else { Join-Path $SdkDirectory ('system-images/android-' + $ApiLevel + '/google_apis_playstore/x86_64') }
 if (!(Test-Path -LiteralPath (Join-Path $image 'system.img')) -or !(Test-Path -LiteralPath (Join-Path $image 'source.properties'))) { throw ('An installed API' + $ApiLevel + ' x86_64 image is required.') }
@@ -32,13 +32,13 @@ if (Get-NetTCPConnection -State Listen -LocalPort $Port,($Port+1) -ErrorAction S
 if (Get-NetTCPConnection -State Listen -LocalPort $AdbServerPort -ErrorAction SilentlyContinue) {
     throw 'The requested QA ADB port is already in use; refusing to attach to an unverified server.'
 }
-if ((Test-Path -LiteralPath $avdRoot) -and !(Test-Path -LiteralPath (Join-Path $avdRoot '.rg2-qa-owned'))) {
-    throw 'Refusing to use an AVD not created by this RG2 QA helper.'
+if ((Test-Path -LiteralPath $avdRoot) -and !(Test-Path -LiteralPath (Join-Path $avdRoot '.twistforge-qa-owned'))) {
+    throw 'Refusing to use an AVD not created by this TwistForge QA helper.'
 }
 New-Item -Path $avdRoot -ItemType Directory -Force | Out-Null
 New-Item -Path (Join-Path $cacheRoot 'emulator-home') -ItemType Directory -Force | Out-Null
 New-Item -Path (Join-Path $cacheRoot 'android-user') -ItemType Directory -Force | Out-Null
-'RG2 isolated QA AVD; no user profile is used.' | Set-Content -LiteralPath (Join-Path $avdRoot '.rg2-qa-owned') -Encoding ascii
+'TwistForge isolated QA AVD; no user profile is used.' | Set-Content -LiteralPath (Join-Path $avdRoot '.twistforge-qa-owned') -Encoding ascii
 @"
 avd.ini.encoding=UTF-8
 path=$avdRoot
@@ -46,7 +46,7 @@ target=android-$ApiLevel
 "@ | Set-Content -LiteralPath (Join-Path $avdHome ($name+'.ini')) -Encoding ascii
 @"
 AvdId=$name
-avd.ini.displayname=RG2 Mobile QA API$ApiLevel
+avd.ini.displayname=TwistForge Mobile QA API$ApiLevel
 avd.ini.encoding=UTF-8
 PlayStore.enabled=true
 abi.type=x86_64

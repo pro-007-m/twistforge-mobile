@@ -55,7 +55,7 @@ def validate_source_zip(path):
             item = PurePosixPath(name)
             require(item.suffix.lower() not in private_suffixes and item.name.lower() not in private_names,
                     "Source ZIP contains a local-only store/signing artifact")
-            require(not any(part.lower() in {"store-upload", ".rg2-mobile-signing"} for part in parts),
+            require(not any(part.lower() in {"store-upload", ".twistforge-mobile-signing", ".rg2-mobile-signing"} for part in parts),
                     "Source ZIP contains a private artifact directory")
             mode = entry.external_attr >> 16
             require(not stat.S_ISLNK(mode), "Source ZIP contains a symlink")
