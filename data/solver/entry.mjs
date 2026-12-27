@@ -4,7 +4,7 @@ export async function mount(host,ctx){
   if(!size){
     const cards=[
       [2,'MAIN_2X2','Камера, раскраска или скрамбл','Начальный метод, LBL, Ortega, CLL и EG'],
-      [3,'MAIN3X3','Камера или раскраска','CFOP с поддержкой COLL'],
+      [3,'MAIN3X3','Камера или раскраска','Через ромашку, послойно или CFOP + COLL'],
       [4,'BEGIN_4X4','Раскраска или скрамбл','Редукция, Яу и Hoya'],
       [5,'BEGIN_5X5','Раскраска или скрамбл','Редукция, Яу 5 и Hoya'],
       [6,'SIZE_6','Раскраска или скрамбл','Чётные · 6×6, 8×8 и больше'],
@@ -68,7 +68,7 @@ export async function mount(host,ctx){
   if(size===3){
     const cfop=await import('./tool.mjs');
     if(signal.aborted)return;
-    const dispose=cfop.mount(host,ctx.scramble);
+    const dispose=cfop.mount(host,ctx.scramble,ctx.source);
     signal.addEventListener('abort',dispose,{once:true});
     return;
   }

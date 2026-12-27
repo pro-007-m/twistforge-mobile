@@ -201,8 +201,8 @@ test('blind entries match the 39 lessons and stay out of HTML algorithm extracti
   }
 });
 
-test('catalog-wide preparation preserves all 62 article texts, images and prior copyable sequences', async t => {
-  assert.equal(records.length, 62, 'Unexpected article corpus: review source migration before changing this count');
+test('catalog-wide preparation preserves all 18 article texts, images and prior copyable sequences', async t => {
+  assert.equal(records.length, 18, 'Unexpected article corpus: review source migration before changing this count');
   const oldCandidate = text => {
     const value = text.trim();
     return value.length >= 7 && value.length <= 500 &&
@@ -253,8 +253,11 @@ test('catalog-wide preparation preserves all 62 article texts, images and prior 
   const cards = ['advanced','basics'].flatMap(file=>JSON.parse(read('pocket/'+file+'.json')));
   assert.equal(cards.length,158);
   assert.ok(cards.every(c=>c.setup && c.algorithms.length===3 && new Set(c.algorithms).size===3));
-  assert.equal(linkedSequences, 1, 'Check the remaining HTML corpus and interactive replacements');
+  assert.equal(linkedSequences, 0, 'Check the remaining HTML corpus and interactive replacements');
   // 17 old 4x4 articles moved to interactive lessons. Check the migrated corpus separately.
+  const first = Object.values((await import('../data/first/lessons.mjs')).lessons).flat();
+  assert.equal(first.length,44);
+  assert.ok(first.every(l=>l.setup && l.moves.length && l.test(l.after) && !l.test(l.before)));
   const four = (await import('../data/four/cases.mjs')).lessons.flatMap(l=>l.cases);
   assert.equal(four.length,36);
   assert.equal(four.flatMap(c=>c.algorithms).length,99);
@@ -272,10 +275,10 @@ test('catalog-wide preparation preserves all 62 article texts, images and prior 
   assert.equal(mods.length, 14);
   assert.equal(mods.flat().length, 105);
   assert.ok(mods.flat().every(lesson => lesson.alg && lesson.setup));
-  assert.equal(priorSequences, 50, 'Check the remaining HTML corpus and interactive replacements');
+  assert.equal(priorSequences, 17, 'Check the remaining HTML corpus and interactive replacements');
   assert.equal(squareSequences, 0, 'Check the remaining HTML corpus and interactive replacements');
-  assert.equal(formulaCount, 139, 'Check the remaining HTML corpus and interactive replacements');
-  assert.equal(pagesWithFormulas, 55, 'Check the remaining HTML corpus and interactive replacements');
+  assert.equal(formulaCount, 67, 'Check the remaining HTML corpus and interactive replacements');
+  assert.equal(pagesWithFormulas, 17, 'Check the remaining HTML corpus and interactive replacements');
   assert.equal(digest(read('catalog.json')), digest(catalogSource), 'Tests or preparation modified the source catalog');
   assert.equal(digest(read('trainer-data.json')), digest(trainerSource), 'Tests or preparation modified trainer source data');
   t.diagnostic(`${records.length} articles; ${pagesWithFormulas} pages with formulas; ${formulaCount} copy blocks; ${priorSequences} legacy, ${squareSequences} numeric and ${linkedSequences} linked sequences retained.`);

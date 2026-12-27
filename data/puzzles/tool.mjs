@@ -15,6 +15,7 @@ export function mount(container,{initialSpec=null,initialState=null,lesson=null,
   if(!document.querySelector('#puzzles-styles')){const css=document.createElement('link');css.id='puzzles-styles';css.rel='stylesheet';css.href=new URL('./view.css',import.meta.url);document.head.append(css);}
   const prefs={speed:1,quality:'auto',crossColor:0,pauseForChoice:true,...read(PREFS,{})};
   let setup=lesson?.setup,paint=lesson?.paint;
+  if(lesson?.first)prefs.firstMethod=lesson.first;
   if(lesson){prefs.crossColor=lesson.training&&lesson.crossColor===3?3:0;prefs.pocketMethod=lesson.method;}
   prefs.speed=Math.max(.25,Math.min(4,Number(prefs.speed)||1));prefs.crossColor=Number.isInteger(Number(prefs.crossColor))&&Number(prefs.crossColor)>=0&&Number(prefs.crossColor)<6?Number(prefs.crossColor):0;
   if(!['auto','high','medium','low'].includes(prefs.quality))prefs.quality='auto';
@@ -111,8 +112,9 @@ export function mount(container,{initialSpec=null,initialState=null,lesson=null,
       for(const name of ['width','depth']){const field=$(`[data-setting=${name}]`);field.max=depthMax;field.value='1';}
       if(spec.kind==='pyramid'&&spec.size>=3)$('[data-setting=width]').value='2';
       $('[data-setting=depth]').max=depthMax-Number($('[data-setting=width]').value)+1;
-      const methods=spec.kind==='cube'?(spec.size===3?[['cfop','CFOP + COLL']]:spec.size===2?[['ortega','Ortega'],['beginner','Для начинающих'],['lbl','Послойный метод'],['cll','CLL'],['eg','EG · выбор по стороне']]:[['reduction','Редукция + CFOP / COLL'],['constructive','Центры → углы → рёбра']]):[['sgs','Группы деталей']];
-      const field=$('[data-setting=method]');field.innerHTML=methods.map(([value,label])=>`<option value="${value}">${esc(label)}</option>`).join('');if(spec.kind==='cube'&&spec.size===2&&methods.some(([id])=>id===prefs.pocketMethod))field.value=prefs.pocketMethod;
+      const methods=spec.kind==='cube'?(spec.size===3?[['cfop','CFOP + COLL'],['flower','Через ромашку'],['layer','Послойная сборка']]:spec.size===2?[['ortega','Ortega'],['beginner','Для начинающих'],['lbl','Послойный метод'],['cll','CLL'],['eg','EG · выбор по стороне']]:[['reduction','Редукция + CFOP / COLL'],['constructive','Центры → углы → рёбра']]):[['sgs','Группы деталей']];
+      const field=$('[data-setting=method]');field.innerHTML=methods.map(([value,label])=>`<option value="${value}">${esc(label)}</option>`).join('');if(spec.kind==='cube'&&spec.size===3&&methods.some(([id])=>id===prefs.firstMethod))field.value=prefs.firstMethod;
+      if(spec.kind==='cube'&&spec.size===2&&methods.some(([id])=>id===prefs.pocketMethod))field.value=prefs.pocketMethod;
       $('[data-role=cross-row]').firstChild.data=spec.size===2?'Цвет снизу':'Цвет креста снизу';
       if(spec.kind==='cube'&&spec.size>=4&&methods.some(([id])=>id===prefs.nxnMethod))field.value=prefs.nxnMethod;$('[data-role=method-badge]').textContent=field.selectedOptions[0].textContent;
       $('[data-role=cross-row]').hidden=spec.kind!=='cube';$('[data-action=old-solver]').hidden=!(spec.kind==='cube'&&spec.size===3||spec.kind==='pyramid'||spec.kind==='dodecahedron');
@@ -235,7 +237,7 @@ export function mount(container,{initialSpec=null,initialState=null,lesson=null,
       else if(name==='more'){decisionLimit+=12;renderChoices();}
       else if(name==='copy-history')await copy(historyText());
       else if(name==='copy-scramble')await copy(game.scramble||'');
-      else if(name==='old-solver'){game.stop();await persist();if(game.spec.kind==='pyramid'||game.spec.kind==='dodecahedron'){onOpenSolver?.(game.spec,game.state.slice());return;}localStorage.setItem('rg2.cfop.input',JSON.stringify([...game.state]));onOpenSolver?.();}
+      else if(name==='old-solver'){game.stop();await persist();if(game.spec.kind==='pyramid'||game.spec.kind==='dodecahedron'){onOpenSolver?.(game.spec,game.state.slice());return;}localStorage.setItem('rg2.cfop.input',JSON.stringify([...game.state]));onOpenSolver?.(game.spec,game.state.slice(),$('[data-setting=method]').value);}
       else if(name==='export'){
         game.stop();const text=JSON.stringify(game.toJSON(),null,2);await persist();
         if(!nativePost('export-puzzle',{text,name:`TwistForge-${game.spec.kind}-${game.spec.size}.json`})){
@@ -270,7 +272,7 @@ export function mount(container,{initialSpec=null,initialState=null,lesson=null,
     else if(key==='speed'){prefs.speed=Number(event.target.value);$('[data-role=speed]').textContent=prefs.speed+'×';preference();}
     else if(key==='quality'){prefs.quality=event.target.value;renderer?.setQuality(prefs.quality);preference();}
     else if(key==='pause-choice'){prefs.pauseForChoice=event.target.checked;preference();}
-    else if(key==='method'){if(game?.spec.size===2)prefs.pocketMethod=event.target.value;else prefs.nxnMethod=event.target.value;preference();cancelSearch();autoSolve=false;paused=true;queue=[];branch=null;$('[data-role=method-badge]').textContent=event.target.selectedOptions[0].textContent;message('Метод выбран. Запроси следующий этап из текущей позиции.');render();}
+    else if(key==='method'){if(game?.spec.size===2)prefs.pocketMethod=event.target.value;else if(game?.spec.kind==='cube'&&game.spec.size===3)prefs.firstMethod=event.target.value;else prefs.nxnMethod=event.target.value;preference();cancelSearch();autoSolve=false;paused=true;queue=[];branch=null;$('[data-role=method-badge]').textContent=event.target.selectedOptions[0].textContent;message('Метод выбран. Запроси следующий этап из текущей позиции.');render();}
     else if(key==='cross-color'){prefs.crossColor=Number(event.target.value);preference();changeCross(prefs.crossColor).catch(error=>message(error.message));}
     else if(key==='width'||key==='depth'){
       const limit=game?.spec.kind==='cube'?game.spec.size:Math.min(...game.adapter.puzzle.axes.map(a=>a.layerCount)),max=key==='depth'?Math.max(1,limit-(Number($('[data-setting=width]').value)||1)+1):limit;

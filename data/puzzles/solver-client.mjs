@@ -40,6 +40,18 @@ export async function suggest3(raw,{crossColor=0,rankMode='execution',prepareCol
   });
 }
 export async function suggest(game,options={}){
+  if(game.spec.kind==='cube'&&game.spec.size===3&&['flower','layer'].includes(options.method)){
+    const {plan,names}=await import('../first/engine.mjs');
+    if(options.signal?.aborted)throw aborted();
+    const {frame,steps}=plan(game.state,options.method,options.crossColor);
+    const step=steps[0];
+    if(!step)return {stage:'DONE',candidates:[],coverage:{message:'Куб уже собран.'}};
+    const moves=[...frame.moves,...step.moves],state=applyAlg(game.state,3,moves);
+    if(!state.every((v,i)=>v===step.after[i]))throw Error('Не удалось проверить шаг первой сборки.');
+    const title=step.title,method=names[options.method];
+    return {stage:title,title,method,candidates:[{stage:title,title,method,moves,state:[...state],verified:true,
+      lessonId:step.lesson,htm:step.moves.length,setupMoves:frame.moves}],coverage:{message:step.hint}};
+  }
   if(game.spec.kind==='cube'&&game.spec.size===3)return suggest3(game.state,options);
   if(game.spec.kind==='cube'&&game.spec.size>=4&&options.method!=='constructive'){
     const {extractVirtual3,lift3Algorithm}=await import('./solver-nxn.mjs'),projection=extractVirtual3(game.state,game.spec.size);

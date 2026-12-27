@@ -1,4 +1,5 @@
 import {SOLVED,applyAlg,parseAlg,applyMove,validate,stateKey,isCross,isF2L,isOLL,isSolved,areCornersSolved} from './core.mjs';
+import {beginnerControls} from '../first/course.mjs';
 import {createSolverView} from './view.mjs';
 import {createScramble,restoreScramble} from './scramble.mjs';
 import {createTrace,createSegment,appendSegment,rewindTrace} from './trace.mjs';
@@ -6,7 +7,7 @@ const read=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fa
 const save=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value));}catch{}};
 const labels={CROSS:'креста',F2L:'пары F2L',LAST_LAYER:'OLL / COLL',COLL:'COLL',EPLL:'EPLL',PLL:'PLL'};
 const SCRAMBLE_KEY='rg2.cfop.scramble.v1';
-export function mount(container,supplied){
+export function mount(container,supplied,method){
  let disposed=false,worker=null,jobId=0,revision=0,pending=null,abort=null,running=false,paused=true,active=false,stage=null,decision=null,queue=[],executed=[],history=[],more=0,normalize=true,branch=null;
  let initial=read('rg2.cfop.input',Array.from(SOLVED)),settings=read('rg2.cfop.settings',{});
  if(!Array.isArray(initial)||initial.length!==54)initial=Array.from(SOLVED);
@@ -20,6 +21,7 @@ export function mount(container,supplied){
  let trace=createTrace(),segmentSerial=0;
  const segmentChoices=new Map();
  const view=createSolverView(container,{onInputChange,onSolve:solve,onRandom:newScramble,onDemo:newScramble,onChoose:choose,onPause:pause,onResume:resume,onStepForward:()=>play(true),onStepBack:back,onRestart:restart,onMore:moreSearch,onSettingsChange:changeSettings,onGame:openGame},settings);
+ const beginner=beginnerControls(container,view,method,restart);
  function openGame(){if(!validate(state).valid){view.showStatus('Сначала задай корректную раскраску куба.');return;}save('rg2.cfop.input',Array.from(state));window.RG2App?.navigate({type:'tool',id:'virtual-puzzles',source:'cfop'});}
  settings=view.getSettings();view.setInput(initial);rebaseInput();syncScramble(initial);
  function rebaseInput(color=settings.crossColor,{resetCamera=false}={}){const frame=view.setFrameColor(color);state=Uint8Array.from(frame.state);frameCenters=[...frame.centers];if(resetCamera)view.renderer.resetCamera();return frame;}
@@ -31,7 +33,7 @@ export function mount(container,supplied){
   const id=`segment-${++segmentSerial}`,segment=createSegment({id:`goal-${id}`,family,skip:true,moves:[],state:Array.from(state)},{id,stage:requestStage,startMove:executed.length,beforeState:state,afterState:state});
   setTrace({...appendSegment(trace,segment),activeId:null});
  }
- function cancel(){revision++;pending=null;worker?.terminate();worker=null;abort?.abort();abort=null;queue=[];running=false;view.setBusy(false);}
+ function cancel(){beginner.clear();revision++;pending=null;worker?.terminate();worker=null;abort?.abort();abort=null;queue=[];running=false;view.setBusy(false);}
  function getWorker(){
   if(worker)return worker;
   worker=new Worker(new URL('./worker.mjs',import.meta.url),{type:'module'});
@@ -67,6 +69,7 @@ export function mount(container,supplied){
   cancel();settings=config;initial=Array.from(next);rebaseInput(undefined,{resetCamera:true});executed=[];history=[];resetTrace();decision=null;more=0;normalize=true;branch=null;stage=null;save('rg2.cfop.input',initial);syncScramble(initial);
   const report=validate(initial);view.showValidation(report);timeline();
   if(!report.valid){active=false;view.showStatus('Исправь отмеченные ошибки раскраски.');return;}
+  if(beginner.solve()){active=false;paused=true;return;}
   active=true;paused=Boolean(settings.pauseForChoice);
   if(isSolved(state)){observedSkip('CROSS','CROSS');observedSkip('LAST_LAYER');observedSkip('PLL');stage='DONE';active=false;view.showStatus('Куб уже собран.');view.showCandidates([],{stage});timeline();return;}
   request('CROSS',true);

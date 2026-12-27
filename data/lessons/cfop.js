@@ -1,7 +1,7 @@
 (() => {
   'use strict';
   const {stages, intro}=window.TwistForgeCFOP;
-  const ids=['MAIN3X3-3','MAIN3X3-4'];
+  const ids=['MAIN3X3-0','FIRST3-menu','MAIN3X3-3','MAIN3X3-4'];
   const name='КФОП (CFOP)';
   const destinations=['CROSS','F2L_CASES','OLL','PLL','COLL_CASES','ROUX'];
   const practice=['Cross · Уроки креста','41 случай F2L','57 случаев OLL','21 случай PLL','40 случаев COLL','Уроки Roux'];
@@ -54,6 +54,15 @@
       return seen;
     }
     const before=reachable(main.id);
+    // Keep old item IDs addressable while grouping both paths under one card.
+    const first={id:'FIRST3',title:'Для начинающих',first:true,items:[
+      byId(main,'MAIN3X3-2'),byId(main,'MAIN3X3-1'),
+      {id:'FIRST3-speed',title:'Ускорения',target_phase:'ACCEL',kind:'submenu',module:'TwistForge',first:true}
+    ]};
+    main.items=main.items.filter(i=>!first.items.includes(i));
+    main.items.push({id:'FIRST3-menu',index:6,title:first.title,target_phase:first.id,kind:'submenu',module:'TwistForge',
+      summary:'Через ромашку · Послойная сборка · Ускорения'});
+    catalog.phases.push(first);phases.set(first.id,first);
     function select(phase,visible){
       const removed=phase.items.filter(item=>!visible.includes(item.id));
       for(const item of removed)hidden.add(item.id);
@@ -63,7 +72,7 @@
     const overview=byId(guide,'G2F-0');
     Object.assign(overview,{title:name,html:intro,kind:'submenu',target_phase:'G2F'});
     select(main,ids);
-    Object.assign(main.items[0],{title:name,html:intro,kind:'submenu'});
+    Object.assign(byId(main,'MAIN3X3-3'),{title:name,html:intro,kind:'submenu'});
     select(guide,sections.map(stage=>stage.id));
     guide.title=name;
     sections.forEach(({code,title,goal,steps,check},i)=>{

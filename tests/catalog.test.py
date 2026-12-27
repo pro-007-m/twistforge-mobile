@@ -112,6 +112,7 @@ def main():
     assert not any(i["path"].startswith("images/main_2x2/") for i in manifest)
     retired = reference.get("retired", [])
     assert sum(item.get("module") == "TwistForge" for item in records) == 555 + len(retired)
+    assert sum(bool(i.get('first')) for i in records) == 46
     blind_entry = phases["MAIN3X3"]["items"][4]
     assert blind_entry["id"] == "MAIN3X3-4" and blind_entry["target_phase"] == "BLIND"
     assert blind_entry["module"] == "TwistForge"
@@ -163,7 +164,7 @@ def main():
     assert all(by_offset[page["source_offset"]] == page["source_html_sha256"] for page in pages)
     assert len(pages) == sum("visibleTextSha256" in row for row in originals.values())
     assert len(originals) + len(retired) == 302
-    assert all(not row["path"].startswith(("images/main3x3/blind/", "images/azbuka/", "images/main_other/megaminx"))
+    assert all(not row["path"].startswith(("images/main3x3/begin/", "images/main3x3/rozov/", "images/main3x3/accel/", "images/main3x3/blind/", "images/azbuka/", "images/main_other/megaminx"))
                and row["path"] != "images/main3x3/main_5.png" for row in manifest)
     tools = phases[catalog["toolsPhase"]]["items"]
     assert [(entry["id"], entry["tool"]) for entry in tools] == [

@@ -27,7 +27,7 @@ test('3×3 course navigates from the real category, keeps bookmarks, articles an
   const original=JSON.parse(read('catalog.json')).phases;
   const phase=id=>app.catalog.phases.find(p=>p.id===id);
   home();
-  assert.deepEqual(ids(),['MAIN3X3-3','MAIN3X3-4']);
+  assert.deepEqual(ids(),['MAIN3X3-0','FIRST3-menu','MAIN3X3-3','MAIN3X3-4']);
   assert.deepEqual(phase('BLIND'),original.find(p=>p.id==='BLIND'));
   assert.doesNotMatch($('#content').textContent,/RG2/);
   assert.ok(all('#content img').length>=3);

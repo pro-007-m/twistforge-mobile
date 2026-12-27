@@ -138,6 +138,7 @@
     circle(64,71,33,paint('N'))+circle(64,71,21,paint('S'))+circle(64,71,12,paint('B'));
   const skewbs={SKEWB:1,TW_SKEWB:1,IVY:1,REDI:1,CLOVER:1,CONTAINER:1};
   const variant={
+    'MAIN3X3-0':()=>cube({faces:['yyyyyyyyy','vvvvvvvvv','rrrrrrrrr']}), FIRST3:()=>cube({faces:['awawywawa','avaavaaaa','araaraaaa']}),
     MAIN3X3:()=>cube({twist:-19}), G2F:()=>cube({faces:cross}), BLIND:()=>cube({extra:band}),
     BLIND_4X4:()=>cube({n:4,extra:band}), BLIND_5X5:()=>cube({n:5,extra:band}), 'MAIN_2X2-4':()=>cube({n:2,extra:band}),
     MAIN_2X2:()=>cube({n:2,twist:-20}), BEGIN_2X2:()=>cube({n:2}), ADVANCED_2X2:()=>cube({n:2,twist:17}),
@@ -203,6 +204,7 @@
     });
   }
   function tile(item){
+    if(item.firstFaces)return render('first:'+item.id,()=>cube({faces:item.firstFaces}));
     if(item.other)return 'other/art/'+(item.target_phase||item.id)+'.png';
     if(item.mods)return 'mods/art/'+(item.target_phase||item.id)+'.png';
     if(item.skewb)return 'skewb/art/'+(item.target_phase||item.id)+'.png';

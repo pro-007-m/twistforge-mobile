@@ -402,8 +402,8 @@ public final class OfflineSmokeInstrumentation extends Instrumentation {
                 const a=RG2App,c=a.catalog;
                 const pairs=c.phases.some(p=>p.id==='F2L_CASES');
                 const coll=c.phases.some(p=>p.id==='COLL_CASES');
-                const phaseCount=85+Number(pairs)+Number(coll);
-                const itemCount=857+(pairs?42:0)+(coll?40:0);
+                const phaseCount=86+Number(pairs)+Number(coll);
+                const itemCount=859+(pairs?42:0)+(coll?40:0);
                 if(c.phases.length!==phaseCount||a.items.size!==itemCount)throw Error('catalog counts '+c.phases.length+'/'+a.items.size);
                 const checked=[];
                 for(const asset of sample){
@@ -415,7 +415,7 @@ public final class OfflineSmokeInstrumentation extends Instrumentation {
                 }
                 const modules=[];
                 for(const path of ['trainer-data.json','solver/core.mjs','solver/tool.mjs','solver/worker.mjs','solver/vendor/three.module.js',
-                    'pocket/advanced.json','pocket/player.mjs','pocket/blind.mjs']){
+                    'first/engine.mjs','first/course.mjs','first/lessons.mjs','first/player.mjs','pocket/advanced.json','pocket/player.mjs','pocket/blind.mjs']){
                   const r=await fetch(path);if(!r.ok)throw Error(path+' HTTP '+r.status);
                   const type=r.headers.get('content-type')||'',text=await r.text();
                   if(!text.length||(/\\.(mjs|js)$/.test(path)&&!/(javascript|ecmascript)/i.test(type)))throw Error('module MIME '+path+': '+type);
@@ -438,7 +438,7 @@ public final class OfflineSmokeInstrumentation extends Instrumentation {
             homeDetails.put("training2x2", verifyPocketMenu());
             record("home-route", homeDetails);
             record("article-favorite", runJs("""
-                const item=[...RG2App.items.values()].find(i=>i.phaseId==='BEGIN'&&i.kind==='article'&&i.html?.includes('<img'));
+                const item=[...RG2App.items.values()].find(i=>i.phaseId==='PATTERNS'&&i.kind==='article'&&i.html?.includes('<img'));
                 if(!item)throw Error('article with diagram missing');window.__smokeArticle=item.id;
                 RG2App.openItem(item.id);
                 const body=document.querySelector('#article-body'),button=document.querySelector('.article-actions [data-favorite]');
@@ -555,13 +555,40 @@ public final class OfflineSmokeInstrumentation extends Instrumentation {
                   if(oldOther===null)localStorage.removeItem('twistforge.training.other.v1');
                   else localStorage.setItem('twistforge.training.other.v1',oldOther);
                 }
+                const oldFirst=localStorage.getItem('twistforge.first.v1');
+                try {
+                  q('#category-nav [data-route*="MAIN3X3"]').click();
+                  q('[data-open-item="FIRST3-menu"]').click();
+                  await wait('.fs-paths');
+                  if(document.querySelectorAll('.fs-paths article').length!==3)throw Error('Missing beginner paths');
+                  q('[data-open-item="MAIN3X3-2"]').click();
+                  (await wait('.fs-card [data-open-item="BEGIN-5"]')).click();
+                  await wait('.fs-model canvas');
+                  if(q('.fs-tape').children.length!==8||!q('.fs-split input').checked)throw Error('Wrong edge insertion');
+                  q('[data-first-solve="flower"]').click();
+                  await wait('[data-first-method="flower"][aria-pressed=true]');
+                  if(!q('[data-first-method="layer"]')||!q('[data-action="scan"]'))throw Error('Missing beginner solver');
+                  RG2App.navigate({type:'phase',id:'MAIN3X3'});
+                  q('[data-open-item="MAIN3X3-0"]').click();
+                  await wait('.fs-model canvas');
+                  q('[data-fs="self"]').click();
+                  q('[data-fs="check"]').click();
+                  if(!q('[data-result="retry"]'))throw Error('Incorrect attempt accepted');
+                  q('[data-turn="R"]').click();
+                  await wait('.fs-tape span');
+                  q('[data-fs="check"]').click();
+                  if(!q('[data-result="ok"]')||!JSON.parse(localStorage.getItem('twistforge.first.v1'))['MAIN3X3-0'])throw Error('Missing completed move');
+                }finally{
+                  if(oldFirst===null)localStorage.removeItem('twistforge.first.v1');
+                  else localStorage.setItem('twistforge.first.v1',oldFirst);
+                }
                 RG2App.navigate({type:'settings'});
                 for(const theme of ['graphite','atelier','graphite']){
                   const input=document.querySelector('input[name="theme"][value="'+theme+'"]');
                   if(!input)throw Error('theme radio missing');input.checked=true;input.dispatchEvent(new Event('change',{bubbles:true}));
                   if(document.documentElement.dataset.theme!==theme||localStorage.getItem('rg2.theme')!==theme)throw Error('theme failed '+theme);
                 }
-                return {tiles:9,overview:true,timerFullscreen:true,skewbSolver:true,cloverLesson:true,modsLesson:true,modsSolver:true,otherSolver:true,squareTwo:true,cuboidFavorite:true,route:RG2App.state.route,theme:RG2App.state.effectiveTheme,storedTheme:localStorage.getItem('rg2.theme')};
+                return {tiles:9,overview:true,timerFullscreen:true,skewbSolver:true,cloverLesson:true,modsLesson:true,modsSolver:true,otherSolver:true,squareTwo:true,cuboidFavorite:true,firstLesson:true,firstSolver:true,route:RG2App.state.route,theme:RG2App.state.effectiveTheme,storedTheme:localStorage.getItem('rg2.theme')};
                 """, 60000));
             screenshot("03-settings-graphite-portrait");
             JSONObject persistence = evalObject("({article:window.__smokeArticle,theme:localStorage.getItem('rg2.theme')})");
@@ -962,10 +989,10 @@ public final class OfflineSmokeInstrumentation extends Instrumentation {
             };
 
             await openRoute('#category-nav','phase','MAIN3X3');
-            const home=['MAIN3X3-3','MAIN3X3-4'],menu=cards(home);
-            check(/CFOP/i.test(menu[0].innerText)&&/Blind|вслепую|блайнд/i.test(menu[1].innerText),'3x3 titles');
+            const home=['MAIN3X3-0','FIRST3-menu','MAIN3X3-3','MAIN3X3-4'],menu=cards(home);
+            check(/CFOP/i.test(menu[2].innerText)&&/Blind|вслепую|блайнд/i.test(menu[3].innerText),'3x3 titles');
             clean('MAIN3X3');
-            click(menu[1]);phase('BLIND');
+            click(menu[3]);phase('BLIND');
             await wait(()=>visible(q('.bc-home')),'BLIND course');
             const blind=app.catalog.phases.find(p=>p.id==='BLIND');
             // Report the catalog digest for diagnostics; test the course at its actual entry points.
@@ -1008,7 +1035,7 @@ public final class OfflineSmokeInstrumentation extends Instrumentation {
             layout('BLIND-10');click(q('.bch-root [data-do=stop]'));await back('BLIND');
             await wait(()=>visible(q('.bc-home')),'return from BLIND challenge');
             await back('MAIN3X3');
-            click(cards(home)[0]);phase('G2F');clean('G2F');
+            click(cards(home)[2]);phase('G2F');clean('G2F');
             if(app.catalog.course){check(q('.cfop-author')?.innerText.includes('Павел'),'Guide author');await wait(()=>all('.tf-objective img').length===6&&all('.tf-objective img').every(i=>i.complete&&i.naturalWidth&&i.src.startsWith('data:image/svg+xml')),'Guide diagrams')}
             const stages=['G2F-2','G2F-3','G2F-5','G2F-4'],extras=['G2F-6','G2F-7'],counts={},lessons={};
             const guide=[...stages,...extras];

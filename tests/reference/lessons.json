@@ -1,297 +1,5 @@
 {
   "lessons": {
-    "BEGIN-0": {
-      "sha256": "d1c88c84ea68531d7543f21630907d7c397360a7a99536290aed56163d67b9f2",
-      "assets": [
-        "images/main3x3/begin/begin_0.png",
-        "images/main3x3/begin/rozov_1_1.png",
-        "images/main3x3/begin/rozov_1_2.png",
-        "images/main3x3/begin/rozov_1_3.png",
-        "images/main3x3/begin/rozov_2_r.png",
-        "images/main3x3/begin/rozov_2_rb.png",
-        "images/main3x3/begin/rozov_2_u.png",
-        "images/main3x3/begin/rozov_2_ub.png"
-      ],
-      "visibleTextSha256": "05349c0d226f6fcc1a6ea57b28406efe7d040e903985e33638e57deb2149abac"
-    },
-    "BEGIN-1": {
-      "sha256": "df356ae56c786665db67553268ff2c9602b1894cefb74ac236e7c052390085e0",
-      "assets": [
-        "images/main3x3/begin/begin_1.png",
-        "images/main3x3/begin/begin_1_1.png"
-      ],
-      "visibleTextSha256": "d5dc68812c57353691896e5a0fa8350f5684a6b742ca0f6a93f8dd18cc20dfe5"
-    },
-    "BEGIN-2": {
-      "sha256": "58033468ad88b3a7fcc4b237e45481242916d79d56007596f5df62596cf68d0f",
-      "assets": [
-        "images/main3x3/begin/begin_2.png",
-        "images/main3x3/begin/begin_2_1.png",
-        "images/main3x3/begin/begin_2_2.png",
-        "images/main3x3/begin/begin_2_3.png",
-        "images/main3x3/begin/begin_2_4.png"
-      ],
-      "visibleTextSha256": "6fef9b6b2535c693d07f91ad483e74013a9122ed8b276c01ad68c25a32247c73"
-    },
-    "BEGIN-3": {
-      "sha256": "f3818a1120a2c3ad397bfb9b636418d6bd5eaa4dd17bdf1af8122e3b8cda4cea",
-      "assets": [
-        "images/main3x3/begin/begin_3.png",
-        "images/main3x3/begin/begin_3_1.png",
-        "images/main3x3/begin/begin_3_2.png",
-        "images/main3x3/begin/begin_3_3.png"
-      ],
-      "visibleTextSha256": "091a883233a8239f1aa5330cbff88dad8975661e92571c834a4b3f5de366c219"
-    },
-    "BEGIN-4": {
-      "sha256": "092ab9d6ac30ea1a79b58d67832ad260c83c53f1096bff1a1ecf70739e2247fb",
-      "assets": [
-        "images/main3x3/begin/begin_4.png",
-        "images/main3x3/begin/begin_4_10.png",
-        "images/main3x3/begin/begin_4_2.png",
-        "images/main3x3/begin/begin_4_3.png",
-        "images/main3x3/begin/begin_4_4.png",
-        "images/main3x3/begin/begin_4_5.png",
-        "images/main3x3/begin/begin_4_6.png",
-        "images/main3x3/begin/begin_4_7.png",
-        "images/main3x3/begin/begin_4_8.png",
-        "images/main3x3/begin/begin_4_9.png"
-      ],
-      "visibleTextSha256": "f39d994421385c96b45b4bc7053f0af23df1aef514d203fb18e59e2d5dca96fb"
-    },
-    "BEGIN-5": {
-      "sha256": "cce9289c97a99d9444e5801fa14760a78e6f85696753ca08ba5a2c1cf9ba30a1",
-      "assets": [
-        "images/main3x3/begin/begin_5_1.png",
-        "images/main3x3/begin/begin_5_2.png",
-        "images/main3x3/begin/begin_5_4.png",
-        "images/main3x3/begin/begin_5a.png"
-      ],
-      "visibleTextSha256": "15240a2284f8e50aeb5dd0067f380989c0820d7ec96486e93920cc06089b7f2c"
-    },
-    "BEGIN-6": {
-      "sha256": "0ce8dc860989a98774f72e63adddfd688fa03d363e9c377ab1b8ed9d34f8a797",
-      "assets": [
-        "images/main3x3/begin/begin_5_3.png",
-        "images/main3x3/begin/begin_5b.png"
-      ],
-      "visibleTextSha256": "07f3ad2ed87a0c976085abfd47e374958a45e86e177f8dd8826f4e2e921fde10"
-    },
-    "BEGIN-7": {
-      "sha256": "8cb57aeaa1437df20f19aa2ab949d0059c25707e09d7c1b61c802c49a9c55c22",
-      "assets": [
-        "images/main3x3/begin/begin_6.png",
-        "images/main3x3/begin/begin_6_1.png",
-        "images/main3x3/begin/begin_6_2.png",
-        "images/main3x3/begin/begin_6_3.png"
-      ],
-      "visibleTextSha256": "cebfc6e17b19a02e741682ea7876e473142a0b6fbfefe4d8c904b212fc67b978"
-    },
-    "BEGIN-8": {
-      "sha256": "ba39c56d1bd06b129499b0a4b876e37ee08650c93ca5e62de655ae298e4c0942",
-      "assets": [
-        "images/main3x3/begin/begin_7.png",
-        "images/main3x3/begin/begin_7_1.png",
-        "images/main3x3/begin/begin_7_2.png"
-      ],
-      "visibleTextSha256": "f825fc26dc259043de9f849185dcc78b8cd3ac99dcc1cbc6f51f33a452175fe5"
-    },
-    "BEGIN-9": {
-      "sha256": "f5ff465728a7d45d1d34c86eb94090157e50f6b61c003692d31d2acecbe0288f",
-      "assets": [
-        "images/main3x3/begin/begin_8.png",
-        "images/main3x3/begin/begin_8_1.png"
-      ],
-      "visibleTextSha256": "0b83e5c7f342808a0da659191ee99ea8ddb91a899cb9d9b9e81ebdf7b0f5fa55"
-    },
-    "BEGIN-10": {
-      "sha256": "51846a65d6d36b2d63c2445982b55cf5f1cf33f081eca1cd6ce8f4b4d2b76ad9",
-      "assets": [
-        "images/main3x3/begin/begin_9.png",
-        "images/main3x3/begin/begin_9_1.png"
-      ],
-      "visibleTextSha256": "0eec2095b7d6f1928ce54601b5c8eff3d6516243ef6a3ff99b10643e1f5181bc"
-    },
-    "BEGIN-11": {
-      "sha256": "00b406ba7d0e7554aa104ca6565a1f7e7a6976171e6117875e5275a476d42a16",
-      "assets": [
-        "images/main3x3/begin/begin_0.png"
-      ],
-      "visibleTextSha256": "c92c16be22ceb7bd9149199ec7d54bfc9be07b181acf2a434e891ea220a7cb36"
-    },
-    "ACCEL-0": {
-      "sha256": "4f2f60f929f5f1b1b034b4eabdd953a5d5e22090a8de760c9489238de51b68af",
-      "assets": [
-        "images/main3x3/accel/accel.png"
-      ],
-      "visibleTextSha256": "d0f75faf8c536b2171da663ce7b50a62477acd3e07b7282e59c26a3c114829c8"
-    },
-    "ACCEL-1": {
-      "sha256": "da266776ab3f561f58f7865351e60d52e3762938c04f29ef8ab4dad7257158ca",
-      "assets": [
-        "images/main3x3/accel/accel_1.png",
-        "images/main3x3/accel/accel_1_1.png"
-      ],
-      "visibleTextSha256": "0e69b8035d4530f5f47032896f164a9b969136db2f5b9bc8874f3c494e4e350e"
-    },
-    "ACCEL-2": {
-      "sha256": "6d3b4fec9f562f1e6f38c94fa4924a9a60800dca5acde46cfe3699f515e16077",
-      "assets": [
-        "images/main3x3/accel/accel_2.png",
-        "images/main3x3/accel/accel_2_1.png"
-      ],
-      "visibleTextSha256": "b8545b90a031435824127b4c376f88d27f670504ec323573a4351eb70ed11855"
-    },
-    "ACCEL-3": {
-      "sha256": "c2835b42572e5d21d216232f4080fdc7448bc4993caae51e754160995880de7c",
-      "assets": [
-        "images/main3x3/accel/accel_3.png",
-        "images/main3x3/accel/accel_3_1.png"
-      ],
-      "visibleTextSha256": "fef29306c6ebedef909014bb1102388df1de194e504c3068f69aae70413e275e"
-    },
-    "ACCEL-4": {
-      "sha256": "281a1db8ed1fb4d4665297765fc9f5354bc159c8aacb6443e8ec61d1534a421d",
-      "assets": [
-        "images/main3x3/accel/accel_4.png",
-        "images/main3x3/accel/accel_4_1.png",
-        "images/main3x3/accel/accel_4_2.png"
-      ],
-      "visibleTextSha256": "1ce82065bae70adf4abc63d10523b60613b172d599d36e682bfec4b86c448a03"
-    },
-    "ACCEL-5": {
-      "sha256": "67cd9c79d17a19a36ba2e2c56dd579c042dcf6b2bf2c82e74be370404b4e58dd",
-      "assets": [
-        "images/main3x3/accel/accel_5.png",
-        "images/main3x3/accel/accel_5_1.png"
-      ],
-      "visibleTextSha256": "4322bf048b945067852ebd1b9f63a217cee8fecdd16a1bedf821d394b8342f14"
-    },
-    "ACCEL-6": {
-      "sha256": "2fbc8eac35f5e01d7fb87ced613f0d92e6d01266784008b3483519907038c87c",
-      "assets": [
-        "images/main3x3/accel/accel_6.png",
-        "images/main3x3/accel/accel_6_1.png"
-      ],
-      "visibleTextSha256": "3789699dc22712dcfc4d85a2e0965e092dd2c54fc07726d4b2eff4b2483f3443"
-    },
-    "ACCEL-7": {
-      "sha256": "32afbb8000f533b7559e128b2183814b33b70856e8625a849c82b3499c960d0a",
-      "assets": [
-        "images/main3x3/accel/accel_7.png",
-        "images/main3x3/accel/accel_7_1.png",
-        "images/main3x3/accel/accel_7_2.png"
-      ],
-      "visibleTextSha256": "4d12c60b14178dfb2022626941b761077b13ea2599bae8d6d21596f86db1982b"
-    },
-    "ACCEL-8": {
-      "sha256": "10f08ee42e078e6ad3634a971a05e92a0f62fd2f9a6d335c9e82dd32a10e108c",
-      "assets": [
-        "images/main3x3/accel/accel_8.png",
-        "images/main3x3/accel/accel_8_1.png"
-      ],
-      "visibleTextSha256": "b4696e6969f947ae121f304bb075a1c1361159918f9963555966a9e94f87305e"
-    },
-    "ACCEL-9": {
-      "sha256": "02de960d18e541024d6a7bac8814f7b94db3cb5d18514efe75932bf3562f3cef",
-      "assets": [
-        "images/main3x3/accel/accel_9.png",
-        "images/main3x3/accel/accel_9_1.png"
-      ],
-      "visibleTextSha256": "b5486ed8b93ab960579d769fbe8a27f747b0833c3c7b84215f4686621d6b373e"
-    },
-    "ACCEL-10": {
-      "sha256": "c8904dd85fd7f159d67c445fd31bd7d17ea8176586883721d9d82ba164a557c3",
-      "assets": [
-        "images/main3x3/accel/accel_10.png",
-        "images/main3x3/accel/accel_10_1.png"
-      ],
-      "visibleTextSha256": "7fc9199fb09c0cca8426bee9ed255bc1da129e7d37c61f9adafe4accb1b50f2b"
-    },
-    "ACCEL-11": {
-      "sha256": "bef156c6cc6c5f1c1b8c916552e8fa066a66b4dd16b5fa01c3fdcf214ac90149",
-      "assets": [
-        "images/main3x3/accel/accel_11.png",
-        "images/main3x3/accel/accel_11_1.png",
-        "images/main3x3/accel/accel_11_2.png"
-      ],
-      "visibleTextSha256": "ba4c23546d69235cee72e34e29b9bb2e1216897d7dad14317ef672a33e8dbbb8"
-    },
-    "ACCEL-12": {
-      "sha256": "eff3c258c1f569de6268369dc17bd5737fab31ab2c075b0117f7937ae4ea60b0",
-      "assets": [
-        "images/main3x3/accel/accel_12.png",
-        "images/main3x3/accel/accel_12_1.png"
-      ],
-      "visibleTextSha256": "cdf44b6e702a92179d49272bf1a03b8ed1dedf0b193a5565f9ae0e8001c46701"
-    },
-    "ACCEL-13": {
-      "sha256": "3fd9a7942a01713ba694eb41e4f0dbd7a396de1a33388db5b8d352e844832709",
-      "assets": [
-        "images/main3x3/accel/accel_13.png",
-        "images/main3x3/accel/accel_13_1.png"
-      ],
-      "visibleTextSha256": "d2b4937a1172a6f0019eba09e702f73580c8b2e4063cbeb68740f573d0e6111b"
-    },
-    "ACCEL-14": {
-      "sha256": "a32abe14ab0254c1996e1ea77fffb878f3953997a74da63ef54489a60a9700d2",
-      "assets": [
-        "images/main3x3/accel/accel_3.png",
-        "images/main3x3/accel/accel_3_1.png"
-      ],
-      "visibleTextSha256": "a07b65c9fdfa6e368cff84c9a127cd84f76583e195b2c717642c4ad1562620a3"
-    },
-    "ACCEL-15": {
-      "sha256": "37b4a6d24b86b80ec4010670621618c935fdb976a4f6844ab296cba821efe564",
-      "assets": [
-        "images/main3x3/accel/accel_15.png",
-        "images/main3x3/accel/accel_15_1.png"
-      ],
-      "visibleTextSha256": "b21c842670f3985841cac61e58cbc7897f7107489fcd033ed31900904579a512"
-    },
-    "ACCEL-16": {
-      "sha256": "e463be42762fced0f00e7f2e8df0fcd4b919b6cbb69da28938b810c6810e9923",
-      "assets": [
-        "images/main3x3/accel/accel_16.png",
-        "images/main3x3/accel/accel_16_1.png"
-      ],
-      "visibleTextSha256": "901e64cdd3f607543c494661d2267153360c9c38fcf55ec43af17a9329c09981"
-    },
-    "ACCEL-17": {
-      "sha256": "34e07ebe2405f86d7e0abd7c4fe3b7b0351645595c0565ecd812d8bb07f14f0e",
-      "assets": [
-        "images/main3x3/accel/accel_17.png",
-        "images/main3x3/accel/accel_17_1.png",
-        "images/main3x3/accel/accel_17_2.png"
-      ],
-      "visibleTextSha256": "6d4254b6b09966a49a723efca8494aabbcbae3619fdb946ec2c5dcbadd30e6d9"
-    },
-    "ACCEL-18": {
-      "sha256": "3ded1e61fa7ff327cbe888190c4ca8c2fbf53960bfea91535a4aae2bd2e3bbf0",
-      "assets": [
-        "images/main3x3/accel/accel_18.png",
-        "images/main3x3/accel/accel_18_1.png",
-        "images/main3x3/accel/accel_18_2.png"
-      ],
-      "visibleTextSha256": "deffb8a426ee60fb3ba5635064f337bd14bd14c3a0a7690f754dbd0b71da6b75"
-    },
-    "ACCEL-19": {
-      "sha256": "3765a85e1a2335c0b5bd538d0ae8fb78279295aa4d654f16dfca0f8f8b7e38f8",
-      "assets": [
-        "images/main3x3/accel/accel_19.png",
-        "images/main3x3/accel/accel_19_1.png",
-        "images/main3x3/accel/accel_19_2.png"
-      ],
-      "visibleTextSha256": "7934be23c06c49c69b9329d49fb9e6f681aa4db5ae623deecd4413088b4d9d47"
-    },
-    "ACCEL-20": {
-      "sha256": "0ca192e8c00f3daf9c739c5a5dd696cbfb397f342cb588a84241023a8971ea26",
-      "assets": [
-        "images/main3x3/accel/accel_20.png",
-        "images/main3x3/accel/accel_20_1.png"
-      ],
-      "visibleTextSha256": "bc70c9892acc4d0e18099b62232b172690e92695d53478df1fc52dccd177822a"
-    },
     "PATTERNS-0": {
       "sha256": "dbceb5b916ff5c3d400c85309cc48d0ea8bfe9d11dbf8a54325ea3380c7ff06d",
       "assets": [
@@ -454,166 +162,6 @@
       ],
       "visibleTextSha256": "7ecc66ccb7a8bc37a81982ff48e401691aa85077da65db9bbe5774a99b64e3f7"
     },
-    "ROZOV-0": {
-      "sha256": "99fde9d9a6ccb4cd3e7350545cbb20a3b997d7f1bddd5bbcf815ff92522cb158",
-      "assets": [
-        "images/main3x3/rozov/rozov_0.png",
-        "images/main3x3/rozov/rozov_1_1.png",
-        "images/main3x3/rozov/rozov_1_2.png",
-        "images/main3x3/rozov/rozov_1_3.png",
-        "images/main3x3/rozov/rozov_2_r.png",
-        "images/main3x3/rozov/rozov_2_rb.png",
-        "images/main3x3/rozov/rozov_2_u.png",
-        "images/main3x3/rozov/rozov_2_ub.png"
-      ],
-      "visibleTextSha256": "05349c0d226f6fcc1a6ea57b28406efe7d040e903985e33638e57deb2149abac"
-    },
-    "ROZOV-1": {
-      "sha256": "67d48a468ca8e96ba36efd27e0634a678af5f97445cb8958c2f91aa05ff40603",
-      "assets": [
-        "images/main3x3/rozov/rozov_2.png",
-        "images/main3x3/rozov/rozov_2_10.png",
-        "images/main3x3/rozov/rozov_2_11.png",
-        "images/main3x3/rozov/rozov_2_2.png",
-        "images/main3x3/rozov/rozov_2_3.png",
-        "images/main3x3/rozov/rozov_2_4.png",
-        "images/main3x3/rozov/rozov_2_5.png",
-        "images/main3x3/rozov/rozov_2_6.png",
-        "images/main3x3/rozov/rozov_2_7.png",
-        "images/main3x3/rozov/rozov_2_8.png",
-        "images/main3x3/rozov/rozov_2_9.png",
-        "images/main3x3/rozov/rozov_2_f.png",
-        "images/main3x3/rozov/rozov_2_fb.png",
-        "images/main3x3/rozov/rozov_2_r.png",
-        "images/main3x3/rozov/rozov_2_rb.png",
-        "images/main3x3/rozov/rozov_2_u.png",
-        "images/main3x3/rozov/rozov_2_ub.png"
-      ],
-      "visibleTextSha256": "3f25bb56117728e3f82b115f54e250ff67ba73f886c00db779eacd90135c3bc2"
-    },
-    "ROZOV-2": {
-      "sha256": "5e2acd86dd2f1f02201bd4b668ac5dafa5b7bd9b1634f23b889e06eeb944648f",
-      "assets": [
-        "images/main3x3/rozov/rozov_3.png",
-        "images/main3x3/rozov/rozov_3_1.png",
-        "images/main3x3/rozov/rozov_3_2.png",
-        "images/main3x3/rozov/rozov_3_3.png",
-        "images/main3x3/rozov/rozov_3_4.png",
-        "images/main3x3/rozov/rozov_3_5.png",
-        "images/main3x3/rozov/rozov_3_6.png"
-      ],
-      "visibleTextSha256": "0224f8c38355d18234e420e79fe40e3ddeca89fa93c4cd2fb0d4397d7c87beb7"
-    },
-    "ROZOV-3": {
-      "sha256": "f2379626b6b6313ba1038ca7fbf9b5ace4f5766a8ed193b00b123983955a8ec2",
-      "assets": [
-        "images/main3x3/rozov/rozov_4.png",
-        "images/main3x3/rozov/rozov_4_1.png",
-        "images/main3x3/rozov/rozov_4_10.png",
-        "images/main3x3/rozov/rozov_4_2.png",
-        "images/main3x3/rozov/rozov_4_3.png",
-        "images/main3x3/rozov/rozov_4_4.png",
-        "images/main3x3/rozov/rozov_4_5.png",
-        "images/main3x3/rozov/rozov_4_6.png",
-        "images/main3x3/rozov/rozov_4_7.png",
-        "images/main3x3/rozov/rozov_4_8.png",
-        "images/main3x3/rozov/rozov_4_9.png"
-      ],
-      "visibleTextSha256": "18694f66071f31f32720df3fd85fb866c38ff031363f70d57842c3f6399d2a5c"
-    },
-    "ROZOV-4": {
-      "sha256": "308dc32f22243b568f7f6ac6ccbb99ef0475d15d8d48d45e113b07e3210e967f",
-      "assets": [
-        "images/main3x3/rozov/rozov_2_r.png",
-        "images/main3x3/rozov/rozov_2_rb.png",
-        "images/main3x3/rozov/rozov_2_u.png",
-        "images/main3x3/rozov/rozov_2_ub.png",
-        "images/main3x3/rozov/rozov_5.png",
-        "images/main3x3/rozov/rozov_5_1.png",
-        "images/main3x3/rozov/rozov_5_2.png",
-        "images/main3x3/rozov/rozov_5_3.png"
-      ],
-      "visibleTextSha256": "baf17d8d6314a97b946ee69cb8dbbbf146199df2619334afdb4b0a4f9b5664d1"
-    },
-    "ROZOV-5": {
-      "sha256": "0b1b88b205e31eb572d7f53595a21896422421c056df14b66d0c7f07f42bdbb9",
-      "assets": [
-        "images/main3x3/rozov/rozov_6.png",
-        "images/main3x3/rozov/rozov_6_1.png",
-        "images/main3x3/rozov/rozov_6_2.png",
-        "images/main3x3/rozov/rozov_6_3.png",
-        "images/main3x3/rozov/rozov_6_4.png"
-      ],
-      "visibleTextSha256": "f5741274e5bada9677d0963d6998c1d846c2044b8054849edc78d193ee6cbf1f"
-    },
-    "ROZOV-6": {
-      "sha256": "e42d464700cfaddb216360af05ef721b867cd9ed0d0e43eb09a51bebdbf88215",
-      "assets": [
-        "images/main3x3/rozov/rozov_7.png",
-        "images/main3x3/rozov/rozov_7_1.png",
-        "images/main3x3/rozov/rozov_7_2.png",
-        "images/main3x3/rozov/rozov_7_3.png"
-      ],
-      "visibleTextSha256": "0108692ddd2e155b0ae47ec490d17d6ea1c2a407e830e9303679a6eaf43b35b3"
-    },
-    "ROZOV-7": {
-      "sha256": "e4f74a6514fb549a9758709eab3f035a607549151988d3aa86bc2424570cc884",
-      "assets": [
-        "images/main3x3/rozov/rozov_2_l.png",
-        "images/main3x3/rozov/rozov_2_lb.png",
-        "images/main3x3/rozov/rozov_2_u.png",
-        "images/main3x3/rozov/rozov_2_ub.png",
-        "images/main3x3/rozov/rozov_8.png",
-        "images/main3x3/rozov/rozov_8_1.png",
-        "images/main3x3/rozov/rozov_8_2.png",
-        "images/main3x3/rozov/rozov_8_3.png",
-        "images/main3x3/rozov/rozov_8_4.png"
-      ],
-      "visibleTextSha256": "75175ea4c54ab473ad12b59430b9f15959450edb2e48e4e28bb5089c9e3d411a"
-    },
-    "ROZOV-8": {
-      "sha256": "096956cfe287e19a7a050b2d5be622b46897a3d33c2900d902e4ddf921bc5482",
-      "assets": [
-        "images/main3x3/rozov/rozov_5.png",
-        "images/main3x3/rozov/rozov_9_1.png",
-        "images/main3x3/rozov/rozov_9_2.png",
-        "images/main3x3/rozov/rozov_9_3.png",
-        "images/main3x3/rozov/rozov_9_4.png",
-        "images/main3x3/rozov/rozov_9_5.png",
-        "images/main3x3/rozov/rozov_9_6.png",
-        "images/main3x3/rozov/rozov_9_7.png"
-      ],
-      "visibleTextSha256": "28b29cadd74cdb4562f358a88c0fac454ed755754a13a68c22970583dc71600e"
-    },
-    "ROZOV-9": {
-      "sha256": "7a62589334d77db8d2a7a10d44e2d35cc8cd6f4a125cdceea87ac3ecde0d8d53",
-      "assets": [
-        "images/main3x3/rozov/rozov_10.png",
-        "images/main3x3/rozov/rozov_10_1.png",
-        "images/main3x3/rozov/rozov_10_2.png",
-        "images/main3x3/rozov/rozov_10_3.png"
-      ],
-      "visibleTextSha256": "801ad06450ba22289feba6e9498d5f490d8b6e599a65800396a5ff93e78d7025"
-    },
-    "MAIN3X3-0": {
-      "sha256": "96266b16451f69224764d21cdc4aa9436af4e0f981c1a2abbfbf15f5280eae50",
-      "assets": [
-        "images/main3x3/main_1.png"
-      ],
-      "visibleTextSha256": "794e1505815ece145edb1946f081961dcbd034f2d5779d671ac584b9fd34c455"
-    },
-    "MAIN3X3-1": {
-      "sha256": "5e392db31b361578281ddc53331fc4b787721f8314dbabf40515e23a50bc1444",
-      "assets": [
-        "images/main3x3/main_2.png"
-      ]
-    },
-    "MAIN3X3-2": {
-      "sha256": "f60706f6d0506d6a696e52abe233d2e08e328234456fb248cfd93e5da1c03463",
-      "assets": [
-        "images/main3x3/main_3.png"
-      ]
-    },
     "MAIN3X3-5": {
       "sha256": "87f20e88d61a10e9c8fd0072bb0aa1880c3c95cca0223568ea2eae7be606b31d",
       "assets": [
@@ -633,26 +181,31 @@
     "images/big_main/begin_5x5/v5x5_begin_9_2.png",
     "images/big_main/big_cubes/freeslice_10.png",
     "images/big_main/big_cubes/paritet_4.png",
-    "images/main3x3/accel/accel_4_12.png",
-    "images/main3x3/accel/accel_4_13.png",
-    "images/main3x3/begin/begin_4_1.png",
-    "images/main3x3/begin/no_image.png",
-    "images/main3x3/begin/rozov_2_f.png",
-    "images/main3x3/begin/rozov_2_fb.png",
-    "images/main3x3/begin/rozov_2_l.png",
-    "images/main3x3/begin/rozov_2_lb.png",
-    "images/main3x3/rozov/rozov_2_f_old.png",
-    "images/main3x3/rozov/rozov_2_fb_old.png",
-    "images/main3x3/rozov/rozov_2_l_old.png",
-    "images/main3x3/rozov/rozov_2_lb_old.png",
-    "images/main3x3/rozov/rozov_2_r_old.png",
-    "images/main3x3/rozov/rozov_2_rb_old.png",
-    "images/main3x3/rozov/rozov_2_u_old.png",
-    "images/main3x3/rozov/rozov_2_ub_old.png",
     "images/main_other/main_pyraminx/pyraminx.png",
     "sounds/metronom.mp3"
   ],
   "retired": [
+    "ACCEL-0",
+    "ACCEL-1",
+    "ACCEL-10",
+    "ACCEL-11",
+    "ACCEL-12",
+    "ACCEL-13",
+    "ACCEL-14",
+    "ACCEL-15",
+    "ACCEL-16",
+    "ACCEL-17",
+    "ACCEL-18",
+    "ACCEL-19",
+    "ACCEL-2",
+    "ACCEL-20",
+    "ACCEL-3",
+    "ACCEL-4",
+    "ACCEL-5",
+    "ACCEL-6",
+    "ACCEL-7",
+    "ACCEL-8",
+    "ACCEL-9",
     "AXIS-0",
     "AXIS-1",
     "AXIS-2",
@@ -661,6 +214,18 @@
     "AXIS-5",
     "AXIS-6",
     "AXIS-7",
+    "BEGIN-0",
+    "BEGIN-1",
+    "BEGIN-10",
+    "BEGIN-11",
+    "BEGIN-2",
+    "BEGIN-3",
+    "BEGIN-4",
+    "BEGIN-5",
+    "BEGIN-6",
+    "BEGIN-7",
+    "BEGIN-8",
+    "BEGIN-9",
     "BEGIN_4X4-0",
     "BEGIN_4X4-1",
     "BEGIN_4X4-2",
@@ -761,6 +326,9 @@
     "KEYHOLE-2",
     "KEYHOLE-3",
     "KEYHOLE-4",
+    "MAIN3X3-0",
+    "MAIN3X3-1",
+    "MAIN3X3-2",
     "MAIN_OTHER-0",
     "MAIN_OTHER-1",
     "MAIN_OTHER-2",
@@ -840,6 +408,16 @@
     "PYRAMORPHIX-6",
     "REDI-0",
     "REDI-1",
+    "ROZOV-0",
+    "ROZOV-1",
+    "ROZOV-2",
+    "ROZOV-3",
+    "ROZOV-4",
+    "ROZOV-5",
+    "ROZOV-6",
+    "ROZOV-7",
+    "ROZOV-8",
+    "ROZOV-9",
     "SKEWB-0",
     "SKEWB-1",
     "SKEWB-2",

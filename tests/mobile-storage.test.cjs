@@ -92,3 +92,12 @@ test('PLL, COLL, Cross and Roux have independent backup limits and personal move
  for(const key of ['rg2.cross.v1.4','rg2.roux.v1.6','rg2.pll.v1.22','rg2.coll.v1.41','rg2.coll.v1.0','rg2.pll.v2.1'])
    assert.throws(()=>storage.validateEntries(encode({[key]:data})),/замеры (PLL|COLL|CROSS|ROUX)/);
 });
+
+test('beginner progress is backed up only for actual course items',()=>{
+  const key='twistforge.first.v1';
+  const ok=encode({[key]:{last:'ACCEL-20','BEGIN-11':true,'ROZOV-9':true}});
+  assert.equal(storage.backupKey(key),true);
+  assert.deepEqual(storage.validateEntries(ok),ok);
+  for(const bad of [{last:'ACCEL-21'},{'BEGIN-12':true},{'ROZOV-1':'false'}])
+    assert.throws(()=>storage.validateEntries(encode({[key]:bad})));
+});
