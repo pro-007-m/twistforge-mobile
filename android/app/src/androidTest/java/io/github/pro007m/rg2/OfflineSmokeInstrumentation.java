@@ -526,7 +526,7 @@ public final class OfflineSmokeInstrumentation extends Instrumentation {
                   const square=await wait('[data-sk-open=SQUARE]');
                   if(document.querySelectorAll('[data-sk-open]').length!==4)throw Error('Other picker');
                   q('[data-sk-open=CUBOID_2X2X3]').click();
-                  const card=await wait('[data-sk-item="CUBOID_2X2X3-0"]');
+                  const card=await wait('[data-lessons] [data-sk-item="CUBOID_2X2X3-0"]');
                   const diagram=card.querySelector('img');
                   await diagram.decode();
                   if(!diagram.naturalWidth||!diagram.src.endsWith('/other/art/CUBOID_2X2X3-0.png'))throw Error('Cuboid illustration');
