@@ -438,13 +438,14 @@ public final class OfflineSmokeInstrumentation extends Instrumentation {
             homeDetails.put("training2x2", verifyPocketMenu());
             record("home-route", homeDetails);
             record("article-favorite", runJs("""
-                const item=[...RG2App.items.values()].find(i=>i.phaseId==='CUBOID_2X2X3'&&i.kind==='article'&&i.html?.includes('<img'));
+                const item=[...RG2App.items.values()].find(i=>i.phaseId==='BEGIN'&&i.kind==='article'&&i.html?.includes('<img'));
                 if(!item)throw Error('article with diagram missing');window.__smokeArticle=item.id;
                 RG2App.openItem(item.id);
                 const body=document.querySelector('#article-body'),button=document.querySelector('.article-actions [data-favorite]');
                 if(!body?.textContent.trim()||!button)throw Error('article not rendered');
                 if(button.getAttribute('aria-pressed')!=='true')button.click();
                 const images=[...body.querySelectorAll('img')];await Promise.all(images.slice(0,3).map(img=>new Promise((ok,bad)=>{if(img.complete)return img.naturalWidth?ok():bad(Error('diagram failed'));img.onload=ok;img.onerror=()=>bad(Error('diagram failed'))})));
+                if(!images.length)throw Error('article without diagram');
                 if(!RG2App.state.favorites.includes(item.id))throw Error('favorite click not persisted');
                 return {id:item.id,title:item.title,images:images.length,favorites:RG2App.state.favorites.length};
                 """, 6000));
@@ -524,7 +525,21 @@ public final class OfflineSmokeInstrumentation extends Instrumentation {
                   q('#category-nav [title="Другие головоломки"]').click();
                   const square=await wait('[data-sk-open=SQUARE]');
                   if(document.querySelectorAll('[data-sk-open]').length!==4)throw Error('Other picker');
-                  square.click();
+                  q('[data-sk-open=CUBOID_2X2X3]').click();
+                  const card=await wait('[data-sk-item="CUBOID_2X2X3-0"]');
+                  const diagram=card.querySelector('img');
+                  await diagram.decode();
+                  if(!diagram.naturalWidth||!diagram.src.endsWith('/other/art/CUBOID_2X2X3-0.png'))throw Error('Cuboid illustration');
+                  card.click();
+                  await wait('.sk-stage canvas');
+                  const fav=await wait('.sk-top [data-favorite="CUBOID_2X2X3-0"]');
+                  const wasActive=fav.getAttribute('aria-pressed')==='true';
+                  fav.click();
+                  if(RG2App.state.favorites.includes('CUBOID_2X2X3-0')===wasActive)throw Error('Cuboid favorite');
+                  (await wait('.sk-top [data-favorite="CUBOID_2X2X3-0"]')).click();
+                  if(RG2App.state.favorites.includes('CUBOID_2X2X3-0')!==wasActive)throw Error('Cuboid favorite restore');
+                  q('#category-nav [title="Другие головоломки"]').click();
+                  (await wait('[data-sk-open=SQUARE]')).click();
                   (await wait('[data-pairing] summary')).click();
                   await wait('[data-pair-player] canvas');
                   for(const index of [0,1]){
@@ -546,7 +561,7 @@ public final class OfflineSmokeInstrumentation extends Instrumentation {
                   if(!input)throw Error('theme radio missing');input.checked=true;input.dispatchEvent(new Event('change',{bubbles:true}));
                   if(document.documentElement.dataset.theme!==theme||localStorage.getItem('rg2.theme')!==theme)throw Error('theme failed '+theme);
                 }
-                return {tiles:9,overview:true,timerFullscreen:true,skewbSolver:true,cloverLesson:true,modsLesson:true,modsSolver:true,otherSolver:true,squareTwo:true,route:RG2App.state.route,theme:RG2App.state.effectiveTheme,storedTheme:localStorage.getItem('rg2.theme')};
+                return {tiles:9,overview:true,timerFullscreen:true,skewbSolver:true,cloverLesson:true,modsLesson:true,modsSolver:true,otherSolver:true,squareTwo:true,cuboidFavorite:true,route:RG2App.state.route,theme:RG2App.state.effectiveTheme,storedTheme:localStorage.getItem('rg2.theme')};
                 """, 60000));
             screenshot("03-settings-graphite-portrait");
             JSONObject persistence = evalObject("({article:window.__smokeArticle,theme:localStorage.getItem('rg2.theme')})");
