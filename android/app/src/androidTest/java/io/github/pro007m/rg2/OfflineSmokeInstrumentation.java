@@ -1233,7 +1233,7 @@ public final class OfflineSmokeInstrumentation extends Instrumentation {
 
     private JSONObject reviewCase;
     private void runReviewEditChecks() throws Exception {
-        runJs("const item=[...RG2App.items.values()].find(i=>i.kind==='article'&&!/^ABOUT/.test(i.id)&&i.html?.length>50);window.__reviewCase={lessonId:item.id,marker:'TwistForge QA '+Date.now(),source:item.html};RG2App.openItem(item.id);return {lessonId:item.id};", 3000);
+        runJs("const item=[...RG2App.items.values()].find(i=>i.lesson?.family==='CROSS'&&i.lesson.number===1);if(!item)throw Error('Missing interactive Cross fixture');window.__reviewCase={lessonId:item.id,marker:'TwistForge QA '+Date.now(),source:item.html};RG2App.openItem(item.id);return {lessonId:item.id};", 3000);
         waitFor("review lesson context", "Boolean(TwistForgeReview.debug().contextReady)", 5000);
         runJs("document.querySelector('.tf-review-launcher').click();await new Promise(r=>setTimeout(r,100));document.querySelector('[data-tf-action=\"rewrite\"]').click();return {opened:true};", 2000);
         waitFor("rewrite editor", "Boolean(document.querySelector('.tf-review-rich-editor'))", 3000);
@@ -1249,10 +1249,14 @@ public final class OfflineSmokeInstrumentation extends Instrumentation {
         waitFor("review persisted reload", "Boolean(!window.__reviewPersistenceReloadMarker&&window.TwistForgeReview&&window.RG2App?.catalog)", 10000);
         final String lesson = JSONObject.quote(reviewCase.getString("lessonId"));
         runJs("await RG2App.ready;await TwistForgeReview.ready;RG2App.openItem(" + lesson + ");return {ready:true};", 5000);
-        waitFor("persisted lesson context", "Boolean(TwistForgeReview.debug().contextReady)", 5000);
+        waitFor("persisted lesson context", "TwistForgeReview.debug().contextReady&&TwistForgeReview.debug().currentLessonId===" + lesson + "&&TwistForgeReview.debug().notes===" + reviewCase.getInt("count"), 5000);
         runJs("if(!TwistForgeReview.debug().unlocked)throw Error('developer gate lost on reload');document.querySelector('.tf-review-launcher').click();await new Promise(r=>setTimeout(r,100));document.querySelector('[data-tf-action=\"preview-result\"]').click();return {requested:true};", 2000);
         String marker = JSONObject.quote(reviewCase.getString("marker"));
         waitFor("persisted preview", "document.querySelector('#article-body').textContent.includes(" + marker + ")", 5000);
+        runJs("document.querySelector('[data-tf-action=\"preview-original\"]').click();return {original:true};", 2000);
+        waitFor("interactive original restored", "!TwistForgeReview.debug().preview&&Boolean(document.querySelector('#article-body .sf-viewport'))&&document.querySelectorAll('.article-heading .oll-grip').length===1", 10000);
+        runJs("document.querySelector('[data-tf-action=\"preview-result\"]').click();return {preview:true};", 2000);
+        waitFor("saved preview after original", "TwistForgeReview.debug().preview&&!document.querySelector('#article-body .sf-viewport')&&document.querySelector('#article-body').textContent.includes(" + marker + ")", 5000);
         runJs("const view=document.querySelector('[data-tf-action=\"view-lesson\"]');if(!view)throw Error('full lesson preview control missing');view.click();return {clicked:true};", 2000);
         waitFor("unobstructed mobile preview", "!TwistForgeReview.debug().panelOpen&&TwistForgeReview.debug().preview", 3000);
         runJs("document.querySelector('#article-body').scrollIntoView({block:'center'});await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));return {visible:true};", 2000);

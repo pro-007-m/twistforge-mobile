@@ -612,10 +612,16 @@
   function lessonPath(id) {
     const item=items.get(String(id));return item?[...phaseTrail(item.phaseId).map(p=>p.title),item.title].join(' › '):'';
   }
+  const interactiveArticles=new WeakMap();
   function applyArticlePreview({article,fragment,html,original=false}={}) {
     const current=items.get(route?.id),host=$('#article-body');
     if(route?.type!=='item'||!current||!host||article?.id!==current.id)return false;
-    const scroll=$('#workspace').scrollTop;host.replaceChildren();
+    const scroll=$('#workspace').scrollTop,interactive=interactiveArticles.get(host);
+    if(interactive){
+      if(original){interactive.show();$('#workspace').scrollTop=scroll;return true;}
+      interactive.stop();
+    }
+    host.replaceChildren();
     if(original)prepareArticle(host,current.html||'');
     else {
       if(fragment)host.appendChild(document.importNode(fragment,true));
@@ -689,15 +695,38 @@
       layout.prepend(nav);
       layout.querySelector('.article-actions').insertAdjacentHTML('afterbegin',
         `<button type="button" class="action-button oll-practice">${icon('timer')}Мои замеры</button>`);
-      host.classList.replace('article-body','snowflake-lesson');
-      host.textContent='Подбираем алгоритмы…';
-      const controller=new AbortController();
-      toolDisposer=()=>controller.abort();
-      import('./lessons/snowflake.mjs').then(module=>module.mount(host,{icon,toast,lesson,navigate:go,signal:controller.signal})).catch(error=>{
-        if(controller.signal.aborted)return;
-        console.error(error);
-        host.textContent='Не удалось загрузить урок. Вернись в раздел '+family+' и открой его ещё раз.';
-      });
+      // Preview and the live player share a host. Retire the pending import,
+      // keyboard shortcuts and renderer before showing a saved rewrite.
+      const practice=layout.querySelector('.oll-practice');
+      let player=null;
+      function stop(){
+        player?.abort();
+        player=null;
+        practice.hidden=true;
+        layout.querySelectorAll('.article-heading .sf-recognition,.article-heading .oll-grip').forEach(node=>node.remove());
+        host.classList.remove('has-personal');
+        host.classList.replace('snowflake-lesson','article-body');
+      }
+      function show(){
+        if(player)return;
+        const controller=player=new AbortController();
+        const {signal}=controller;
+        practice.hidden=false;
+        host.classList.remove('has-focused-algorithm');
+        host.classList.replace('article-body','snowflake-lesson');
+        host.textContent='Подбираем алгоритмы…';
+        import('./lessons/snowflake.mjs').then(module=>{
+          if(!signal.aborted&&host.isConnected)return module.mount(host,{icon,toast,lesson,navigate:go,signal});
+        }).catch(error=>{
+          if(signal.aborted)return;
+          stop();
+          console.error(error);
+          host.textContent='Не удалось загрузить урок. Вернись в раздел '+family+' и открой его ещё раз.';
+        });
+      }
+      interactiveArticles.set(host,{show,stop});
+      toolDisposer=stop;
+      show();
     }else if(item.html)prepareArticle($('#article-body'),item.html);
     else $('#article-body').innerHTML=`<p>${video?'К этому разделу доступен видеоурок. Откройте его по ссылке выше.':'В этом разделе нет текстового описания.'}</p>`;
     const siblings=phases.get(item.phaseId)?.items || extraItems;

@@ -18,7 +18,8 @@ test('3×3 course navigates from the real category, keeps bookmarks, articles an
   for(const s of all('script[src^="lessons/"]'))w.eval(read(s.getAttribute('src')).replace("import('./oll.mjs')","Promise.resolve(window.ui)"));
   w.blindUI=await import('../data/blind/course.mjs');
   w.trainingUI=await import('../data/training/hub.mjs');
-  w.eval(read('app.js').replace("import('./training/hub.mjs')","Promise.resolve(window.trainingUI)").replace("import('./blind/course.mjs')","Promise.resolve(window.blindUI)").replace("import('./lessons/snowflake.mjs')","Promise.resolve({mount(){}})"));
+  w.eval(read('app.js').replace("import('./training/hub.mjs')","Promise.resolve(window.trainingUI)").replace("import('./blind/course.mjs')","Promise.resolve(window.blindUI)").replace("import('./lessons/snowflake.mjs')","window.lessonModule"));
+  w.lessonModule=Promise.resolve({mount(){}});
   const app=w.RG2App;
   assert.equal(await app.ready,true,String(app.state.bootError));
   const ids=()=>all('#content [data-open-item]').map(b=>b.dataset.openItem);
@@ -68,6 +69,33 @@ test('3×3 course navigates from the real category, keeps bookmarks, articles an
   app.handleRG2Link('rg2://pager?phase=MAIN3X3&item=0');assert.equal(app.state.route.id,'MAIN3X3-0');
   app.navigate({type:'tools'});$('#content [data-route*="COLL_CASES"]').click();
   assert.equal(app.state.route.source,'tools');assert.equal(ids().length,40);
+  // Reopening a saved preview can beat the asynchronous 3D lesson import.
+  let finishImport,active;
+  w.lessonModule=new Promise(resolve=>{finishImport=resolve;});
+  const article=phase('CROSS').items[0];
+  app.openItem(article.id);
+  const host=$('#article-body'),preview=()=>app.applyArticlePreview({article,html:'<p>Сохранённая правка</p>'});
+  assert.equal(preview(),true);
+  finishImport({mount(body,{signal}){
+    if(signal.aborted)return;
+    active=signal;
+    body.textContent='Интерактивная модель';
+    $('.article-heading > div').insertAdjacentHTML('beforeend','<div class="oll-grip"></div>');
+  }});
+  await w.lessonModule;
+  assert.equal(host.textContent,'Сохранённая правка');
+  for(let i=0;i<2;i++){
+    app.applyArticlePreview({article,original:true});
+    await w.lessonModule;
+    assert.equal(host.textContent,'Интерактивная модель');
+    assert.equal(all('.oll-grip').length,1);
+    assert.equal($('.oll-practice').hidden,false);
+    preview();
+    assert.ok(active.aborted);
+    assert.equal(all('.oll-grip').length,0);
+    assert.equal($('.oll-practice').hidden,true);
+    assert.equal(host.textContent,'Сохранённая правка');
+  }
 });
 
 import {startingViews,checkPersonal} from '../data/lessons/personal.mjs';
