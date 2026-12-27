@@ -6,7 +6,7 @@ import * as standard from './engine.mjs';
 // Orthographic camera shared by the small cards and the interactive player.
 // Rasterising by depth avoids draw-order errors on the two shape modifications.
 export const homeView=id=>({yaw:({PYRAMORPHIX:-.87,BRICK:1.04,WINDMILL:1.12,FISHER:1.33,GHOST:1.04})[id]??.64,
-  pitch:id==='PYRAMORPHIX'?.58:id==='GHOST'?.61:.48,zoom:1});
+  pitch:id==='SQ_STAR'?.79:id==='PYRAMORPHIX'?.58:id==='GHOST'?.61:.48,zoom:1});
 function frame({yaw,pitch}) {
   const c=Math.cos(yaw),s=Math.sin(yaw),p=Math.cos(pitch),q=Math.sin(pitch);
   return ([x,y,z])=>[x*c-z*s,q*(x*s+z*c)-p*y,q*y+p*(x*s+z*c)];
@@ -90,7 +90,7 @@ export function gesture(state,view,buffer,x,y,dx,dy,model=standard){
   if(slot<0||!Number.isFinite(zbuf[idx]))return;
   const project=frame(view),u=(x-.5)*n/scale,v=(y-.5)*n/scale,w=zbuf[idx];
   let best=-Infinity,choice;
-  for(const t of moves(state.id)){
+  for(const t of (model.gestureMoves||moves)(state.id)){
     if(t.endsWith("'")||t.endsWith("2")&&moves(state.id).includes(t[0]))continue;
     const [a,b,c]=project(axis(state.id,t));
     if(!movesSlot(state.id,t,slot))continue;
@@ -98,7 +98,7 @@ export function gesture(state,view,buffer,x,y,dx,dy,model=standard){
     // follow a clockwise turn as seen from outside the puzzle.
     const vx=b*w-c*v,vy=c*u-a*w,d=vx*dx+vy*dy;
     const score=Math.abs(d)/Math.max(.16,Math.hypot(vx,vy))/Math.hypot(dx,dy)+.23*(u*a+v*b+w*c);
-    if(score>best){best=score;choice=d>=0||state.id==='CLOVER'||t.endsWith('2')?t:t+"'";}
+    if(score>best){best=score;choice=d>=0||state.id==='CLOVER'||t.endsWith('2')?t:model.reverseToken?model.reverseToken(state.id,t):t+"'";}
   }
   return choice;
 }

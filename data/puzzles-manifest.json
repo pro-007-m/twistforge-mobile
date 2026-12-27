@@ -96,7 +96,7 @@
     },
     {
       "path": "tool.mjs",
-      "sha256": "1729f9b16e7dabbead248d9c0168e19596102dd9df2cfda0258370623d7aa939"
+      "sha256": "d33ca61434ca1624d3ebe9c4d0b8144704d44f138667ca4903bb26630b979d3b"
     },
     {
       "path": "vendor/cubing/alg/index.js",

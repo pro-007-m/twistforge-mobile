@@ -79,7 +79,7 @@ export function solves(){
         session:String(s.name??''),size:Number(r.puzzle||s.size||3),kind:r.kind||s.kind||'cube',parts:r.parts});
     }
   }
-  return result.concat(skewbTimes(),skewbTimes('mods')).sort((a,b)=>a.at-b.at);
+  return result.concat(skewbTimes(),skewbTimes('mods'),skewbTimes('other')).sort((a,b)=>a.at-b.at);
 }
 export function summary(now=Date.now()){
   const days=read(prefix+'totals.v1',{}),timed=solves(),attempts=history();

@@ -620,275 +620,6 @@
         "images/main3x3/main_6.png"
       ]
     },
-    "MAIN_OTHER-2": {
-      "sha256": "fb202ed82e933371c65a2c16015f71527d42abb44baa2e992c43979e9665afdb",
-      "assets": [
-        "images/main_other/square.png"
-      ]
-    },
-    "MAIN_OTHER-3": {
-      "sha256": "c77045891557459fa369abad8ad073fbce2376b17d44b94828c80097c4d542c7",
-      "assets": [
-        "images/main_other/sq_star.png"
-      ]
-    },
-    "MAIN_OTHER-4": {
-      "sha256": "a7cd1266bda464cbd8d6f97bd9e500904d4484cc41cb4fc1e279720d46c16172",
-      "assets": [
-        "images/main_other/cub_2x2x3.png"
-      ]
-    },
-    "MAIN_OTHER-5": {
-      "sha256": "921b86c09100ac01fe187fbbe8a956644b5de28c2331ae07e252c088cef8cf9f",
-      "assets": [
-        "images/main_other/pentacle.png"
-      ]
-    },
-    "CUBOID_2X2X3-0": {
-      "sha256": "35541076f71c3992ea01e74d7d780084772644719ab008ba0b87242ecb9b23b8",
-      "assets": [
-        "images/main_other/cuboid_2x2x3/cub_2x2x3_1.png",
-        "images/main_other/cuboid_2x2x3/cub_2x2x3_1_1.png"
-      ],
-      "visibleTextSha256": "00aec4a3d3fe3ce07e40d7ee48a24bb992857428809f2c77592df756d4eca914"
-    },
-    "CUBOID_2X2X3-1": {
-      "sha256": "cbc39972ae977c990982c1122c1930594b4c3a39a56fafa4a6dea75fe19b17c2",
-      "assets": [
-        "images/main_other/cuboid_2x2x3/cub_2x2x3_2.png",
-        "images/main_other/cuboid_2x2x3/cub_2x2x3_2_1.png"
-      ],
-      "visibleTextSha256": "f24227899c9047df21c878765654cecf4d35ed83b172dfa79893a2724835e778"
-    },
-    "CUBOID_2X2X3-2": {
-      "sha256": "baf8a5b6dbca3f7b983f0e3300a891301baf1e2ffaa94b6c0aa887ad2ecc8039",
-      "assets": [
-        "images/main_other/cuboid_2x2x3/cub_2x2x3_3.png",
-        "images/main_other/cuboid_2x2x3/cub_2x2x3_3_1.png",
-        "images/main_other/cuboid_2x2x3/cub_2x2x3_3_2.png",
-        "images/main_other/cuboid_2x2x3/cub_2x2x3_3_3.png",
-        "images/main_other/cuboid_2x2x3/cub_2x2x3_3_4.png",
-        "images/main_other/cuboid_2x2x3/cub_2x2x3_3_5.png",
-        "images/main_other/cuboid_2x2x3/cub_2x2x3_3_6.png",
-        "images/main_other/cuboid_2x2x3/cub_2x2x3_3_7.png",
-        "images/main_other/cuboid_2x2x3/cub_2x2x3_3_8.png",
-        "images/main_other/cuboid_2x2x3/cub_2x2x3_3_9.png"
-      ],
-      "visibleTextSha256": "eae6497febc7e3e557de849744f0eff92f428f48dddf36f70d6c15fe641d50df"
-    },
-    "CUBOID_2X2X3-3": {
-      "sha256": "3a1b800f11f676cd8fb3a454e50747882272636733498da8513186f49189a5a7",
-      "assets": [
-        "images/main_other/cuboid_2x2x3/cub_2x2x3_4.png",
-        "images/main_other/cuboid_2x2x3/cub_2x2x3_4_1.png",
-        "images/main_other/cuboid_2x2x3/cub_2x2x3_4_2.png",
-        "images/main_other/cuboid_2x2x3/cub_2x2x3_4_3.png",
-        "images/main_other/cuboid_2x2x3/cub_2x2x3_4_4.png",
-        "images/main_other/cuboid_2x2x3/cub_2x2x3_4_5.png"
-      ],
-      "visibleTextSha256": "5cc79c3d9c55a64de8de8215bf8915c1620703868e9bbc6d9bdb5f06923e6b5a"
-    },
-    "CUBOID_2X2X3-4": {
-      "sha256": "a95a94d4a8e4a2b031dbd75986e19d418ba71a9f8207ea3ae6eff50e315fe523",
-      "assets": [
-        "images/main_other/cuboid_2x2x3/cub_2x2x3_5.png",
-        "images/main_other/cuboid_2x2x3/cub_2x2x3_5_1.png",
-        "images/main_other/cuboid_2x2x3/cub_2x2x3_5_2.png",
-        "images/main_other/cuboid_2x2x3/cub_2x2x3_5_3.png",
-        "images/main_other/cuboid_2x2x3/cub_2x2x3_5_4.png"
-      ],
-      "visibleTextSha256": "1a75efe711aed44b70cf7526793e8b61231fb36c591ccfbccf875a9cb7c5c296"
-    },
-    "PENTACLE-0": {
-      "sha256": "0f759d37dbdcf10010c71cdae215e5b886d75073a950629ed1248a9352b89666",
-      "assets": [
-        "images/main_other/pentacle/pentacle_1.png",
-        "images/main_other/pentacle/pentacle_1_1.png",
-        "images/main_other/pentacle/pentacle_1_2.png",
-        "images/main_other/pentacle/pentacle_1_3.png",
-        "images/main_other/pentacle/pentacle_1_4.png",
-        "images/main_other/pentacle/pentacle_1_5.png",
-        "images/main_other/pentacle/pentacle_1_6.png",
-        "images/main_other/pentacle/pentacle_1_7.png",
-        "images/main_other/pentacle/pentacle_1_8.png",
-        "images/main_other/pentacle/pentacle_1_9.png"
-      ],
-      "visibleTextSha256": "e415909e7c93460357f1982b07b32a0dfcabbe43bab8e4c1ce2abf32c8a498a9"
-    },
-    "PENTACLE-1": {
-      "sha256": "427a07e37ed5b033d34c1ccb4bc065e003ace4f65f4bea11b778a995a7a8a024",
-      "assets": [
-        "images/main_other/pentacle/pentacle_2.png",
-        "images/main_other/pentacle/pentacle_2_1.png",
-        "images/main_other/pentacle/pentacle_2_2.png",
-        "images/main_other/pentacle/pentacle_2_3.png",
-        "images/main_other/pentacle/pentacle_2_4.png",
-        "images/main_other/pentacle/pentacle_2_5.png",
-        "images/main_other/pentacle/pentacle_2_6.png",
-        "images/main_other/pentacle/pentacle_2_7.png"
-      ],
-      "visibleTextSha256": "fdddb1435de27b5ad3a13179edcf5632b9fe4ba6441a6f6fa4a1444026a9cf58"
-    },
-    "PENTACLE-2": {
-      "sha256": "fcc197fd7f125cce6878e0fb94bf0d0b5d54bff27659bc086a1d1aa82789fc43",
-      "assets": [
-        "images/main_other/pentacle/pentacle_3.png",
-        "images/main_other/pentacle/pentacle_3_1.png",
-        "images/main_other/pentacle/pentacle_3_2.png",
-        "images/main_other/pentacle/pentacle_3_3.png"
-      ],
-      "visibleTextSha256": "715c1e2937527f64042c4fd7a1e8d10ec7e9696e5526e202c56020ba7b6ec4da"
-    },
-    "PENTACLE-3": {
-      "sha256": "b756f4861a733d49e945283a05739e41b6936303ff734616db5bb2ab2062cb81",
-      "assets": [
-        "images/main_other/pentacle/pentacle_4.png",
-        "images/main_other/pentacle/pentacle_4_1.png",
-        "images/main_other/pentacle/pentacle_4_2.png",
-        "images/main_other/pentacle/pentacle_4_3.png",
-        "images/main_other/pentacle/pentacle_4_4.png",
-        "images/main_other/pentacle/pentacle_4_5.png",
-        "images/main_other/pentacle/pentacle_4_6.png",
-        "images/main_other/pentacle/pentacle_4_7.png"
-      ],
-      "visibleTextSha256": "4542a3f7919400dfca3ce5e3c7ec7cbfa897b0d683d59ac42fbb90bb9d825f5d"
-    },
-    "SQUARE-0": {
-      "sha256": "e8454faeaca46dbbcb32f1b91f2aad366d3017e7013ffa763c984d5b30a553d5",
-      "assets": [
-        "images/main_other/square/square_1.png",
-        "images/main_other/square/square_1_1.png",
-        "images/main_other/square/square_1_10.png",
-        "images/main_other/square/square_1_11.png",
-        "images/main_other/square/square_1_2.png",
-        "images/main_other/square/square_1_3.png",
-        "images/main_other/square/square_1_4.png",
-        "images/main_other/square/square_1_5.png",
-        "images/main_other/square/square_1_6.png",
-        "images/main_other/square/square_1_7.png",
-        "images/main_other/square/square_1_8.png",
-        "images/main_other/square/square_1_9.png"
-      ],
-      "visibleTextSha256": "705143644ab465a750ea38673820992f65e269c7cad3ebf152bf87edafb20309"
-    },
-    "SQUARE-1": {
-      "sha256": "4d335e49934fe605419cd7e5d026c25f48fbbe1bfe0a5055a6aa49deab09b6e6",
-      "assets": [
-        "images/main_other/square/square_2.png",
-        "images/main_other/square/square_2_1.png",
-        "images/main_other/square/square_2_2.png"
-      ],
-      "visibleTextSha256": "59bc8f8a66b2a66611b03fbccb2952ea6eb182ce49b083ccb161737461d7da42"
-    },
-    "SQUARE-2": {
-      "sha256": "5a5e38cdc8042bb5a4e554284ec3a6231f8d011c3478b8d6c23844f8d94d1a9a",
-      "assets": [
-        "images/main_other/square/square_3.png",
-        "images/main_other/square/square_3_1.png",
-        "images/main_other/square/square_3_2.png"
-      ],
-      "visibleTextSha256": "95cf17e8cc04341035d0f25f0af12e0ee652634b294c6da56e2b7c4013a9cb39"
-    },
-    "SQUARE-3": {
-      "sha256": "be84a4adcfb24a2cb6c294ff5ea7a6c64812cb0d9048b8e51fb850c56051e7ce",
-      "assets": [
-        "images/main_other/square/square_4.png",
-        "images/main_other/square/square_4_1.png"
-      ],
-      "visibleTextSha256": "4230aed913a543bc04ca4820bbea02c012f1be1afdda3f5e240f2d2f853cc8e3"
-    },
-    "SQUARE-4": {
-      "sha256": "fb9ade288b9e3bcfa14d3fb4be0bdd9155c3ce00b3123dbb7fc95b569aac5cb3",
-      "assets": [
-        "images/main_other/square/square_5.png",
-        "images/main_other/square/square_5_1.png",
-        "images/main_other/square/square_5_2.png"
-      ],
-      "visibleTextSha256": "30ea09b0bf9d5acca0bf4b57b396fc319e85243201d7ffe15ffe56fc43086097"
-    },
-    "SQUARE-5": {
-      "sha256": "58d2804193d99e02a014c594be2436071df69591de4862a121a3721c2ec4537a",
-      "assets": [
-        "images/main_other/square/square_6.png",
-        "images/main_other/square/square_6_1.png"
-      ],
-      "visibleTextSha256": "98381ffb4c9e0a79ae1472e5e0c13cc45398c730faa6f48eedb966527bf62146"
-    },
-    "SQUARE-6": {
-      "sha256": "0a96686c6325647237fea8b3ad82fe9d30c6cf07664ffd72853ff99a68c92ad3",
-      "assets": [
-        "images/main_other/square/square_7.png",
-        "images/main_other/square/square_7_1.png"
-      ],
-      "visibleTextSha256": "cf75abe4581a666149d4d3590650d5267dd24a423095d6f05680cfdc529a172e"
-    },
-    "SQ_STAR-0": {
-      "sha256": "f9f1f564042fc67d8b75ba738b534be61f0adf26a3e2729404cd325e8b9241f1",
-      "assets": [
-        "images/main_other/sq_star/sq_star_1.png",
-        "images/main_other/sq_star/sq_star_1_1.png",
-        "images/main_other/sq_star/sq_star_1_2.png",
-        "images/main_other/sq_star/sq_star_1_3.png",
-        "images/main_other/sq_star/sq_star_1_4.png",
-        "images/main_other/sq_star/sq_star_1_5.png",
-        "images/main_other/sq_star/sq_star_1_6.png"
-      ],
-      "visibleTextSha256": "5b4df9b7d2ade9b35099cdac63d0776267ea6cd251b49c0fd489d36bfd0ee0be"
-    },
-    "SQ_STAR-1": {
-      "sha256": "ac479463a88973de1dc53be3ea3ee9be7824c5bfc304c418bdce680926a0ec52",
-      "assets": [
-        "images/main_other/sq_star/sq_star_2.png",
-        "images/main_other/sq_star/sq_star_2_1.png",
-        "images/main_other/sq_star/sq_star_2_2.png",
-        "images/main_other/sq_star/sq_star_2_3.png",
-        "images/main_other/sq_star/sq_star_2_4.png",
-        "images/main_other/sq_star/sq_star_2_5.png",
-        "images/main_other/sq_star/sq_star_2_6.png",
-        "images/main_other/sq_star/sq_star_2_7.png"
-      ],
-      "visibleTextSha256": "e63e5c3b66d6e8bc4b08461259879a3fd2ab93e9eee9727a55f9b51cbb22d207"
-    },
-    "SQ_STAR-2": {
-      "sha256": "841f9dca1b73d9695ddcd5ed9db5375440e5ec5aac911f23694c64ee6bea5f37",
-      "assets": [
-        "images/main_other/sq_star/sq_star_3.png",
-        "images/main_other/sq_star/sq_star_3_1.png",
-        "images/main_other/sq_star/sq_star_3_2.png",
-        "images/main_other/sq_star/sq_star_3_3.png",
-        "images/main_other/sq_star/sq_star_3_4.png",
-        "images/main_other/sq_star/sq_star_3_5.png",
-        "images/main_other/sq_star/sq_star_3_6.png",
-        "images/main_other/sq_star/sq_star_3_7.png",
-        "images/main_other/sq_star/sq_star_3_8.png"
-      ],
-      "visibleTextSha256": "f6516a12010a23e3ce3a9a54476031e132e268197140014e7b7548feb856172a"
-    },
-    "SQ_STAR-3": {
-      "sha256": "6042b5756e25210ffc3b39db3d73fda5d0887a9f81648daccb718db2870f8ebd",
-      "assets": [
-        "images/main_other/sq_star/sq_star_4.png",
-        "images/main_other/sq_star/sq_star_4_1.png",
-        "images/main_other/sq_star/sq_star_4_2.png"
-      ],
-      "visibleTextSha256": "6ecad0255757034b228a083c1485c8776bd379cdd565cc348dc1070f4c1e1b19"
-    },
-    "SQ_STAR-4": {
-      "sha256": "0c209489e5466b6dc261d626b8c90f0ad09b1f3a090e9d7cb8a555ca3dc57c88",
-      "assets": [
-        "images/main_other/sq_star/sq_star_5.png",
-        "images/main_other/sq_star/sq_star_5_1.png",
-        "images/main_other/sq_star/sq_star_5_2.png",
-        "images/main_other/sq_star/sq_star_5_3.png",
-        "images/main_other/sq_star/sq_star_5_4.png",
-        "images/main_other/sq_star/sq_star_5_5.png",
-        "images/main_other/sq_star/sq_star_5_6.png",
-        "images/main_other/sq_star/sq_star_5_7.png",
-        "images/main_other/sq_star/sq_star_5_8.png",
-        "images/main_other/sq_star/sq_star_5_9.png"
-      ],
-      "visibleTextSha256": "aa441ed3a95e05549d01cc7150e96f25d474fdc63fd437b937f0c3a72267f3c1"
-    },
     "ABOUT-0": {
       "sha256": "3ba2b72a0873704d7ae2ead04a6b7a6a82d198a639d12b51f758cf651eedf7fd",
       "assets": [
@@ -982,6 +713,11 @@
     "CONTAINER-2",
     "CONTAINER-3",
     "CONTAINER-4",
+    "CUBOID_2X2X3-0",
+    "CUBOID_2X2X3-1",
+    "CUBOID_2X2X3-2",
+    "CUBOID_2X2X3-3",
+    "CUBOID_2X2X3-4",
     "CUB_3X3X2-0",
     "CUB_3X3X2-1",
     "CUB_3X3X2-2",
@@ -1027,6 +763,10 @@
     "KEYHOLE-4",
     "MAIN_OTHER-0",
     "MAIN_OTHER-1",
+    "MAIN_OTHER-2",
+    "MAIN_OTHER-3",
+    "MAIN_OTHER-4",
+    "MAIN_OTHER-5",
     "MAIN_OTHER3X3-0",
     "MAIN_OTHER3X3-1",
     "MAIN_OTHER3X3-10",
@@ -1068,6 +808,10 @@
     "PENROSE-5",
     "PENROSE-6",
     "PENROSE-7",
+    "PENTACLE-0",
+    "PENTACLE-1",
+    "PENTACLE-2",
+    "PENTACLE-3",
     "PRISMA-0",
     "PRISMA-1",
     "PRISMA-2",
@@ -1102,6 +846,18 @@
     "SKEWB-3",
     "SKEWB-4",
     "SKEWB-5",
+    "SQUARE-0",
+    "SQUARE-1",
+    "SQUARE-2",
+    "SQUARE-3",
+    "SQUARE-4",
+    "SQUARE-5",
+    "SQUARE-6",
+    "SQ_STAR-0",
+    "SQ_STAR-1",
+    "SQ_STAR-2",
+    "SQ_STAR-3",
+    "SQ_STAR-4",
     "SUDOKU-0",
     "SUDOKU-1",
     "SUDOKU-2",

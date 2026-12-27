@@ -144,10 +144,9 @@
     ORTEGA:()=>cube({n:2,faces:['Y','GGhh','BBcc']}), CLL:()=>cube({n:2,faces:['YYWG','RYhh','YOcc']}),
     BLIND_NXN:()=>cube({n:6,extra:band}), SIZE_6:()=>cube({n:6}), SIZE_7:()=>cube({n:7}), BIG_MAIN:()=>cube({n:5,twist:-20}), BIG_CUBES:()=>cube({n:6,twist:19}),
     BEGIN_4X4:()=>cube({n:4}), YAU_4X4:()=>cube({n:4,faces:['WYYWWYYWWYYWWYYW','GGGGghhgggghhhhh','BBBBbccbbcbccccc']}),
-    BEGIN_5X5:()=>cube({n:5}), CUB_3X3X2:()=>cube({height:2}), CUBOID_2X2X3:()=>group(cube({n:2,height:3,faces:['W','GGgghh','BBbbcc']}),'translate(11 6) scale(.83)'),
-    MAIN_OTHER:dodeca, MAIN_PYRAMINX:()=>pyramid(3), PYRAMINX:()=>pyramid(3), KEYHOLE:()=>pyramid(3)+circle(64,76,10,'#223049')+path('M61 79L57 97H71L67 79Z','#223049'),
-    PYRAMINX_4X4:()=>pyramid(4), MEGAMINX:dodeca, SQUARE:()=>cube({twist:-26,topMark:line('M0 0L100 100M0 100L100 0','#233450',3)}),
-    SQ_STAR:()=>cube({twist:27,extra:star}), PENTACLE:()=>cube({faces:['W','G','B'],extra:group(star,'translate(-26 -22)')}),
+    BEGIN_5X5:()=>cube({n:5}), CUB_3X3X2:()=>cube({height:2}),
+    MAIN_PYRAMINX:()=>pyramid(3), PYRAMINX:()=>pyramid(3), KEYHOLE:()=>pyramid(3)+circle(64,76,10,'#223049')+path('M61 79L57 97H71L67 79Z','#223049'),
+    PYRAMINX_4X4:()=>pyramid(4), MEGAMINX:dodeca,
     CROSS:()=>target('Cross'), ROUX:()=>cube({faces:['D','DDDggghhh','DDDDDbDDc']}),
     F2L:()=>target('F2L'), OLL:()=>cube({faces:['Y','NNNggghhh','NNNbbbccc']}),
     PLL:()=>cube({faces:['Y','GRGggghhh','BOBbbbccc']}), COLL:()=>cube({faces:['BYGYYYOYR','YGYggghhh','BYBbbbccc']}),
@@ -166,6 +165,8 @@
   const mods=new Set(["MIRROR", "AXIS", "PYRAMORPHIX", "SUDOKU", "GHOST", "CUB_3X3X2", "PENROSE", "TW_CUBE", "WINDMILL", "BRICK", "FISHER", "PRISMA", "CYLINDER", "GEAR"]);
   function cover(key){
     if(key==='MAIN_OTHER3X3')key='AXIS';
+    if(key==='MAIN_OTHER')key='PENTACLE';
+    if(['SQUARE','SQ_STAR','CUBOID_2X2X3','PENTACLE'].includes(key))return 'other/art/'+key+'.png';
     if(mods.has(key))return 'mods/art/'+key+'.png';
     if(key==='MAIN_SKEWB')key='SKEWB';
     if(Object.hasOwn(skewbs,key))return 'skewb/art/'+key+'.png';
@@ -202,6 +203,7 @@
     });
   }
   function tile(item){
+    if(item.other)return 'other/art/'+(item.target_phase||item.id)+'.png';
     if(item.mods)return 'mods/art/'+(item.target_phase||item.id)+'.png';
     if(item.skewb)return 'skewb/art/'+(item.target_phase||item.id)+'.png';
     if(item.dodeca)return cover("MEGAMINX");

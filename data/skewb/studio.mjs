@@ -5,7 +5,7 @@ import {record,history,remember,format,addSkewbTime,skewbTimes} from '../trainin
 
 const sample=a=>a[Math.floor(Math.random()*a.length)];
 function studio(host,ctx){
-  const {model,profile}=ctx,kindId=model?'mods':'skewb';
+  const {model,profile}=ctx,other=profile?.family==='other',kindId=other?'other':model?'mods':'skewb';
   const {apply,solved,inverse,parse,moves,describe,isSolved,scramble}=model||standard;
   const {prefs,initial,options,save}=profile||course;
   const {id,mode,signal,title,list,lesson,route,esc,icon,copy,toast,goPuzzle,goLesson,link,modelImageSettings}=ctx;
@@ -18,6 +18,7 @@ function studio(host,ctx){
     record(kind,{kind:kindId,label:title+(guide||quiz||mode==='execution'||mode==='stages'?' · '+active.title:''),params:params(),...data});
   }
   if(!guide)remember(mode,params());
+  const moveCount=n=>n+' '+(n%100>=11&&n%100<=14?'ходов':n%10===1?'ход':n%10>=2&&n%10<=4?'хода':'ходов');
   function value(ts){return esc(ts.join(' '));}
   function btn(code,text,main=false){return `<button class="sk-btn ${main?'primary':''}" data-do="${code}">${text}</button>`;}
   const tab=(name)=>`<button class="sk-btn" data-mode="${name}" aria-pressed="${name===mode}">${labels[name]}</button>`;
@@ -26,8 +27,8 @@ function studio(host,ctx){
   const grip=model?profile.topics[id][3]+' Буквы привязаны к исходному виду, даже если вы повернули камеру.':'Перед перемешиванием белый сверху, зелёный спереди, красный справа. Буквы указывают ось в исходном хвате. Осмотр модели не меняет обозначения.';
   const notation=`<details class="sk-box"><summary>Обозначения и хват</summary>
     <p>${esc(grip)}</p>
-    ${model&&id!==model.domino&&id!=='GEAR'?'<p>«Каркас 3×3» показывает те же детали на обычном кубе. В исходном хвате белый сверху, зелёный спереди, красный справа. Треугольники показывают поворот центров.</p>':''}
-    ${id==='CLOVER'?'<p>Только полные повороты рёбер на 180°. Промежуточные положения с джамблингом не используются.</p>':'<p>Смотрите на ось снаружи. Штрих меняет направление поворота.</p>'}
+    ${model?.frameScene&&id!==model.domino&&id!=='GEAR'?'<p>«Каркас 3×3» показывает те же детали на обычном кубе. В исходном хвате белый сверху, зелёный спереди, красный справа. Треугольники показывают поворот центров.</p>':''}
+    ${other&&model.ring(id)?'<p>Положительное число задаёт поворот по часовой стрелке, отрицательное против. Оба слоя в паре движутся одновременно.</p>':id==='CLOVER'?'<p>Только полные повороты рёбер на 180°. Промежуточные положения с джамблингом не используются.</p>':'<p>Смотрите на ось снаружи. Штрих меняет направление поворота.</p>'}
     ${moves(id).filter(t=>!t.endsWith("'")&&(!model||!t.endsWith('2')||!moves(id).includes(t[0]))).map(t=>`<div class="sk-legend"><b>${t}</b><span>${esc(describe(id,t))}</span></div>`).join('')}</details>`;
   const tools=guide?['execution','recognition','solver','virtual-puzzles']:Object.keys(labels);
   host.innerHTML=`${guide?'':`<nav class="sk-row sk-tabs">${tools.map(tab).join('')}</nav>`}
@@ -39,7 +40,7 @@ function studio(host,ctx){
     onChange({group,index,total,free,busy,state}){
       if(free){
         const counter=$('[data-score]');
-        if(counter)counter.textContent=(isSolved(state)?'Собрано':'В процессе')+' · '+index+' ход.';
+        if(counter)counter.textContent=(isSolved(state)?'Собрано':'В процессе')+' · '+moveCount(index);
         if(virtual&&!busy)save({games:{...prefs().games,[id]:{setup,trace:p.trace}}});
       }
       for(const row of host.querySelectorAll('[data-jump]'))row.classList.toggle('here',+row.dataset.jump===group?.start);
@@ -59,6 +60,7 @@ function studio(host,ctx){
   function checked(raw){
     const ts=parse(id,raw);
     if(ts.length>750)throw Error('Для одного разбора укажите не больше 750 ходов.');
+    if(other)apply(base,ts);
     return ts;
   }
   function stopTimer(){cancelAnimationFrame(clockFrame);began=null;}
@@ -70,7 +72,7 @@ function studio(host,ctx){
   function showLesson(){
     reset();
     const l=active,i=list.indexOf(l),o=options(id,l);
-    setup=initial(id,l);
+    setup=initial(id,l);if(other)base.mono=!!o.start.mono;
     const chosen=personal&&o.custom?o.custom:o.alg;
     const done=listOfDone().includes(l.id);
     panel.innerHTML=`<section class="sk-box"><small>Цель</small><h2>${esc(l.goal)}</h2>
@@ -130,7 +132,7 @@ function studio(host,ctx){
   }
   function showTraining(){
     reset();setup=initial(id,active);
-    const o=options(id,active);personal=!!o.custom&&personal;
+    const o=options(id,active);if(other)base.mono=!!o.start.mono;personal=!!o.custom&&personal;
     const tokens=personal?o.custom:o.alg;
     panel.innerHTML=`<section class="sk-box">${exerciseSelect()}<p>${esc(active.grip)}</p>
       ${formula('Подготовка',setup)}${formula(personal?'Личный':'Учебный',tokens)}
@@ -139,11 +141,15 @@ function studio(host,ctx){
       ${timerBlock()}${personalPanel(o)}`;
     p.start({from:o.start,tokens,caption:'Исполнение',pause:personal?0:active.pause});
   }
+  function solvesQuiz(l){
+    try{return isSolved(apply(options(id,active).start,l.alg));}catch{return false;}
+  }
   function question(next=false){
     reset();answered=false;
     if(next||!lesson)active=sample(list.filter(l=>l!==active||!next));
     setup=initial(id,active);
-    const incorrect=list.filter(l=>l!==active&&!isSolved(apply(apply(base,setup),l.alg)));
+    if(other)base.mono=active.id==='SQ_STAR-4';
+    const incorrect=list.filter(l=>l!==active&&!solvesQuiz(l));
     const choices=[active];
     while(incorrect.length&&choices.length<4)choices.push(incorrect.splice(Math.floor(Math.random()*incorrect.length),1)[0]);
     for(let i=choices.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[choices[i],choices[j]]=[choices[j],choices[i]];}
@@ -151,12 +157,12 @@ function studio(host,ctx){
       <p>Рассмотрите все стороны. Оси ходов остаются в исходном хвате.</p>
       <div class="sk-answers">${choices.map(l=>`<button data-answer="${l.id}">${esc(l.alg)}</button>`).join('')}</div>
       <div role="status" data-feedback></div></section>`;
-    p.start({from:apply(base,setup)});
+    p.start({from:options(id,active).start});
     when=performance.now();
   }
   function answer(b){
     if(answered)return;
-    const l=list.find(l=>l.id===b.dataset.answer),ok=isSolved(apply(apply(base,setup),l.alg));
+    const l=list.find(l=>l.id===b.dataset.answer),ok=solvesQuiz(l);
     answered=true;
     log('recognition',{correct:ok,ms:Math.round(performance.now()-when),mode:'recognition'});
     for(const a of host.querySelectorAll('[data-answer]')){
@@ -168,7 +174,9 @@ function studio(host,ctx){
   }
   function virtualGame(trace=[]){
     reset();
+    if(other)base.mono=active?.id==='SQ_STAR-4'&&!!lesson;
     const start=apply(base,setup);
+    if(trace.length)apply(start,trace);
     panel.innerHTML=`<section class="sk-box"><small>Свободная сборка</small><h2 data-score></h2>
       ${formula('Скрамбл',setup)}<div class="sk-row">${btn('random','Перемешать',true)}${btn('reset','Собранная')}${btn('restart','Сначала')}</div>
       <p>Осмотрите модель и верните исходный вид перед вводом формулы. Нажмите на клавишу хода, чтобы повернуть детали.</p>
@@ -179,17 +187,18 @@ function studio(host,ctx){
   function position(){
     reset();
     const solver=mode==='solver'||mode==='stages';
+    if(other)base.mono=active.id==='SQ_STAR-4'&&(!!lesson||mode==='stages');
     panel.innerHTML=`${mode==='timer'?timerBlock():''}<section class="sk-box">${mode==='stages'?exerciseSelect():''}
       <small>${solver?'Исходное положение':'Перемешивание'}</small>
       <h2>${solver?'Укажите скрамбл':'Повторите ходы на головоломке'}</h2>
       <p>Начните с собранной головоломки. ${model?esc(grip):'Белый сверху, зелёный спереди, красный справа.'}</p>
-      <textarea aria-label="Скрамбл" data-input placeholder="Введите последовательность ходов" maxlength="2700">${value(setup)}</textarea>
+      <textarea aria-label="Скрамбл" data-input placeholder="Введите последовательность ходов" maxlength="6000">${value(setup)}</textarea>
       <div class="sk-row">${btn('random','Новый скрамбл')}${btn('showMix','Показать')}${btn('copyMix','Копировать')}</div>
       ${solver?`<label class="sk-label">Способ решения<select data-method><option value="learn">Учебный · по этапам</option><option value="auto">Поиск короткого пути</option><option value="reverse">Обратить скрамбл</option></select></label>
         <div class="sk-row">${btn('solve','Найти решение',true)}${btn('toGame','На модели')}</div>`:
         `<div class="sk-row">${btn('toSolver','Разобрать решение',true)}${btn('toGame','На модели')}${mode!=='timer'?btn('toTimer','На время'):''}</div>`}
       <div role="status" data-feedback></div></section><div data-stages></div>`;
-    p.start({tokens:setup,caption:'Скрамбл'});p.jump(setup.length);
+    p.start({from:base,tokens:setup,caption:'Скрамбл'});p.jump(setup.length);
   }
   function readSetup(){
     if($('[data-input]'))setup=checked($('[data-input]').value);
@@ -203,11 +212,11 @@ function studio(host,ctx){
     result.replaceChildren();msg.textContent='Подбираю ходы…';
     const start=apply(base,setup);
     p.start({from:start});
-    const {solve}=model?await import('../mods/solve.mjs'):await import('./solve.mjs');
+    const {solve}=other?await import('../other/solve.mjs'):model?await import('../mods/solve.mjs'):await import('./solve.mjs');
     if(n!==ticket)return;
-    const plan=await solve(id,setup,{mode:$('[data-method]').value,signal:controller.signal});
+    const plan=await solve(id,setup,{mono:base.mono,mode:$('[data-method]').value,signal:controller.signal});
     if(n!==ticket)return;
-    msg.textContent=plan.total?plan.method+' · '+plan.total+' ход.':'Уже собрано';
+    msg.textContent=plan.total?plan.method+' · '+moveCount(plan.total):'Уже собрано';
     const tokens=[],sections=[];
     for(const s of plan.stages){
       if(!s.moves.length)continue;
@@ -239,12 +248,12 @@ function studio(host,ctx){
     if(action==='showMix'||action==='copyMix'){
       readSetup();if(action==='copyMix')return copy(setup.join(' '));
       stopSearch();$('[data-stages]').replaceChildren();$('[data-feedback]').textContent='';live.textContent='';
-      p.start({tokens:setup,caption:'Скрамбл'});p.play();return;
+      p.start({from:base,tokens:setup,caption:'Скрамбл'});p.play();return;
     }
     if(['toSolver','toGame','toTimer'].includes(action)){
       if(p.busy)throw Error('Дождитесь окончания хода.');
       const ts=virtual?[...setup,...p.trace]:readSetup();
-      return switchTo(({toSolver:'solver',toGame:'virtual-puzzles',toTimer:'timer'})[action],{scramble:ts.join(' ')});
+      return switchTo(({toSolver:'solver',toGame:'virtual-puzzles',toTimer:'timer'})[action],{scramble:ts.join(' '),...(other&&base.mono?{lesson:'SQ_STAR-4'}:{})});
     }
     if(action==='lesson')return goLesson(active);
     if(action==='again')return question(true);
@@ -266,7 +275,7 @@ function studio(host,ctx){
       p.start({tokens:['L↻','R↺','L↺','R↻','R↺','L↻','R↻','L↺'],jumble:true,pause:4,
         sections:[{name:'Джамблинг',start:0,end:4},{name:'Возврат',start:4,end:8}]});p.play();return;
     }
-    if(action==='setup'){p.start({tokens:setup,caption:'Подготовка'});p.play();}
+    if(action==='setup'){p.start({from:base,tokens:setup,caption:'Подготовка'});p.play();}
     if(action==='demo'||action==='transition'){
       const custom=action!=='transition'&&personal&&o.custom;
       p.start({tokens:custom||o.alg,from:o.start,pause:custom?0:active.pause,caption:custom?'Личный':'Решение'});
@@ -291,7 +300,7 @@ function studio(host,ctx){
     if(d.mode){
       if(d.mode===mode)return;
       if(p.busy&&virtual)return toast('Дождитесь окончания хода.');
-      const info={};
+      const info=other&&base.mono?{lesson:'SQ_STAR-4'}:{};
       if(['execution','stages'].includes(d.mode)&&!(quiz&&!answered))info.lesson=active.id;
       if(['solver','virtual-puzzles','timer','scramble'].includes(d.mode)&&!(quiz&&!answered)){
         const ts=virtual?[...setup,...p.trace]:setup;
@@ -308,13 +317,13 @@ function studio(host,ctx){
     if(e.target.matches('[data-lesson]')){
       active=list.find(l=>l.id===e.target.value);personal=false;
       remember(mode,params());
-      if(mode==='stages'){setup=initial(id,active);position();findSolution().catch(fail);}else showTraining();
+      if(mode==='stages'){if(other)base.mono=active.id==='SQ_STAR-4';setup=initial(id,active);position();findSolution().catch(fail);}else showTraining();
     }
   },{signal});
   host.addEventListener('input',e=>{
     if(!e.target.matches('[data-input]'))return;
     stopSearch();$('[data-stages]').replaceChildren();live.textContent='';$('[data-feedback]').textContent='';
-    try{setup=checked(e.target.value);p.start({tokens:setup,caption:'Скрамбл'});p.jump(setup.length);}
+    try{setup=checked(e.target.value);p.start({from:base,tokens:setup,caption:'Скрамбл'});p.jump(setup.length);}
     catch(err){setup=[];p.start();$('[data-feedback]').textContent=err.message;}
   },{signal});
   document.addEventListener('keydown',e=>{
@@ -324,15 +333,15 @@ function studio(host,ctx){
   if(guide)return showLesson();
   if(quiz)return question();
   if(mode==='execution')return showTraining();
-  if(mode==='stages'){setup=initial(id,active);position();findSolution().catch(fail);return;}
+  if(mode==='stages'){if(other)base.mono=active.id==='SQ_STAR-4';setup=initial(id,active);position();findSolution().catch(fail);return;}
   if(virtual&&scrambleInput===undefined&&!lesson){
     const game=prefs().games?.[id];
-    try{setup=checked(game?.setup||[]);return virtualGame(checked(game?.trace||[]));}catch{setup=[];}
+    try{setup=checked(game?.setup||[]);return virtualGame(other?parse(id,game?.trace||[]):checked(game?.trace||[]));}catch{setup=[];}
   }
   try{setup=scrambleInput!==undefined?checked(scrambleInput):lesson?initial(id,lesson):mode==='solver'?[]:scramble(id);}
   catch(e){toast(e.message);setup=[];}
   if(virtual)virtualGame();else position();
-  if(model&&mode==='solver'&&scrambleInput===profile.example(id))findSolution().catch(fail);
+  if(model&&mode==='solver'&&(scrambleInput===profile.example(id)||other&&id==='SQUARE'&&route.params?.reduced===true))findSolution().catch(fail);
 }
 
 export {studio};

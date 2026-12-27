@@ -22,8 +22,8 @@ function player(host,{id,model,signal,settings,toast,esc,copy,onChange=()=>{},on
       <label data-hold><input type="checkbox" checked> Автопауза</label></div>
     <div class="sk-movebox" hidden>
       <div class="sk-row"><button data-act="rotate" aria-pressed="false">Осмотр</button><button data-act="undo">Отменить ход</button></div>
-      <div class="sk-keys">${keys.map(t=>`<button data-key="${t}" title="${esc(describe(id,t))}">${t}</button>`).join('')}</div>
-      <p class="sk-muted">Свайп по детали делает ход. Чтобы осмотреть модель, тяните за фон или включите «Осмотр». Для обратного хода удерживайте Ctrl. ${model?(id==='GEAR'?'Одна буква даёт полуоборот внешней грани.':'Shift и буква дают полуоборот.'):'Две буквы набирайте подряд. Если первая сама задаёт ход, удерживайте Shift при её вводе.'}</p>
+      <div class="sk-keys${model?.ring?.(id)?' sk-ring-keys':''}">${keys.map(t=>`<button data-key="${t}" title="${esc(describe(id,t))}">${t}</button>`).join('')}</div>
+      <p class="sk-muted">Свайп по детали делает ход. Чтобы осмотреть модель, тяните за фон или включите «Осмотр». Для обратного хода удерживайте Ctrl. ${model?.ring?.(id)?'U и D поворачивают слои. Клавиша / делает срез.':id==='PENTACLE'?'Shift и буква вращают диск. Для слоя нажмите букву без Shift.':model?(id==='GEAR'?'Одна буква даёт полуоборот внешней грани.':'Shift и буква дают полуоборот.'):'Две буквы набирайте подряд. Если первая сама задаёт ход, удерживайте Shift при её вводе.'}</p>
     </div></div>`;
   const canvas=$('canvas'),painter=stage(canvas,{model,signal,settings,onMove:playMove,canMove:()=>free&&!manual&&!busy,toast});
   function labels(){
@@ -33,6 +33,10 @@ function player(host,{id,model,signal,settings,toast,esc,copy,onChange=()=>{},on
     $('[data-hold]').hidden=!marks.length;
   }
   function update(){
+    if(free&&model?.legal){
+      const cut=host.querySelector('[data-key="/"]');
+      if(cut){cut.disabled=busy||!model.legal(state,'/');cut.title=cut.disabled?'Разрез перекрыт углом':describe(id,'/');}
+    }
     const current=free?index-1:Math.min(index,steps.length-1);
     const group=groups.find(g=>current>=g.start&&current<g.end);
     const seq=$('.sk-seq');
@@ -47,7 +51,7 @@ function player(host,{id,model,signal,settings,toast,esc,copy,onChange=()=>{},on
     $('[data-act=next]').disabled=index>=steps.length||busy;
     $('[data-act=play]').disabled=!steps.length;
     $('[data-act=copy]').disabled=!steps.length||special;
-    $('.sk-hint').textContent=hint||(free?(isSolved(state)?'Собрано':'Проведите по детали или нажмите на ход'):steps.length?
+    $('.sk-hint').textContent=hint||(free?(model?.obstruction?.(state)?'Срез закрыт углом '+model.obstruction(state)+' слоя':isSolved(state)?'Собрано':'Проведите по детали или нажмите на ход'):steps.length?
       (index===steps.length?(isSolved(state)?'Готово · головоломка собрана':'Последний ход выполнен'):`${index+1}/${steps.length} · ${steps[index]} · ${special?'частичный поворот до совмещения разрезов':describe(id,steps[index])}`):'Вращайте модель, чтобы рассмотреть детали');
     onChange({index,total:steps.length,group,state,busy,free});
   }
@@ -65,7 +69,7 @@ function player(host,{id,model,signal,settings,toast,esc,copy,onChange=()=>{},on
   }
   function animate(token,dir,cb){
     busy=true;hint='';painter.highlight(null);update();
-    const length=(free?300:690)*(id==="GHOST"&&(isSolved(state)||isSolved(apply(state,[token])))?1.6:1)/speed,startTime=performance.now();
+    const length=(free?300:690)*(id==='PENTACLE'&&/^[URFDLB]/.test(token)?1.5:1)*(id==="GHOST"&&(isSolved(state)||isSolved(apply(state,[token])))?1.6:1)/speed,startTime=performance.now();
     function tick(time){
       const frac=Math.min(1,Math.max(0,(time-startTime)/length));
       if(frac<1){const t=frac*frac*(3-2*frac);if(special)painter.jumble((index+dir*t)/8);else painter.draw(state,token,t);frame=requestAnimationFrame(tick);return;}
@@ -85,6 +89,7 @@ function player(host,{id,model,signal,settings,toast,esc,copy,onChange=()=>{},on
   }
   function playMove(t){
     if(!free||busy||!keys.includes(t))return;
+    if(model?.legal&&!model.legal(state,t)){toast('Срез перекрыт. Сместите угол '+model.obstruction(state)+' слоя.');return;}
     if(steps.length>=500)return toast('Достигнут предел одной записи в 500 ходов.');
     steps.push(t);groups[0].end=steps.length;labels();
     animate(t,1,()=>{if(isSolved(state))onFinish(state);});
@@ -114,6 +119,7 @@ function player(host,{id,model,signal,settings,toast,esc,copy,onChange=()=>{},on
   function showKey(b,show){
     if(!free||busy)return;
     const t=show?b.dataset.key:null;
+    if(t&&model?.legal&&!model.legal(state,t))return;
     hint=t?t+' · '+describe(id,t):'';painter.highlight(t);update();
   }
   for(const b of host.querySelectorAll('[data-key]')){
@@ -127,7 +133,14 @@ function player(host,{id,model,signal,settings,toast,esc,copy,onChange=()=>{},on
       return;
     }
     const k=e.code.match(/^Key([A-Z])$/)?.[1];
+    if(model?.ring?.(id)){
+      const t=model.keyboard(id,k,e);
+      if(t){e.preventDefault();playMove(t);}return;
+    }
     if(!k)return;
+    if(id==='PENTACLE'&&keys.includes(k)){
+      e.preventDefault();playMove((e.shiftKey?k.toLowerCase():k)+(e.ctrlKey?"'":""));return;
+    }
     if(model){
       if(!keys.some(t=>t[0]===k))return;
       e.preventDefault();

@@ -40,8 +40,8 @@ function mount(host,ctx,profile){
 }
 function gallery(host,ctx,profile){
   const {ids,topics,lessons,prefs,save,model}=profile;
-  const family=model?'mods':'skewb',root=model?'MAIN_OTHER3X3':'MAIN_SKEWB';
-  const titleGroup=model?'Модификации 3×3':'Скьюбы';
+  const other=profile.family==='other',family=other?'other':model?'mods':'skewb',root=other?'MAIN_OTHER':model?'MAIN_OTHER3X3':'MAIN_SKEWB';
+  const titleGroup=other?'Другие головоломки':model?'Модификации 3×3':'Скьюбы';
   const {phase,item,route,tool,esc,icon,favorites,navigate,openItem,signal}=ctx;
   const mode=tool?.id||'guide';
   const id=tool?route.params?.sk:phase?.id;
@@ -50,14 +50,14 @@ function gallery(host,ctx,profile){
     ctx.go(toolId,{kind:family,sk,exerciseLabel:topics[sk]?.[0],...params});
   const goLesson=l=>openItem(l.id);
   const favorite=(key,title)=>`<button class="card-favorite" aria-label="Избранное · ${esc(title)}" aria-pressed="${favorites.has(key)}" data-favorite="${key}">${icon('star')}</button>`;
-  const img=(name,alt='')=>`<img class="sk-art" src="${model?'mods':'skewb'}/art/${name}.png" alt="${esc(alt)}">`;
+  const img=(name,alt='')=>`<img class="sk-art" src="${family}/art/${name}.png" alt="${esc(alt)}">`;
   const link=(target,text,cls='')=>`<button class="sk-btn ${cls}" data-sk-to="${target}">${text}</button>`;
   const back=(text)=>`<button class="back-link" data-sk-up>${icon('back')} ${esc(text)}</button>`;
   const lesson=puzzle&&lessons[puzzle].find(l=>l.id===(item?.id||route.params?.lesson));
   const all=ids.flatMap(sk=>lessons[sk]);
   const last=all.find(l=>l.id===prefs().last);
   const done=new Set(all.filter(l=>prefs().done?.includes?.(l.id)).map(l=>l.id));
-  const familySwitch=mode==='solver'?`<nav class="py-switch" aria-label="Головоломка"><button data-family="cube">Кубики</button><button data-family="pyramid">Пирамидки</button><button data-family="dodecahedron">Додекаэдры</button><button data-family="skewb" ${!model?'disabled aria-pressed="true"':''}>Скьюбы</button><button data-family="mods" ${model?'disabled aria-pressed="true"':''}>Модификации 3×3</button></nav>`:'';
+  const familySwitch=mode==='solver'?`<nav class="py-switch" aria-label="Головоломка"><button data-family="cube">Кубики</button><button data-family="pyramid">Пирамидки</button><button data-family="dodecahedron">Додекаэдры</button><button data-family="skewb" ${!model?'disabled aria-pressed="true"':''}>Скьюбы</button><button data-family="mods" ${family==="mods"?'disabled aria-pressed="true"':''}>Модификации 3×3</button><button data-family="other" ${other?'disabled aria-pressed="true"':''}>Другие головоломки</button></nav>`:'';
   host.addEventListener('click',e=>{
     const b=e.target.closest('button');
     if(!b)return;
@@ -86,17 +86,17 @@ function gallery(host,ctx,profile){
     host.innerHTML=`${familySwitch}${tool&&mode!=='solver'?back(tool.title):''}
       <header class="sk-hero">
         <div><div class="eyebrow">${guide?'Школа TwistForge':esc(tool.title)}</div><h1>${titleGroup}</h1>
-          <p>${subtitle}</p>${guide?`<div class="sk-row"><button class="sk-btn primary" data-sk-item="${last?.id||lessons[ids[0]][0].id}">${last?'Продолжить · '+esc(last.title):model?'Начать с Mirror Blocks':'Начать со скьюба'}</button>
+          <p>${subtitle}</p>${guide?`<div class="sk-row"><button class="sk-btn primary" data-sk-item="${last?.id||lessons[ids[0]][0].id}">${last?'Продолжить · '+esc(last.title):other?'Начать со Square-1':model?'Начать с Mirror Blocks':'Начать со скьюба'}</button>
           ${link('solver','Открыть решатель')}${link('virtual-puzzles','Виртуальная сборка')}</div>`:''}</div>
-        <div class="sk-emblem">${img(model?'AXIS':'SKEWB')}</div>
+        <div class="sk-emblem">${img(other?'PENTACLE':model?'AXIS':'SKEWB')}</div>
       </header>
-      <div class="sk-caption"><h2>${guide?model?'14 головоломок':'Шесть головоломок':'Выберите головоломку'}</h2>${guide?`<span>Пройдено ${done.size} из ${all.length}</span>`:''}</div>
+      <div class="sk-caption"><h2>${guide?other?'Четыре головоломки':model?'14 головоломок':'Шесть головоломок':'Выберите головоломку'}</h2>${guide?`<span>Пройдено ${done.size} из ${all.length}</span>`:''}</div>
       <div class="sk-grid">${ids.map((sk,i)=>{
         const [title,desc,kind]=topics[sk],count=lessons[sk].filter(l=>done.has(l.id)).length;
         return `<article class="sk-card"><button data-sk-open="${sk}">${img(sk)}
           <span><small>${esc(kind)}</small><strong>${title}</strong><span>${desc}</span>
           <em>${guide?`${count} / ${lessons[sk].length} · ${count?'Пройдено':'Уроки'}`:'Выбрать'} ${icon('arrow')}</em></span></button>
-          ${guide?favorite(root+'-'+i,title):''}</article>`;
+          ${guide?favorite(root+'-'+(other?i+2:i),title):''}</article>`;
       }).join('')}</div>`;
     return;
   }
@@ -105,15 +105,18 @@ function gallery(host,ctx,profile){
     let filter='Все';
     const levels=['Все',...new Set(list.map(l=>l.level).filter(Boolean))];
     const next=list.find(l=>!done.has(l.id))||list[0];
-    host.innerHTML=`${back(model?'Все модификации':'Все скьюбы')}<header class="sk-hero compact">
+    host.innerHTML=`${back(other?'Другие головоломки':model?'Все модификации':'Все скьюбы')}<header class="sk-hero compact">
       <div><div class="eyebrow">${kind}</div><h1>${title}</h1><p>${desc}</p><div class="sk-row">
         <button class="sk-btn primary" data-sk-item="${next.id}">${next===list[0]?'Первый урок':'Продолжить'}</button>
         ${link('solver','Решатель')}${link('virtual-puzzles','Собрать самому')}${link('recognition','Распознавание')}</div></div>${img(id)}</header>
       ${model?`<section class="sk-box sk-intro"><h2>Как собрать ${esc(title)}</h2>
         <ol>${profile.guides[id].map(step=>`<li>${esc(step)}</li>`).join('')}</ol>
         <button class="sk-btn" data-sk-walk>Разобрать полную сборку ${icon('arrow')}</button></section>`:''}
+      ${profile.pairing&&id==='SQUARE'?'<div data-square-two></div>':''}
       <div class="sk-caption"><h2>${model?'Упражнения по этапам':'План сборки'}</h2><span>Пройдено ${list.filter(l=>done.has(l.id)).length} из ${list.length}</span></div>
       <div class="sk-row" data-tabs></div><div class="sk-grid" data-lessons></div>`;
+    const pairing=host.querySelector('[data-square-two]');
+    if(pairing)profile.pairing(pairing,ctx,model,goPuzzle);
     function filterList(){
       if(levels.length>2)host.querySelector('[data-tabs]').innerHTML=levels.map(l=>`<button class="sk-btn" aria-pressed="${filter===l}" data-level="${esc(l)}">${esc(l)}</button>`).join('');
       host.querySelector('[data-lessons]').innerHTML=list.map((l,i)=>filter==='Все'||l.level===filter?

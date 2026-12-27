@@ -173,16 +173,20 @@ test('PATTERNS-8 creates all five independently copyable formulas with no label 
   checkControls(container, patternPage.id);
 });
 
-test('the source Square Star page exposes all three listed numeric algorithms', () => {
-  const star = records.find(item => item.id === 'SQ_STAR-4');
-  assert.ok(star);
-  const container = article(star.html);
+test('Square Star notation can be copied from ordinary text and interactive lessons', async () => {
+  const {lessons}=await import('../data/other/lessons.mjs');
+  const star=lessons.SQ_STAR[4];
+  assert.equal(star.id,'SQ_STAR-4');
+  const container=article('<b>/(-1,0)/(1,0)/</b><br><b>/(3,0)/(3,0)/(3,0)</b><br><b>/(3,3)/</b>');
   algorithms.prepare(container);
-  const found = formulas(container);
-  for (const formula of ['/(-1,0)/(1,0)/', '/(3,0)/(3,0)/(3,0)', '/(3,3)/']) {
-    assert.ok(found.includes(formula), `${star.id}: missing ${formula}`);
+  const found=formulas(container);
+  for(const formula of ['/(-1,0)/(1,0)/','/(3,0)/(3,0)/(3,0)','/(3,3)/'])assert.ok(found.includes(formula));
+  checkControls(container,star.id);
+  const {options}=await import('../data/other/course.mjs');
+  for(const id of ['SQUARE','SQ_STAR'])for(const item of lessons[id]){
+    const o=options(id,item);
+    assert.deepEqual(o.validate(o.alg.join(' ')),o.alg);
   }
-  checkControls(container, star.id);
 });
 
 test('blind entries match the 39 lessons and stay out of HTML algorithm extraction', async () => {
@@ -197,8 +201,8 @@ test('blind entries match the 39 lessons and stay out of HTML algorithm extracti
   }
 });
 
-test('catalog-wide preparation preserves all 83 article texts, images and prior copyable sequences', async t => {
-  assert.equal(records.length, 83, 'Unexpected article corpus: review source migration before changing this count');
+test('catalog-wide preparation preserves all 62 article texts, images and prior copyable sequences', async t => {
+  assert.equal(records.length, 62, 'Unexpected article corpus: review source migration before changing this count');
   const oldCandidate = text => {
     const value = text.trim();
     return value.length >= 7 && value.length <= 500 &&
@@ -249,7 +253,7 @@ test('catalog-wide preparation preserves all 83 article texts, images and prior 
   const cards = ['advanced','basics'].flatMap(file=>JSON.parse(read('pocket/'+file+'.json')));
   assert.equal(cards.length,158);
   assert.ok(cards.every(c=>c.setup && c.algorithms.length===3 && new Set(c.algorithms).size===3));
-  assert.ok(linkedSequences >= 3, 'Linked formula coverage unexpectedly shrank');
+  assert.equal(linkedSequences, 1, 'Check the remaining HTML corpus and interactive replacements');
   // 17 old 4x4 articles moved to interactive lessons. Check the migrated corpus separately.
   const four = (await import('../data/four/cases.mjs')).lessons.flatMap(l=>l.cases);
   assert.equal(four.length,36);
@@ -268,10 +272,10 @@ test('catalog-wide preparation preserves all 83 article texts, images and prior 
   assert.equal(mods.length, 14);
   assert.equal(mods.flat().length, 105);
   assert.ok(mods.flat().every(lesson => lesson.alg && lesson.setup));
-  assert.ok(priorSequences >= 83, `Legacy copy coverage unexpectedly shrank: ${priorSequences}`);
-  assert.ok(squareSequences >= 26, `Numeric notation coverage unexpectedly shrank: ${squareSequences}`);
-  assert.ok(formulaCount >= 205, `New extraction missed the labeled/plain formulas: only ${formulaCount}`);
-  assert.ok(pagesWithFormulas >= 74, `Too few article pages expose formulas: ${pagesWithFormulas}`);
+  assert.equal(priorSequences, 50, 'Check the remaining HTML corpus and interactive replacements');
+  assert.equal(squareSequences, 0, 'Check the remaining HTML corpus and interactive replacements');
+  assert.equal(formulaCount, 139, 'Check the remaining HTML corpus and interactive replacements');
+  assert.equal(pagesWithFormulas, 55, 'Check the remaining HTML corpus and interactive replacements');
   assert.equal(digest(read('catalog.json')), digest(catalogSource), 'Tests or preparation modified the source catalog');
   assert.equal(digest(read('trainer-data.json')), digest(trainerSource), 'Tests or preparation modified trainer source data');
   t.diagnostic(`${records.length} articles; ${pagesWithFormulas} pages with formulas; ${formulaCount} copy blocks; ${priorSequences} legacy, ${squareSequences} numeric and ${linkedSequences} linked sequences retained.`);
@@ -313,7 +317,9 @@ test('real article integration copies exact selected formula and supplies focus 
     assert.deepEqual(copied, [expected]);
     assert.ok(click.defaultPrevented || !copy.closest('a'), 'Copy must not navigate an enclosing video link');
     assert.equal(container.querySelectorAll('.focus-algorithm').length, 5);
-    window.RG2App.openItem('PENTACLE-0');
+    const example = window.document.querySelector('#article-body');
+    example.innerHTML = '<a href="https://example.test/lesson"><b>R U R’ U’</b></a>';
+    window.RG2Algorithms.prepare(example);
     const linked = window.document.querySelector('#article-body .copy-algorithm');
     assert.ok(linked, 'A formula from inside a video link must still have its copy action');
     const linkedClick = new window.MouseEvent('click', { bubbles: true, cancelable: true });

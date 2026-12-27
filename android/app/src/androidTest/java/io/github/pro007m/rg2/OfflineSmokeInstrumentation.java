@@ -403,7 +403,7 @@ public final class OfflineSmokeInstrumentation extends Instrumentation {
                 const pairs=c.phases.some(p=>p.id==='F2L_CASES');
                 const coll=c.phases.some(p=>p.id==='COLL_CASES');
                 const phaseCount=85+Number(pairs)+Number(coll);
-                const itemCount=852+(pairs?42:0)+(coll?40:0);
+                const itemCount=857+(pairs?42:0)+(coll?40:0);
                 if(c.phases.length!==phaseCount||a.items.size!==itemCount)throw Error('catalog counts '+c.phases.length+'/'+a.items.size);
                 const checked=[];
                 for(const asset of sample){
@@ -519,13 +519,34 @@ public final class OfflineSmokeInstrumentation extends Instrumentation {
                   if(oldMods===null)localStorage.removeItem('twistforge.training.mods.v1');
                   else localStorage.setItem('twistforge.training.mods.v1',oldMods);
                 }
+                const oldOther=localStorage.getItem('twistforge.training.other.v1');
+                try{
+                  q('#category-nav [title="Другие головоломки"]').click();
+                  const square=await wait('[data-sk-open=SQUARE]');
+                  if(document.querySelectorAll('[data-sk-open]').length!==4)throw Error('Other picker');
+                  square.click();
+                  (await wait('[data-pairing] summary')).click();
+                  await wait('[data-pair-player] canvas');
+                  for(const index of [0,1]){
+                    q('[data-pair-case="'+index+'"]').click();
+                    if(!q('[data-pair-go]').disabled)throw Error('Early Square-2 reduction');
+                    q('[data-pair-end]').click();
+                    if(q('[data-pair-go]').disabled||!q('[data-pair-count]').textContent.includes('8 из 8'))throw Error('Square-2 pairing');
+                  }
+                  q('[data-pair-go]').click();
+                  await wait('[data-jump]');
+                  if(q('[data-input]').value!=='(-5,3) / (-4,0) / (-2,6)')throw Error('Square-1 reduced position');
+                }finally{
+                  if(oldOther===null)localStorage.removeItem('twistforge.training.other.v1');
+                  else localStorage.setItem('twistforge.training.other.v1',oldOther);
+                }
                 RG2App.navigate({type:'settings'});
                 for(const theme of ['graphite','atelier','graphite']){
                   const input=document.querySelector('input[name="theme"][value="'+theme+'"]');
                   if(!input)throw Error('theme radio missing');input.checked=true;input.dispatchEvent(new Event('change',{bubbles:true}));
                   if(document.documentElement.dataset.theme!==theme||localStorage.getItem('rg2.theme')!==theme)throw Error('theme failed '+theme);
                 }
-                return {tiles:9,overview:true,timerFullscreen:true,skewbSolver:true,cloverLesson:true,modsLesson:true,modsSolver:true,route:RG2App.state.route,theme:RG2App.state.effectiveTheme,storedTheme:localStorage.getItem('rg2.theme')};
+                return {tiles:9,overview:true,timerFullscreen:true,skewbSolver:true,cloverLesson:true,modsLesson:true,modsSolver:true,otherSolver:true,squareTwo:true,route:RG2App.state.route,theme:RG2App.state.effectiveTheme,storedTheme:localStorage.getItem('rg2.theme')};
                 """, 60000));
             screenshot("03-settings-graphite-portrait");
             JSONObject persistence = evalObject("({article:window.__smokeArticle,theme:localStorage.getItem('rg2.theme')})");
@@ -1349,7 +1370,7 @@ public final class OfflineSmokeInstrumentation extends Instrumentation {
             if(d.spec.kind!=='cube'||d.spec.size!==3||d.state.length!==54||d.state[31]!==0||!d.solved)throw Error('initial cube/frame invalid');
             if(!gl||gl.isContextLost()||d.visual.contextLost||!d.visual.opaqueCaps||d.visual.caps!==54||rect.width<100||rect.height<100)throw Error('virtual WebGL2 cube unavailable');
             if(d.visual.state.some((v,i)=>v!==d.state[i]))throw Error('virtual renderer disagrees with logical state');
-            if(Array.from(h.querySelectorAll('[data-setting="kind"] option'),o=>o.value).join(',')!=='cube,pyramid,dodecahedron,skewb,mods')throw Error('virtual puzzle families missing');
+            if(Array.from(h.querySelectorAll('[data-setting="kind"] option'),o=>o.value).join(',')!=='cube,pyramid,dodecahedron,skewb,mods,other')throw Error('virtual puzzle families missing');
             return {spec:d.spec,whiteDown:true,webgl2:true,opaqueCaps:d.visual.opaqueCaps,quality:d.visual.quality,canvas:{width:canvas.width,height:canvas.height}};
             """, 10000));
         screenshot("07-virtual-cube-portrait");
