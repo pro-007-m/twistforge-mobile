@@ -78,7 +78,7 @@
     ['rg2.cfop.scramble.v1',{label:'скрамбл решателя',check:scramble}]
   ]);
   function backupKey(k){
-    return typeof k==='string'&&/^(?:rg2|twistforge\.(?:training|first|oll|py|pyramid|four|five|nxn))\.[A-Za-z0-9][A-Za-z0-9._-]{0,119}$/.test(k);
+    return k==='twistforge.patterns.v1'||typeof k==='string'&&/^(?:rg2|twistforge\.(?:training|first|oll|py|pyramid|four|five|nxn))\.[A-Za-z0-9][A-Za-z0-9._-]{0,119}$/.test(k);
   }
   function validateEntries(entries){
     if(!Array.isArray(entries)||entries.length>2500||entries.filter(e=>!Array.isArray(e)||!/(?:^twistforge\.|^rg2\.(?:pocket|coll|oll|f2l|pll|cross|roux)\.)/.test(e[0])).length>MAX_ENTRIES)fail('содержимое копии');
@@ -89,6 +89,13 @@
       if(!backupKey(key)||key.split('.').some(part=>!part||forbidden.has(part))||seen.has(key))fail('ключи RG2');
       if(typeof raw!=='string'||raw.length>MAX_VALUE_CHARS||(total+=key.length+raw.length)>MAX_TOTAL_CHARS)fail('размер копии');
       seen.add(key);
+      if(key==='twistforge.patterns.v1'){
+        const v=json(raw,'узоры');
+        if(!Array.isArray(v)||!v.every(x=>isObject(x)&&text(x.id,64,false)&&/^own-[\w-]+$/.test(x.id)&&
+          text(x.title,60,false)&&Number.isInteger(x.n)&&x.n>=2&&x.n<=50&&
+          typeof x.formula==='string'&&/^[0-9RLUDFBrludfbMESxyzw' -]+$/.test(x.formula)))fail('узоры');
+        continue;
+      }
       if(key==='twistforge.first.v1'){
         const v=json(raw,'первая сборка 3×3');
         const known=k=>/^(?:MAIN3X3-0|BEGIN-(?:[0-9]|1[01])|ROZOV-[0-9]|ACCEL-(?:[0-9]|1[0-9]|20))$/.test(k);

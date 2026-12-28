@@ -8,7 +8,7 @@
   const icon = (name, cls = '') => `<svg class="${esc(cls)}" aria-hidden="true"><use href="#i-${esc(name)}"/></svg>`;
   const read = (key, fallback) => { try { const value=localStorage.getItem(key); return value === null ? fallback : JSON.parse(value); } catch { return fallback; } };
   const write = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch {} };
-  const APP_VERSION='1.22.0';
+  const APP_VERSION='1.23.0';
   const UPDATE_RELEASE_URL='https://github.com/pro-007-m/twistforge-mobile/releases/latest';
   const updateState={status:'idle',currentVersion:APP_VERSION};
   function refreshUpdateControls(){const label=$('#app-version');if(label)label.textContent='TwistForge · Android '+APP_VERSION;}
@@ -423,6 +423,15 @@
         return module.mount(host,{phase,item,phases,size:n,signal,trainerData,icon,esc,toast,copy:copyText,openItem,navigate,favorites,source:route.source,scramble:route.scramble});
     }).catch(error=>{if(!signal.aborted)host.textContent=`Не удалось открыть курс ${size}. `+error.message;});
   }
+  function renderPatterns(phase,item){
+    const host=document.createElement('section'),controller=new AbortController();
+    const {signal}=controller;
+    toolDisposer=()=>controller.abort();
+    $('#content').replaceChildren(host);
+    import('./patterns/studio.mjs').then(mod=>{
+      if(!signal.aborted)mod.mount(host,{phase,item,route,signal,icon,esc,toast,favorites,navigate,copy:copyText});
+    }).catch(error=>{if(!signal.aborted)host.textContent='Не удалось открыть узоры. '+error.message;});
+  }
   function renderFirst(phase,item){
     const host=document.createElement('section'),controller=new AbortController();
     const {signal}=controller;
@@ -485,6 +494,7 @@
   function renderPhase() {
     const phase=phases.get(route.id);if(!phase){renderMissing();return;}
     const title=phaseName(phase);setBreadcrumbs(phaseTrail(phase.id));
+    if(phase.patterns)return renderPatterns(phase);
     if(phase.first)return renderFirst(phase);
     if(phase.other||phase.mods||phase.skewb)return renderSkewb(phase);
     if(phase.dodeca)return renderDodeca(phase);
@@ -542,7 +552,7 @@
     const image=phase.id;
     const sub=main3?'Выберите способ сборки.':rootPhase?'Выберите головоломку или методику сборки.':'';
     const titleToShow=main3?'Кубик 3×3':/^MAIN_?2X2$/i.test(phase.id)?'Кубик 2×2':title;
-    $('#content').innerHTML=hero(titleToShow,sub,image,rootPhase?'Алгоритмы сборки для куба':'Обучалка')+`<div class="section-heading"><h2>${rootPhase?'Выберите раздел':'В этом разделе'}</h2><span>${String(phase.items.length).padStart(2,'0')} / ${phase.items.length===1?'МАТЕРИАЛ':'МАТЕРИАЛЫ'}</span></div><div class="menu-grid">${phase.items.map((item,index)=>card(item,index,{description:main3 && item.id==='MAIN3X3-3'?'Cross → F2L → OLL → PLL':main3&&item.id==='FIRST3-menu'?item.summary:main3&&item.first?'Хват, детали и первый ход':null})).join('')}</div>`+(phase.items.length?collectionFooter():emptyState('Раздел пока пуст','Выберите другой раздел в меню.'));
+    $('#content').innerHTML=hero(titleToShow,sub,image,rootPhase?'Алгоритмы сборки для куба':'Обучалка')+`<div class="section-heading"><h2>${rootPhase?'Выберите раздел':'В этом разделе'}</h2><span>${String(phase.items.length).padStart(2,'0')} / ${phase.items.length===1?'МАТЕРИАЛ':'МАТЕРИАЛЫ'}</span></div><div class="menu-grid">${phase.items.map((item,index)=>card(item,index,{description:main3 && item.id==='MAIN3X3-3'?'Cross → F2L → OLL → PLL':main3&&['FIRST3-menu','MAIN3X3-5'].includes(item.id)?item.summary:main3&&item.first?'Хват, детали и первый ход':null})).join('')}</div>`+(phase.items.length?collectionFooter():emptyState('Раздел пока пуст','Выберите другой раздел в меню.'));
   }
   function emptyState(title,message,action='') {return `<div class="empty-state">${icon('book')}<h2>${esc(title)}</h2><p>${esc(message)}</p>${action}</div>`;}
   function renderMissing() {
@@ -663,7 +673,8 @@
   }
   function renderArticle() {
     const item=items.get(route.id);if(!item){renderMissing();return;}
-    const trail=isAboutItem(item)?[{title:'Настройки',route:{type:'settings'}}]:phaseTrail(item.phaseId);setBreadcrumbs([...trail,{title:item.title}]);
+    const trail=isAboutItem(item)?[{title:'Настройки',route:{type:'settings'}}]:phaseTrail(item.phaseId);setBreadcrumbs([...trail,{title:item.editor&&route.params?.own?'Мой узор':item.title}]);
+    if(item.pattern)return renderPatterns(phases.get(item.phaseId),item);
     if(item.first)return renderFirst(phases.get(item.target_phase||item.phaseId),item.target_phase?undefined:item);
     if(item.other||item.mods||item.skewb)return renderSkewb(phases.get(item.target_phase||item.phaseId),item.target_phase?undefined:item);
     if(item.dodeca)return renderDodeca(phases.get(item.target_phase||item.phaseId),item.target_phase?undefined:item);
@@ -840,7 +851,7 @@
       const initialSpec=route.kind||route.size?{kind:route.kind||'cube',size:Number(route.size)||3}:route.source==='cfop'?{kind:'cube',size:3}:null;
       const first=['flower','layer'].includes(route.source)&&initialSpec?.size===3;
       const initialState=first&&/^[0-5]{54}$/.test(route.paint)?route.paint.split('').map(Number):route.source==='cfop'?read('rg2.cfop.input',null):null;
-      import('./puzzles/tool.mjs').then(module=>{if(!cancelled&&host.isConnected)dispose=module.mount(host,{initialSpec,initialState,onOther:()=>goTraining('virtual-puzzles',{kind:'other'}),onMods:()=>goTraining('virtual-puzzles',{kind:'mods'}),onSkewb:()=>goTraining('virtual-puzzles',{kind:'skewb'}),lesson:first?{first:route.source}:route.source==='training'?{setup:route.scramble,training:true,crossColor:route.params?.crossColor??3}:route.source==='dodeca'&&initialSpec?.kind==='dodecahedron'?{setup:route.scramble,paint:route.paint}:route.source==='pyramid'&&initialSpec?.kind==='pyramid'?{setup:route.scramble,paint:route.paint}:route.source==='nxn'&&initialSpec?.size>=6&&initialSpec.size<=50?{setup:route.scramble,paint:route.paint,method:'reduction'}:((route.source==='four'&&initialSpec?.size===4)||(route.source==='five'&&initialSpec?.size===5))?{setup:route.scramble,method:'reduction'}:route.source?.startsWith('pocket-')&&initialSpec?.size===2?{setup:route.scramble,method:route.source.slice(7)}:null,onOpenSolver:(spec,state,method)=>spec?.kind==='dodecahedron'?navigate({type:'tool',id:'solver',kind:'dodecahedron',size:spec.size,paint:Array.from(state,x=>x.toString(16)).join('')}):spec?.kind==='pyramid'?navigate({type:'tool',id:'solver',kind:'pyramid',size:spec.size,paint:state.join('')}):navigate({type:'tool',id:'cfop-solver',source:method})});}).catch(error=>{if(!cancelled)host.textContent='Не удалось открыть головоломку: '+error.message;});
+      import('./puzzles/tool.mjs').then(module=>{if(!cancelled&&host.isConnected)dispose=module.mount(host,{initialSpec,initialState,onOther:()=>goTraining('virtual-puzzles',{kind:'other'}),onMods:()=>goTraining('virtual-puzzles',{kind:'mods'}),onSkewb:()=>goTraining('virtual-puzzles',{kind:'skewb'}),lesson:first?{first:route.source}:['patterns','training'].includes(route.source)?{setup:route.scramble,training:true,crossColor:route.params?.crossColor??3}:route.source==='dodeca'&&initialSpec?.kind==='dodecahedron'?{setup:route.scramble,paint:route.paint}:route.source==='pyramid'&&initialSpec?.kind==='pyramid'?{setup:route.scramble,paint:route.paint}:route.source==='nxn'&&initialSpec?.size>=6&&initialSpec.size<=50?{setup:route.scramble,paint:route.paint,method:'reduction'}:((route.source==='four'&&initialSpec?.size===4)||(route.source==='five'&&initialSpec?.size===5))?{setup:route.scramble,method:'reduction'}:route.source?.startsWith('pocket-')&&initialSpec?.size===2?{setup:route.scramble,method:route.source.slice(7)}:null,onOpenSolver:(spec,state,method)=>spec?.kind==='dodecahedron'?navigate({type:'tool',id:'solver',kind:'dodecahedron',size:spec.size,paint:Array.from(state,x=>x.toString(16)).join('')}):spec?.kind==='pyramid'?navigate({type:'tool',id:'solver',kind:'pyramid',size:spec.size,paint:state.join('')}):navigate({type:'tool',id:'cfop-solver',source:method})});}).catch(error=>{if(!cancelled)host.textContent='Не удалось открыть головоломку: '+error.message;});
       return;
     }
     if(tool.id==='solver'&&route.kind==='dodecahedron')return renderDodeca(null,null,true);

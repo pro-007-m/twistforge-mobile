@@ -403,7 +403,7 @@ public final class OfflineSmokeInstrumentation extends Instrumentation {
                 const pairs=c.phases.some(p=>p.id==='F2L_CASES');
                 const coll=c.phases.some(p=>p.id==='COLL_CASES');
                 const phaseCount=86+Number(pairs)+Number(coll);
-                const itemCount=859+(pairs?42:0)+(coll?40:0);
+                const itemCount=912+(pairs?42:0)+(coll?40:0);
                 if(c.phases.length!==phaseCount||a.items.size!==itemCount)throw Error('catalog counts '+c.phases.length+'/'+a.items.size);
                 const checked=[];
                 for(const asset of sample){
@@ -415,7 +415,7 @@ public final class OfflineSmokeInstrumentation extends Instrumentation {
                 }
                 const modules=[];
                 for(const path of ['trainer-data.json','solver/core.mjs','solver/tool.mjs','solver/worker.mjs','solver/vendor/three.module.js',
-                    'first/engine.mjs','first/course.mjs','first/lessons.mjs','first/player.mjs','pocket/advanced.json','pocket/player.mjs','pocket/blind.mjs']){
+                    'patterns/studio.mjs','patterns/view.mjs','patterns/player.mjs','patterns/editor.mjs','patterns/engine.mjs','patterns/short.mjs','patterns/worker.mjs','first/engine.mjs','first/course.mjs','first/lessons.mjs','first/player.mjs','pocket/advanced.json','pocket/player.mjs','pocket/blind.mjs']){
                   const r=await fetch(path);if(!r.ok)throw Error(path+' HTTP '+r.status);
                   const type=r.headers.get('content-type')||'',text=await r.text();
                   if(!text.length||(/\\.(mjs|js)$/.test(path)&&!/(javascript|ecmascript)/i.test(type)))throw Error('module MIME '+path+': '+type);
@@ -438,18 +438,50 @@ public final class OfflineSmokeInstrumentation extends Instrumentation {
             homeDetails.put("training2x2", verifyPocketMenu());
             record("home-route", homeDetails);
             record("article-favorite", runJs("""
-                const item=[...RG2App.items.values()].find(i=>i.phaseId==='PATTERNS'&&i.kind==='article'&&i.html?.includes('<img'));
-                if(!item)throw Error('article with diagram missing');window.__smokeArticle=item.id;
-                RG2App.openItem(item.id);
-                const body=document.querySelector('#article-body'),button=document.querySelector('.article-actions [data-favorite]');
-                if(!body?.textContent.trim()||!button)throw Error('article not rendered');
+                const item=RG2App.items.get('PATTERNS-1');
+                if(!item?.patternFaces)throw Error('pattern missing');window.__smokeArticle=item.id;
+                document.querySelector('#category-nav [data-route*="MAIN3X3"]').click();
+                document.querySelector('[data-open-item="MAIN3X3-5"]').click();
+                for(let i=0;i<80&&!document.querySelector('.pt-tile');i++)await new Promise(r=>setTimeout(r,50));
+                const gallery=document.querySelectorAll('.pt-tile').length;
+                if(gallery!==69)throw Error('wrong pattern count '+gallery);
+                document.querySelector('[data-pattern="PATTERNS-1"]').click();
+                for(let i=0;i<80&&!document.querySelector('.pt-player [data-favorite]');i++)await new Promise(r=>setTimeout(r,50));
+                const button=document.querySelector('.pt-player [data-favorite]');
+                if(!button)throw Error('pattern not rendered');
                 if(button.getAttribute('aria-pressed')!=='true')button.click();
-                const images=[...body.querySelectorAll('img')];await Promise.all(images.slice(0,3).map(img=>new Promise((ok,bad)=>{if(img.complete)return img.naturalWidth?ok():bad(Error('diagram failed'));img.onload=ok;img.onerror=()=>bad(Error('diagram failed'))})));
-                if(!images.length)throw Error('article without diagram');
+                const images=document.querySelectorAll('.pt-player .pt-net canvas');
+                if(images.length!==6)throw Error('incomplete diagram');
                 if(!RG2App.state.favorites.includes(item.id))throw Error('favorite click not persisted');
-                return {id:item.id,title:item.title,images:images.length,favorites:RG2App.state.favorites.length};
-                """, 6000));
+                return {id:item.id,title:item.title,images:images.length,gallery,favorites:RG2App.state.favorites.length};
+                """, 15000));
             screenshot("02-article-portrait");
+            runJs("""
+                const wait=async s=>{for(let i=0;i<100;i++){const node=document.querySelector(s);if(node)return node;await new Promise(r=>setTimeout(r,50));}throw Error(s)};
+                const tap=async s=>(await wait(s)).click();
+                await tap('[data-undo]');
+                await tap('[data-end]');
+                if(!document.querySelector('[data-progress]').textContent.includes('Куб собран'))throw Error('reverse playback');
+                await tap('[data-edit]');
+                await tap('[data-clear]');
+                const draw=(face,row,col,ink)=>{
+                    document.querySelector('[data-ink="'+ink+'"]').click();
+                    const canvas=document.querySelector('.pt-net figure[data-side="'+face+'"] canvas'),r=canvas.getBoundingClientRect();
+                    canvas.dispatchEvent(new MouseEvent('click',{bubbles:true,clientX:r.left+r.width*(col+.5)/3,clientY:r.top+r.height*(row+.5)/3}));
+                };
+                for(let i=0;i<3;i++){draw(0,i,2,2);draw(2,i,2,3);draw(3,i,2,5);draw(5,i,0,0);}
+                await tap('[data-generate]');
+                await wait('[data-generate]:not([aria-busy])');
+                if(document.querySelector('.pt-editor textarea').value!=='R'||document.querySelector('[data-save]').disabled)throw Error('painted R failed');
+                return {constructed:true};
+                """, 20000);
+            screenshot("02-pattern-editor");
+            runJs("""
+                RG2App.navigate({type:'phase',id:'PATTERNS'});
+                for(let i=0;i<80&&!document.querySelector('.pt-tile');i++)await new Promise(r=>setTimeout(r,50));
+                document.querySelector('[data-pattern="PATTERNS-1"]').click();
+                return {restored:true};
+                """, 7000);
             record("native-back-route", runJs("""
                 document.querySelector('#sidebar')?.classList.remove('expanded');
                 const handled=RG2Mobile.back();
@@ -989,7 +1021,7 @@ public final class OfflineSmokeInstrumentation extends Instrumentation {
             };
 
             await openRoute('#category-nav','phase','MAIN3X3');
-            const home=['MAIN3X3-0','FIRST3-menu','MAIN3X3-3','MAIN3X3-4'],menu=cards(home);
+            const home=['MAIN3X3-0','FIRST3-menu','MAIN3X3-3','MAIN3X3-4','MAIN3X3-5'],menu=cards(home);
             check(/CFOP/i.test(menu[2].innerText)&&/Blind|вслепую|блайнд/i.test(menu[3].innerText),'3x3 titles');
             clean('MAIN3X3');
             click(menu[3]);phase('BLIND');

@@ -2664,219 +2664,1083 @@
   {
    "id": "PATTERNS",
    "title": "Узоры на кубике",
+   "patterns": true,
    "items": [
     {
-     "id": "PATTERNS-0",
      "index": 0,
-     "title": "1. Точки",
-     "icon": "assets/images/main3x3/patterns/pattern_1.png",
+     "id": "PATTERNS-0",
      "kind": "article",
-     "source_title_offset": 385814,
-     "source_offset": 2741007,
-     "source_html_sha256": "6b4f65653c5e7753ecf6bb2867cbaa7651c1611fa6aff90bcbecb9f9812e641d",
-     "videoId": "l6V7517N_lQ",
-     "html": "    <p>Еще больше узоров вы можете найти на сайте <a href=https://speedcubing.ru/tutorial/3x3x3/patterns>speedcubing.ru</a>.</p>\n\n    <p><a href=\"rg2://ytplay?time=1:01&link=l6V7517N_lQ\">Первый узор</a> - точки разного цвета на\n    каждой грани. Один из самых простых алгоритмов. Крутим сначала одну, потом другую среднюю грань\n    (без разницы какую), а потом возвращаем их обратно. Если получилась красная точка на белой грани,\n    то она напоминает \"вишенку\" на торте.</p>\n\n    <p style=\"text-align:center\"><img src=\"assets/images/main3x3/patterns/pattern_1.png\"></p>\n    <p><b><a href=\"rg2://ytplay?time=1:16&link=l6V7517N_lQ&alg=S'_M'_S_M\">Алгоритм:</a> S' M' S M</b></p>\n\n    <p>Ну а если вращать противоположные грани в разные стороны а не в одну относительно средней,\n        то можно получить такой вот \"Ход конем\".</p>\n    <p style=\"text-align:center\"><img src=\"assets/images/main3x3/patterns/pattern_1_1.png\"></p>\n    <p><b><a href=\"rg2://ytplay?time=1:16&link=l6V7517N_lQ&alg=(R_L)_(U_D)_(F'_B')_(R'_L')\">Алгоритм:</a> (R L) (U D) (F' B') (R' L')</b></p>\n\n    <p>P.S. На базе этих двух узоров можно придумать много других, но пожалуйста, не надо мне их\n        присылать, добавить в программу все варианты просто невозможно.</p>\n\n    <p>Если взять кубик синей стороной на себя, а желтой вверх и выполнить <b>R' L2 U M B2 M'</b>,\n    то можно получить значек Google на передней грани.</p>\n\n    <p style=\"text-align:center\"><img src=\"assets/images/main3x3/patterns/pattern_1_2.png\"></p>\n    "
+     "pattern": true,
+     "title": "Шесть точек",
+     "group": "Точки",
+     "patternFaces": "000010000111121111222202222333343333444454444555535555",
+     "variants": [
+      "S' M' S M",
+      "x E M' E' M x'"
+     ],
+     "summary": "Точки · 4 хода. Цвета центров после сборки — красный сверху, белый спереди.",
+     "module": "TwistForge"
     },
     {
-     "id": "PATTERNS-1",
      "index": 1,
-     "title": "2. Шахматы",
-     "icon": "assets/images/main3x3/patterns/pattern_2.png",
+     "id": "PATTERNS-1",
      "kind": "article",
-     "source_title_offset": 1110391,
-     "source_offset": 1262097,
-     "source_html_sha256": "f581d30d7f3c76575edc3bb0e9f13b6a83ab1c0359b3ec83871b498ac6dddd15",
-     "videoId": "l6V7517N_lQ",
-     "html": "    <p><a href=\"rg2://ytplay?time=1:30&link=l6V7517N_lQ\">Второй узор,</a> пожалуй еще проще первого,\n    если выполнять, через вращение средних слоев. А смотрится, пожалуй, даже эффектнее предыдущего.\n    Просто вращаем каждый средний слой по два раза или вращаем каждую грань по два раза, но в этом\n    случае вращать надо парами (правую с левой, верхню с нижней, заднюю с передней).</p>\n    <p style=\"text-align:center\"><img src=\"assets/images/main3x3/patterns/pattern_2.png\"></p>\n    <p><b><a href=\"rg2://ytplay?time=1:41&link=l6V7517N_lQ&alg=R2_L2_U2_D2_F2_B2\">Алгоритм:</a> R2 L2 U2 D2 F2 B2</b> или <b>M2 S2 E2</b></p>\n\n    <p>Но шахматы могут быть не только такими простыми, но и немного сложнее. В этом узоре цвета на\n    одной грани уже будут не противоположные, а смежные. Получим\n    <a href=\"rg2://ytplay?time=1:53&link=l6V7517N_lQ\">\"Шахматы 3-го пордяка\".</a></p>\n    <p style=\"text-align:center\"><img src=\"assets/images/main3x3/patterns/pattern_2_1.png\"></p>\n\n    <p><b><a href=\"rg2://ytplay?time=2:10&link=l6V7517N_lQ&alg=(U2_M2_U_M2_U2_S2_D'_S2)_z_(U2_M2_U_M2_U2_S2_D'_S2)_(M'_S'_M_S)\">Алгоритм:</a> (U2 M2 U M2 U2 S2 D' S2) z (U2 M2 U M2 U2 S2 D' S2) (M' S' M S)</b></p>\n\n    <p>А если к этому алгоритму еще добавить и простые шахматы, то получим\n    <a href=\"rg2://ytplay?time=3:03&link=l6V7517N_lQ\">\"Шахматы 6-го порядка.\"</a></p>\n    <p style=\"text-align:center\"><img src=\"assets/images/main3x3/patterns/pattern_2_2.png\"></p>\n    <p><b><a href=\"rg2://ytplay?time=3:06&link=l6V7517N_lQ&alg=(U2_M2_U_M2_U2_S2_D'_S2)_z_(U2_M2_U_M2_U2_S2_D'_S2)_(M'_S'_M_S)_(M2_E2_S2)\">Алгоритм:</a> (U2 M2 U M2 U2 S2 D' S2) z (U2 M2 U M2 U2 S2 D' S2) (M' S' M S) (M2 E2 S2)</b></p>\n    "
+     "pattern": true,
+     "title": "Шахматная доска",
+     "group": "Шахматы",
+     "patternFaces": "030303030141414141252525252303030303414141414525252525",
+     "variants": [
+      "M2 S2 E2",
+      "R2 L2 U2 D2 F2 B2",
+      "M E S M E S"
+     ],
+     "summary": "Шахматы · 3 хода. Цвета центров после сборки — белый сверху, зелёный спереди.",
+     "module": "TwistForge"
     },
     {
-     "id": "PATTERNS-2",
      "index": 2,
-     "title": "3. Кубики",
-     "icon": "assets/images/main3x3/patterns/pattern_3.png",
+     "id": "PATTERNS-2",
      "kind": "article",
-     "source_title_offset": 1025876,
-     "source_offset": 1864686,
-     "source_html_sha256": "cad4f58f0b05fae38e6d3ef75b0f2af423638b7f875c113db20749b5a2785d75",
-     "videoId": "l6V7517N_lQ",
-     "html": "    <p>Непростой, но очень эффектный узор. Создается впечатление, что внутри кубика 3х3 есть\n    <a href=\"rg2://ytplay?time=3:23&link=l6V7517N_lQ\">еще один кубик 2x2.</a></p>\n    <p style=\"text-align:center\"><img src=\"assets/images/main3x3/patterns/pattern_3.png\"></p>\n    <p><b><a href=\"rg2://ytplay?time=3:40&link=l6V7517N_lQ&alg=U2_F2_R2_U'_L2_D_B_R'_B_R'_B_R'_D'_L2_U'\">Алгоритм:</a> U2 F2 R2 U' L2 D B R' B R' B R' D' L2 U'</b></p>\n\n    <p>А если не крутить крышу в самом начале, то получится вот такой \"Разноцветный куб в кубе\", к\n    сожалению узор не симметричный и такой кубик только на обратной стороне. Никита, спасибо за идею.</p>\n    <p style=\"text-align:center\"><img src=\"assets/images/main3x3/patterns/pattern_3_5.png\"></p>\n\n    <p>Алгоритм: F2 R2 U' L2 D B R' B R' B R' D' L2 U' (y2 x)</p>\n\n    <p>А можно сделать и кубик 1х1, другое название этого узора - \"Мезон\"</p>\n    <p style=\"text-align:center\"><img src=\"assets/images/main3x3/patterns/pattern_3_1.png\"></p>\n    <p><b><a href=\"rg2://ytplay?time=4:27&link=l6V7517N_lQ&alg=(U'_B2_U_L'_F2_L)_(U'_B2_U_L'_F2_L)\">Алгоритм:</a> (U' B2 U L' F2 L) (U' B2 U L' F2 L)</b></p>\n\n    <p>А если их объединить, то получится <a href=\"rg2://ytplay?time=4:24&link=l6V7517N_lQ\">\"Кубик в кубе в кубе\"</a></p>\n    <p style=\"text-align:center\"><img src=\"assets/images/main3x3/patterns/pattern_3_2.png\"></p>\n\n    <p>Или можно сделать этот узор в один алгоритм:</p>\n    <p><b><a href=\"rg2://ytplay?time=5:00&link=l6V7517N_lQ&alg=U'_L2_F2_D'_L'_D_U2_R_U'_R'_U2_R2_U_F'_L'_U_R'\">Алгоритм:</a> U' L2 F2 D' L' D U2 R U' R' U2 R2 U F' L' U R'</b></p>\n\n    <p>А если сделать \"Мезон\" еще раз, то получатся \"Кольца\". Ну или можно их сделать в один алгоритм.</p>\n    <p style=\"text-align:center\"><img src=\"assets/images/main3x3/patterns/pattern_3_3.png\"></p>\n\n    <p><b><a href=\"rg2://ytplay?time=5:31&link=l6V7517N_lQ&alg=(U'_B2_U_L'_F2_L)(U'_B2_U_L'_F2_L)\">Алгоритм:</a> (U' B2 U L' F2 L)(U' B2 U L' F2 L)</b></p>\n\n    <p>Ну а если еще переставить ребра, то можно получить и вот такой узор. Спасибо Хахулину Даниилу за идею.</p>\n    <p style=\"text-align:center\"><img src=\"assets/images/main3x3/patterns/pattern_3_4.png\"></p>\n\n    <p><b><a href=\"rg2://ytplay?time=5:31&link=l6V7517N_lQ&alg=B_D_F'_B'_D_L2'_U_L_U'_B_D'_R_B_R_D'_R_L'_F_U2_D\">Алгоритм:</a> B D F' B' D L2' U L U' B D' R B R D' R L' F U2 D</b></p>\n\n    <p>Вот еще узор похожий на кубик в кубе - \"Буквы Р\". Спасибо Мише Flex.</p>\n    <p style=\"text-align:center\"><img src=\"assets/images/main3x3/patterns/pattern_3_7.png\"></p>\n\n    <p><b>Алгоритм: F R' U L F' L' F U' R U L' U' L F'</b></p>\n\n    <p>И не могу сюда не добавить узор от Виктора Фроста, который можно назвать \"Кубоид в кубе\". Ну\n    а как он выглядит с другой стороны, предлагаю вам узнать самим.</p>\n    <p style=\"text-align:center\"><img src=\"assets/images/main3x3/patterns/pattern_3_6.png\"></p>\n\n    <p><b>Алгоритм: L2 B2 D' B2 D L2 U R2 D R2 B U R' F2 R U' B' U'</b></p>\n    "
+     "pattern": true,
+     "title": "Куб в кубе",
+     "group": "Кубики",
+     "patternFaces": "111100100112112222022022000444334334555445445333355355",
+     "variants": [
+      "F2 R2 U2 F' D2 B L U' L U' L U' B' D2 F'",
+      "U2 F2 R2 U' L2 D B R' B R' B R' D' L2 U'"
+     ],
+     "summary": "Кубики · 15 ходов. Цвета центров после сборки — белый сверху, зелёный спереди.",
+     "module": "TwistForge"
     },
     {
-     "id": "PATTERNS-3",
      "index": 3,
-     "title": "4. Змеи",
-     "icon": "assets/images/main3x3/patterns/pattern_4.png",
+     "id": "PATTERNS-3",
      "kind": "article",
-     "source_title_offset": 725625,
-     "source_offset": 726357,
-     "source_html_sha256": "df55fd52077e46c05bdfa168be22eeb0d870781269258c9a8465b7b259175158",
-     "videoId": "l6V7517N_lQ",
-     "html": "    <p>Еще один очень красивый узор. <a href=\"rg2://ytplay?time=5:57&link=l6V7517N_lQ\">Змейка</a> через весь кубик.</p>\n    <p style=\"text-align:center\"><img src=\"assets/images/main3x3/patterns/pattern_4.png\"></p>\n    <p><b><a href=\"rg2://ytplay?time=6:27&link=l6V7517N_lQ&alg=U_B2_L_D_B'_F_L'_D__U'_L'_R_F'_D2_R'\">Алгоритм:</a> U B2 L D B' F L' D  U' L' R F' D2 R'</b></p>\n\n    <p>Или другой вариант Змейки:</p>\n    <p style=\"text-align:center\"><img src=\"assets/images/main3x3/patterns/pattern_4_1.png\"></p>\n    <p><b><a href=\"rg2://ytplay?time=7:02&link=l6V7517N_lQ&alg=(R_F_B'_D')_F2_(D_B_F'_R')_F2_(U_R2_U')_(D_F2_D')\">Алгоритм:</a> (R F B' D') F2 (D B F' R') F2 (U R2 U') (D F2 D')</b></p>\n\n    <p>А если сделать вот так, то такая змейка не будет замыкаться</p>\n    <p style=\"text-align:center\"><img src=\"assets/images/main3x3/patterns/pattern_4_5.png\"></p>\n    <p><b>Алгоритм: D' U2 L D F U' L' R F R' F' U' F'</b></p>\n\n    <p>Узор, который тоже можно отнести к змейкам, ведь он идет через весь кубик.</p>\n    <p style=\"text-align:center\"><img src=\"assets/images/main3x3/patterns/pattern_4_2.png\"></p>\n\n    <p><b>Алгоритм: D L' U R' B' R B U2 D B D' B' L U D'</b></p>\n\n    <p>Еще одна змея от Ненастина Савелия, которую я бы назвал \"УглоЗмейка\"</p>\n\n    <p style=\"text-align:center\"><img src=\"assets/images/main3x3/patterns/pattern_4_3.png\"></p>\n\n    <p><b>Алгоритм: L2 D B2 U R2 B2 D L' B2 F' D' U R' D2 R' B2 F' U' F'</b></p>\n\n    <p>Ну и можно сделать вот такой простой алгоритм, который мне прислал Сальников Роман, и получить \"Змейку на минималках\".</p>\n\n    <p style=\"text-align:center\"><img src=\"assets/images/main3x3/patterns/pattern_4_4.png\"></p>\n\n    <p><b>Алгоритм: L2 U2 F2 D F2 R2 D2 F2 R2 U F2 L2 U2 R2 U'</b></p>\n\n    "
+     "pattern": true,
+     "title": "Змея",
+     "group": "Змеи",
+     "patternFaces": "202002222000011010111221121535533555343344333454554444",
+     "variants": [
+      "U B2 L D B' F L' D U' L' R F' D2 R'",
+      "y' U L2 F D L' R F' D U' F' B R' D2 B' y"
+     ],
+     "summary": "Змеи · 14 ходов. Цвета центров после сборки — белый сверху, зелёный спереди.",
+     "module": "TwistForge"
     },
     {
-     "id": "PATTERNS-4",
      "index": 4,
-     "title": "5. Кресты",
-     "icon": "assets/images/main3x3/patterns/pattern_5.png",
+     "id": "PATTERNS-4",
      "kind": "article",
-     "source_title_offset": 533435,
-     "source_offset": 1778949,
-     "source_html_sha256": "8c695cf456366ec992b992d28a42a795b4fc197b3defbc32297c0723a2436549",
-     "videoId": "l6V7517N_lQ",
-     "html": "    <p><a href=\"rg2://ytplay?time=7:34&link=l6V7517N_lQ\">Крест</a> на каждой стороне кубика.</p>\n    <p style=\"text-align:center\"><img src=\"assets/images/main3x3/patterns/pattern_5.png\"></p>\n\n    <p><b><a href=\"rg2://ytplay?time=7:54&link=l6V7517N_lQ&alg=L2_R'_B2_F2_D2_B2_F2_L2_R2_U2_R'\">Алгоритм:</a> L2 R' B2 F2 D2 B2 F2 L2 R2 U2 R'</b></p>\n\n    <p>Еще один крест, уголки которого <a href=\"rg2://ytplay?time=7:34&link=l6V7517N_lQ\">стоят иначе.</a></p>\n    <p style=\"text-align:center\"><img src=\"assets/images/main3x3/patterns/pattern_5_1.png\"></p>\n\n    <p><b><a href=\"rg2://ytplay?time=8:29&link=l6V7517N_lQ&alg=U_F_B'_L2_U2_L2_F'_B_U2_L2_U\">Алгоритм:</a> U F B' L2 U2 L2 F' B U2 L2 U</b></p>\n\n    <p>А можно переставить только углы и получить, по сути, тоже разновидность \"Креста\",\n    которую мне прислал Хэкскубер, получим \"Пьяные углы\".</p>\n\n    <p style=\"text-align:center\"><img src=\"assets/images/main3x3/patterns/pattern_5_2.png\"></p>\n\n    <p><b>Алгоритм: F2 L2 F2 D U B2 R2 F2 L2 D' U' L B2 F2 D2 U2 R'</b></p>\n\n    "
+     "pattern": true,
+     "title": "Крест",
+     "group": "Кресты",
+     "patternFaces": "202000202414111414020222020535333535141444141353555353",
+     "variants": [
+      "R2 L' U2 D2 B2 U2 D2 R2 L2 F2 L'",
+      "L2 R' B2 F2 D2 B2 F2 L2 R2 U2 R'"
+     ],
+     "summary": "Кресты · 11 ходов. Цвета центров после сборки — белый сверху, зелёный спереди.",
+     "module": "TwistForge"
     },
     {
-     "id": "PATTERNS-5",
      "index": 5,
-     "title": "6. Молнии",
-     "icon": "assets/images/main3x3/patterns/pattern_6.png",
+     "id": "PATTERNS-5",
      "kind": "article",
-     "source_title_offset": 2798039,
-     "source_offset": 1968525,
-     "source_html_sha256": "67f7ba805a59da8ce5c77c2caea002d79fd6d9d0cdebec03df3c6f70914fd0c2",
-     "videoId": "l6V7517N_lQ",
-     "html": "    <p>Очень интересный и <a href=\"rg2://ytplay?time=8:58&link=l6V7517N_lQ\">необычный узор,</a>\n        которого вы не найдете на сайте <a href=https://speedcubing.ru/tutorial/3x3x3/patterns>speedcubing.ru</a>.\n        Его мне прислал Дмитрий Константинов, за что ему большое спасибо.</p>\n    <p style=\"text-align:center\"><img src=\"assets/images/main3x3/patterns/pattern_6.png\"></p>\n    <p><b><a href=\"rg2://ytplay?time=9:17&link=l6V7517N_lQ&alg=(R2_F_B'_R2_U'D)(R2_F_B'_R2_U'D)(R2_F_B'_R2_U'D)\">Алгоритм:</a> (R2 F B' R2 U'D)(R2 F B' R2 U'D)(R2 F B' R2 U'D)</b></p>\n\n    <p>Если использовать двойные вращения граней, такие как (R2 F2 B2) или вращения противоположных\n    граней в разные стороны, такие как (D'U' FB LR), то можно получить много разных довольно интересных\n    узоров, например:</p>\n    <p style=\"text-align:center\"><img src=\"assets/images/main3x3/patterns/pattern_6_1.png\"></p>\n    <p>Алгоритм: <b>F2 R2 D'U' (R2 B2 L2 F2) DU F2 R2</b></p>\n\n    <p>Или вот такой:</p>\n    <p style=\"text-align:center\"><img src=\"assets/images/main3x3/patterns/pattern_6_2.png\"></p>\n    <p>Алгоритм: <b>(R L) U2 F2 D2 F2 (R L) F2 D2 B2 D2</b></p>\n\n    <p>Ну или еще один вариант, основаный на движениях противоположных граней в разные стороны, который\n    мне в различных вариантах присылали очень много раз, и на основе которого, также можно придумать\n    другие узоры.</p>\n    <p style=\"text-align:center\"><img src=\"assets/images/main3x3/patterns/pattern_6_3.png\"></p>\n\n    <p>Алгоритм: <b>(R L)(U D) (R L)(U D) (R L)(U D)</b></p>\n\n     <p>P.S. Спасибо всем приславшим подобные узоры, особенно Диме Юрченко, но к сожалению, все такие\n     узоры добавить в программу просто нереально, поэтому, надеюсь, что остальные узоры основанные на\n     этих вращениях вы сможете сделать/придумать сами.</p>\n    "
+     "pattern": true,
+     "title": "Молния",
+     "group": "Молнии",
+     "patternFaces": "333303333441414144552222255000030000114141411225555522",
+     "variants": [
+      "F2 L2 U' D' R2 F2 R2 F2 U' D' F2 L2",
+      "R2 F B' R2 U' D R2 F B' R2 U' D R2 F B' R2 U' D"
+     ],
+     "credit": "Дмитрий Константинов",
+     "summary": "Молнии · 12 ходов. Цвета центров после сборки — белый сверху, зелёный спереди.",
+     "module": "TwistForge"
     },
     {
-     "id": "PATTERNS-6",
      "index": 6,
-     "title": "7. Уголки",
-     "icon": "assets/images/main3x3/patterns/pattern_7.png",
+     "id": "PATTERNS-6",
      "kind": "article",
-     "source_title_offset": 714831,
-     "source_offset": 2765299,
-     "source_html_sha256": "aa675673d365ba2e95d4d997861789cd0125c6708899d23cab0474c9bd5b4a67",
-     "videoId": "l6V7517N_lQ",
-     "html": "    <p>Еще одна серия узоров - <a href=\"rg2://ytplay?time=9:50&link=l6V7517N_lQ\">Уголки.</a><br/>\n        Первый уголок:</p>\n\n    <p style=\"text-align:center\"><img src=\"assets/images/main3x3/patterns/pattern_7.png\"></p>\n\n    <p><b><a href=\"rg2://ytplay?time=10:05&link=l6V7517N_lQ&alg=F2_R2_D_R2_D_U_F2_D'_R'_D'_F_L2_F'_D_R_U'\">Алгоритм:</a> F2 R2 D R2 D U F2 D' R' D' F L2 F' D R U'</b></p>\n\n    <p><a href=\"rg2://ytplay?time=10:36&link=l6V7517N_lQ\">Второй уголок:</a></p>\n\n    <p style=\"text-align:center\"><img src=\"assets/images/main3x3/patterns/pattern_7_1.png\"></p>\n\n    <p><b><a href=\"rg2://ytplay?time=10:52&link=l6V7517N_lQ&alg=U_L2_D_F_D'_B'_U_L'_B2_U2_F_U'_F'_U2_B'_U'\">Алгоритм:</a> U L2 D F D' B' U L' B2 U2 F U' F' U2 B' U'</b></p>\n\n    <p>А если кроме ребер и угла, еще поменять и центры, то можно получить вот такой\n    <a href=\"rg2://ytplay?time=11:24&link=l6V7517N_lQ\">Пропеллер.</a></p>\n    <p style=\"text-align:center\"><img src=\"assets/images/main3x3/patterns/pattern_7_2.png\"></p>\n    <p><b><a href=\"rg2://ytplay?time=11:40&link=l6V7517N_lQ&alg=U'_L2_U2_R2_U'_B2_L'_B_D_R'_B'_L'_B'_D2_B'_L_D_B'_U\">Алгоритм:</a> U' L2 U2 R2 U' B2 L' B D R' B' L' B' D2 B' L D B' U</b></p>\n\n    <p>А можно еще развернуть ребра, спасибо Жене Долонову за идею.</p>\n    <p style=\"text-align:center\"><img src=\"assets/images/main3x3/patterns/pattern_7_8.png\"></p>\n    <p><b>Алгоритм: F U' D' R' D B' L2 F D B U' F2 D2 F2 R2 B2 R2 F2 U' L2 U'</b></p>\n\n    <p>Еще можно выполнить вот такой алгоритм, получится интересный, но не симметричный узор. С одной\n    стороны длинные уголки, а с другой четыре уголка не на своих местах.</p>\n    <p style=\"text-align:center\"><img src=\"assets/images/main3x3/patterns/pattern_7_3.png\"></p>\n    <p><b>Алгоритм: (R' U R' D)(F D2 F' D) R2 (U L2) (U L2) U</b></p>\n\n    <p>Еще один вариант уголков от пользователя Gros Lep.</p>\n    <p style=\"text-align:center\"><img src=\"assets/images/main3x3/patterns/pattern_7_4.png\"></p>\n\n    <p><b>Алгоритм: U' D B R' F R B' L' F' B L F R' B' R F' U' D</b></p>\n\n    <p>Или вот такой уголок от Петра Петрова.</p>\n    <p style=\"text-align:center\"><img src=\"assets/images/main3x3/patterns/pattern_7_5.png\"></p>\n\n    <p><b>Алгоритм: U' R2 D' B' D R' D' B D R' U</b></p>\n\n    <p>А если к нему добавить вишенку: <b>M' S' M S</b>, то получатся вот такие буквы М.</p>\n    <p style=\"text-align:center\"><img src=\"assets/images/main3x3/patterns/pattern_7_6.png\"></p>\n\n    <p>Ну и еще один узор, который на первый взгляд похож на кресты, но на самом деле является\n    вариантом перестановки углов - \"Пьяные углы\" от Хэкскубера.</p>\n    <p style=\"text-align:center\"><img src=\"assets/images/main3x3/patterns/pattern_7_7.png\"></p>\n\n    <p><b>Алгоритм: F2 L2 F2 D U B2 R2 F2 L2 D' U' L B2 F2 D2 U2 R'</b></p>\n\n    "
+     "pattern": true,
+     "title": "Уголки",
+     "group": "Уголки",
+     "patternFaces": "000003033551511111244224222333033003444244224555551511",
+     "variants": [
+      "F2 R2 D R2 D U F2 D' R' D' F L2 F' D R U'",
+      "U R' D' F L2 F' D R D F2 U' D' R2 D' R2 F2"
+     ],
+     "summary": "Уголки · 16 ходов. Цвета центров после сборки — белый сверху, зелёный спереди.",
+     "module": "TwistForge"
     },
     {
-     "id": "PATTERNS-7",
      "index": 7,
-     "title": "8. Буквы П",
-     "icon": "assets/images/main3x3/patterns/pattern_8.png",
+     "id": "PATTERNS-7",
      "kind": "article",
-     "source_title_offset": 731001,
-     "source_offset": 1731292,
-     "source_html_sha256": "7d0c3c6d9f354fd3001699002732bcd9b0edad48d6f83e215235e36e63318458",
-     "videoId": "l6V7517N_lQ",
-     "html": "        <p>Для начала <a href=\"rg2://ytplay?time=12:17&link=l6V7517N_lQ\">короткий вариант \"Буквы П\",</a>\n        в котором цвета на одной грани противоположны друг другу.</p>\n        <p style=\"text-align:center\"><img src=\"assets/images/main3x3/patterns/pattern_8.png\"></p>\n        <p><b><a href=\"rg2://ytplay?time=12:26&link=l6V7517N_lQ&alg=M2_D'_M2_D2_M2_U'_S2_E\">Алгоритм:</a> M2 D' M2 D2 M2 U' S2 E</b></p>\n\n        <p>Немного другой вариант <a href=\"rg2://ytplay?time=12:43&link=l6V7517N_lQ\">четырех букв П,</a>\n        в котором цвета получаются смежные. Очень легкий для запоминания алгоритм, надо всего лищь\n        7 раз выполнить пиф-паф/перехват. Если повторить данный алгоритм еще раз, то получится\n        предыдущий вариант.</p>\n        <p style=\"text-align:center\"><img src=\"assets/images/main3x3/patterns/pattern_8_1.png\"></p>\n        <p><b><a href=\"rg2://ytplay?time=12:55&link=l6V7517N_lQ\">Алгоритм:</a>\n        (R U R' U') y (R U R' U') y (R U R' U') y (R U R' U') y (R U R' U') y (R U R' U') y (R U R' U') y</b></p>\n\n        <p>Ну и еще один вариант - буква П на каждой из шести граней.</p>\n        <p style=\"text-align:center\"><img src=\"assets/images/main3x3/patterns/pattern_8_3.png\"></p>\n        <p><b>Алгоритм: U R2 B M' B' L' R' B' D' F' M F U</b></p>\n\n        <p>А если совместить первый узор с Шахматами, то получится \"Шахматы и тетрис\". Вадим,\n        спасибо за идею.</p>\n        <p style=\"text-align:center\"><img src=\"assets/images/main3x3/patterns/pattern_8_2.png\"></p>\n        <p><b>Алгоритм: (E2 S2) (D' M2 D2 M2 U' S2 E)</b></p>\n    "
+     "pattern": true,
+     "title": "Буквы П",
+     "group": "Буквы П",
+     "patternFaces": "000000000222252252444414414333333333555525525111141141",
+     "variants": [
+      "M2 D' M2 D2 M2 U' S2 E",
+      "U2 R2 U2 L' B2 U2 D2 F2 R' D2 R2 y"
+     ],
+     "summary": "Буквы П · 8 ходов. Цвета центров после сборки — белый сверху, красный спереди.",
+     "module": "TwistForge"
     },
     {
-     "id": "PATTERNS-8",
      "index": 8,
-     "title": "9. Полоски",
-     "icon": "assets/images/main3x3/patterns/pattern_9.png",
+     "id": "PATTERNS-8",
      "kind": "article",
-     "source_title_offset": 2537299,
-     "source_offset": 444439,
-     "source_html_sha256": "d203b7cb90b4f865f5fbaafd80a0d7b960f4b8f7b9dabc8bff8b9900104b1dc6",
-     "videoId": "l6V7517N_lQ",
-     "html": "    <p>Еще одна большая группа узоров - <a href=\"rg2://ytplay?time=13:21&link=l6V7517N_lQ\">\"Полоски\".</a>\n        Немного больше вы можете найти на сайте <a href=https://speedcubing.ru/tutorial/3x3x3/patterns>speedcubing.ru.</a>\n        Начнем с очень простого варианта, который мне прислал Егор.</p>\n    <p style=\"text-align:center\"><img src=\"assets/images/main3x3/patterns/pattern_9.png\"></p>\n\n    <p><b><a href=\"rg2://ytplay?time=12:55&link=l6V7517N_lQ&alg=R2_F2_M2_B2_L2\">Алгоритм:</a> R2 F2 M2 B2 L2</b></p>\n\n    <p>Все полоски <a href=\"rg2://ytplay?time=13:43&link=l6V7517N_lQ\">разного цвета:</a></p>\n\n    <p style=\"text-align:center\"><img src=\"assets/images/main3x3/patterns/pattern_9_1.png\"></p>\n    <p><b><a href=\"rg2://ytplay?time=13:49&link=l6V7517N_lQ\">Алгоритм:</a>\n    (R2 F D R2 D' R B2 R' D R2 D' F') (R2 B2) y2 (R2 F D R2 D' R B2 R' D R2 D' F') (L2 F2) M2 S2</b></p>\n\n    <p>А можно сделать и полоски на всех <a href=\"rg2://ytplay?time=15:22&link=l6V7517N_lQ\">шести гранях</a></p>\n\n    <p style=\"text-align:center\"><img src=\"assets/images/main3x3/patterns/pattern_9_2.png\"></p>\n    <p><b><a href=\"rg2://ytplay?time=15:25&link=l6V7517N_lQ\">Алгоритм:</a>\n    U' B2 L2 U M2 U' R2 F2 D F B R E R' B' R' E R2 E' R' F' B2 R2 B2 F2 S</b></p>\n\n    <p>Ну и раздел с полосками был бы неполным без простого алгоритма для создания флага РФ на одной\n    из сторон кубика, хотя на других сторонах при этом и получается какой-то бред.</p>\n\n    <p>Кубик надо держать стандартно, т.е. зеленой к себе, белой вверх. Получится Российский флаг\n    на верхней стороне кубика. Спасибо Ренату Каримову за идею.</p>\n\n    <p style=\"text-align:center\"><img src=\"assets/images/main3x3/patterns/pattern_9_3.png\"></p>\n\n    <p>Алгоритм: <b>M D' F L2 F' L</b></p>\n\n    <p>А можно собрать не три полоски, а только три стороны. Спасибо Stickman animation.</p>\n\n    <p style=\"text-align:center\"><img src=\"assets/images/main3x3/patterns/pattern_9_4.png\"></p>\n\n    <p>Алгоритм: <b>U' D L2 U B2 D2 B2 D2 L F' U D' R U' F2 L F' B'</b></p>\n    "
+     "pattern": true,
+     "title": "Полосы",
+     "group": "Полосы",
+     "patternFaces": "333333333414414414252252252000000000141141141525525525",
+     "variants": [
+      "R2 F2 M2 B2 L2",
+      "L2 F2 L2 R2 F2 R2 x2"
+     ],
+     "credit": "Егор",
+     "summary": "Полосы · 5 ходов. Цвета центров после сборки — жёлтый сверху, синий спереди.",
+     "module": "TwistForge"
     },
     {
-     "id": "PATTERNS-9",
      "index": 9,
-     "title": "10. Двойные вращения",
-     "icon": "assets/images/main3x3/patterns/pattern_10.png",
+     "id": "PATTERNS-9",
      "kind": "article",
-     "source_title_offset": 1616112,
-     "source_offset": 2679383,
-     "source_html_sha256": "211d57a21222938bf8bda6efb240459490a1ac97cc02b8883791d77c9b7c434f",
-     "videoId": "l6V7517N_lQ",
-     "html": "        <p>Подобных узоров, которые получаются при помощи только двойных вращений каких-либо граней,\n        существует огромное множество. Все их, к сожалению, в программе привести нет никакой возможности,\n        поэтому, приведу лишь один, очень <a href=\"rg2://ytplay?time=16:15&link=l6V7517N_lQ\">простой узор,</a>\n        которого нет на сайте <a href=https://speedcubing.ru/tutorial/3x3x3/patterns>speedcubing.ru</a>.</p>\n        <p style=\"text-align:center\"><img src=\"assets/images/main3x3/patterns/pattern_10.png\"></p>\n\n        <p><b><a href=\"rg2://ytplay?time=16:34&link=l6V7517N_lQ&alg=U2_(B2_F2)_L2_R2\">Алгоритм:</a> U2 (B2 F2) L2 R2</b> или <b>U2 S2 M2</b></p>\n\n        <p>А вставив между двойныйми вращениями несколько одинарных можно получить и что-то поинтереесней,\n        например, вот такие \"Стрелки\". Спасибо за узор Адриану Гнура.</p>\n        <p style=\"text-align:center\"><img src=\"assets/images/main3x3/patterns/pattern_10_1.png\"></p>\n\n        <p>Алгоритм: <b>D L2 B2 D2 F2 R2 D2 L2 D' U R2 U'</b></p>\n\n        <p>Или можно использовать технику вращений противоположных граней в противоположные стороны\n        из \"Рыбок\" и сделать этот узор так:</p>\n\n        <p>Алгоритм: <b>y (F B L R)3 D2 y'</b></p>\n    "
+     "pattern": true,
+     "title": "Полуобороты",
+     "group": "Полуобороты",
+     "patternFaces": "030303030111414444222525555303030303444141111555252222",
+     "variants": [
+      "U2 L2 R2 B2 F2",
+      "U2 B2 F2 L2 R2"
+     ],
+     "summary": "Полуобороты · 5 ходов. Цвета центров после сборки — белый сверху, зелёный спереди.",
+     "module": "TwistForge"
     },
     {
-     "id": "PATTERNS-10",
      "index": 10,
-     "title": "11. Рыбки",
-     "icon": "assets/images/main3x3/patterns/pattern_11.png",
+     "id": "PATTERNS-10",
      "kind": "article",
-     "source_title_offset": 1148966,
-     "source_offset": 697148,
-     "source_html_sha256": "ac4100786fa5f9b3f153d01c0a3b6a6a5b0242dc86df78d0268bf99d32df9af9",
-     "videoId": "l6V7517N_lQ",
-     "html": "        <p>Сначала об узоре с очень <a href=\"rg2://ytplay?time=16:44&link=l6V7517N_lQ\">необчной рыбкой.</a>\n        Кто-то в нем видит буквамы С, Р, Т и Г на\n        боковых гранях, но если присмотреться, то буквы Т и Р образуют на грани кубика\n        \"Рыбку\", поэтому авторское название узора - \"Рыбка на грани\". Спасибо Дмитрию\n        Константинову за присланный узор.</p>\n        <p style=\"text-align:center\"><img src=\"assets/images/main3x3/patterns/pattern_11.png\"></p>\n        <p><b><a href=\"rg2://ytplay?time=17:08&link=l6V7517N_lQ&alg=D_(L'_R')_U2_(L_R)_D\">Алгоритм:</a> D (L' R') U2 (L R) D</b></p>\n\n        <p>Ну а можно сделать <a href=\"rg2://ytplay?time=17:26&link=l6V7517N_lQ\">Рыбок на каждой грани.</a></p>\n        <p style=\"text-align:center\"><img src=\"assets/images/main3x3/patterns/pattern_11_1.png\"></p>\n        <p><b><a href=\"rg2://ytplay?time=17:34&link=l6V7517N_lQ&alg=U_F2_U'_B'_U2_B_U'_F2_U'_R'_U2_B'_U2_B_R\">Алгоритм:</a> U F2 U' B' U2 B U' F2 U' R' U2 B' U2 B R</b></p>\n\n        <p>А используя \"технику\" из первого узора, можно сделать и такой узор.</a></p>\n        <p style=\"text-align:center\"><img src=\"assets/images/main3x3/patterns/pattern_11_2.png\"></p>\n        <p><b>Алгоритм: U2 (R L') U2 (R' L) U2 (R L') U2 (R' L)</b></p>\n\n    "
+     "pattern": true,
+     "title": "Рыбка на грани",
+     "group": "Рыбки",
+     "patternFaces": "000000000114114144552522552333333333441441411225255225",
+     "variants": [
+      "D L' R' U2 L R D",
+      "D' R' L' U2 R L D'"
+     ],
+     "credit": "Дмитрий Константинов",
+     "summary": "Рыбки · 7 ходов. Цвета центров после сборки — белый сверху, зелёный спереди.",
+     "module": "TwistForge"
     },
     {
-     "id": "PATTERNS-11",
      "index": 11,
-     "title": "12. Буквы Н",
-     "icon": "assets/images/main3x3/patterns/pattern_12.png",
+     "id": "PATTERNS-11",
      "kind": "article",
-     "source_title_offset": 1507068,
-     "source_offset": 906844,
-     "source_html_sha256": "b1f6bce00b04feafb44b6fad4176db55401523a7aef243a500e071e010365414",
-     "videoId": "l6V7517N_lQ",
-     "html": "        <p>Очень простой узор, <a href=\"rg2://ytplay?time=18:00&link=l6V7517N_lQ\">буквы Н</a>\n        только на двух гранях. А если взять кубик стандартно,\n        белой вверх, зеленой к себе, то получится эмблема ФБК. Спасибо Виктору Рудневу за присланный узор.</p>\n        <p style=\"text-align:center\"><img src=\"assets/images/main3x3/patterns/pattern_12.png\"></p>\n        <p><b><a href=\"rg2://ytplay?time=18:15&link=l6V7517N_lQ&alg=U2_F'_R2_D2_L2_B2_U2_L2_D2_F'_U2\">Алгоритм:</a> U2 F' R2 D2 L2 B2 U2 L2 D2 F' U2</b></p>\n\n        <p>А если немного модифицировать шахматы, то легко получить Шесть букв Н</p>\n        <p style=\"text-align:center\"><img src=\"assets/images/main3x3/patterns/pattern_12_1.png\"></p>\n        <p><b>Алгоритм: D2 M' S2 M U2</b></p>\n\n        <p>P.S. В принципе, \"буквы Н\" можно отнести к узорам состоящим из двойных вращений, поэтому приведу лишь\n        три базовых алгоритма <b>(R2 U2)3, (R2 U2 L2 U2)3</b> и <b>(U2 M2)2</b> используя которые,\n        можно придумать множество различных узоров в которых углы остаются на своих местах, а ребра\n        меняются местами.\n        </p>\n    "
+     "pattern": true,
+     "title": "Буквы Н",
+     "group": "Буквы Н",
+     "patternFaces": "010000010111010111222222222333333333444444444555555555",
+     "variants": [
+      "U2 F' R2 U2 R2 F2 U2 R2 U2 F' U2",
+      "U2 F' R2 D2 L2 B2 U2 L2 D2 F' U2"
+     ],
+     "credit": "Виктор Руднев",
+     "summary": "Буквы Н · 11 ходов. Цвета центров после сборки — белый сверху, зелёный спереди.",
+     "module": "TwistForge"
     },
     {
-     "id": "PATTERNS-12",
      "index": 12,
-     "title": "13. Реверс",
-     "icon": "assets/images/main3x3/patterns/pattern_13.png",
+     "id": "PATTERNS-12",
      "kind": "article",
-     "source_title_offset": 1578716,
-     "source_offset": 2530988,
-     "source_html_sha256": "c8589fcdf133a4f64ef115c864adad35768880a4bf6b35960b56148fd9a82bfe",
-     "videoId": "l6V7517N_lQ",
-     "html": "        <p>Ситуация, когда все элементы (ребра и углы) находятся на своих местах, но все ребра перевернуты.\n        Узором такую ситуацию можно назвать лишь \"с натяжкой\", но есть у этого узора одна \"фишка\" -\n        это ЕДИНСТВЕННАЯ ситуация в кубике Рубика 3х3, которую НЕВОЗМОЖНО решить, меньше чем за\n        20 ходов. Любую другую ситуацию можно решить за 19 ходов или меньше.</p>\n\n        <p style=\"text-align:center\"><img src=\"assets/images/main3x3/patterns/pattern_13.png\"></p>\n\n        <p><b>Алгоритм: U R U2 R F2 L U2 R F' B' R2 D R' L U2 F2 D2 F R2 D</b></p>\n    "
+     "pattern": true,
+     "title": "Суперфлип · Реверс",
+     "group": "Реверс",
+     "patternFaces": "050401020101215131202421232323431353404542434505154535",
+     "variants": [
+      "D' R2 F' D2 F2 U2 L' R D' R2 B F R' U2 L' F2 R' U2 R' U'",
+      "U R U2 R F2 L U2 R F' B' R2 D R' L U2 F2 D2 F R2 D",
+      "U R2 F B R B2 R U2 L B2 R U' D' R2 F R' L B2 U2 F2"
+     ],
+     "summary": "Реверс · 20 ходов. Цвета центров после сборки — белый сверху, зелёный спереди.",
+     "module": "TwistForge"
     },
     {
-     "id": "PATTERNS-13",
      "index": 13,
-     "title": "14. Подарок с бантиком",
-     "icon": "assets/images/main3x3/patterns/pattern_14.png",
+     "id": "PATTERNS-13",
      "kind": "article",
-     "source_title_offset": 1546340,
-     "source_offset": 972763,
-     "source_html_sha256": "6b7c0b68ffc949d68d5e5ba2b66a755c2ce9b3e1a7d170fcfd21c4c62ade8d4a",
-     "videoId": "l6V7517N_lQ",
-     "html": "        <p>Еще один узор от пользователя программы Old Foxy. Напоминает красивую полосатую коробку\n        перевязанную ленточкой с бантиком, отсюда и название.</p>\n\n        <p style=\"text-align:center\"><img src=\"assets/images/main3x3/patterns/pattern_14.png\"></p>\n\n        <p><b>Алгоритм: B2 L2 U F2 U' F2 R2 D' R2 B2 F' L' U L2 U' L F U'</b></p>\n    "
+     "pattern": true,
+     "title": "Подарочная лента",
+     "group": "Ленты",
+     "patternFaces": "300000003514514514524524524330333033241241241251251251",
+     "variants": [
+      "F2 R2 F2 R2 U L2 U' R2 U L2 U' B R D' R2 D R' B'",
+      "B2 L2 U F2 U' F2 R2 D' R2 B2 F' L' U L2 U' L F U'"
+     ],
+     "credit": "Old Foxy",
+     "summary": "Ленты · 18 ходов. Цвета центров после сборки — белый сверху, зелёный спереди.",
+     "module": "TwistForge"
     },
     {
-     "id": "PATTERNS-14",
      "index": 14,
-     "title": "15. Цветомузыка",
-     "icon": "assets/images/main3x3/patterns/pattern_15.png",
+     "id": "PATTERNS-14",
      "kind": "article",
-     "source_title_offset": 1747199,
-     "source_offset": 212318,
-     "source_html_sha256": "b330c3a5291503e12a0a5cb6de244cbd64fa656a532e86d582770bb9d3a5ec0c",
-     "videoId": "l6V7517N_lQ",
-     "html": "    <p>Еще один не совсем узор, а скорее просто интересная ситуация - ни на одной стороне нет ни одного блока.</p>\n\n    <p style=\"text-align:center\"><img src=\"assets/images/main3x3/patterns/pattern_15.png\"></p>\n\n    <p>Алгоритм: <b>(F B L R) (F B L R) L R</b></p>\n\n    "
+     "pattern": true,
+     "title": "Цветомузыка",
+     "group": "Цветомузыка",
+     "patternFaces": "310205043232414505401525431013532340535141202104252134",
+     "variants": [
+      "F B L R F B L R L R",
+      "F' B' R2 D2 U2 F2 B2 R' L F' B'"
+     ],
+     "summary": "Цветомузыка · 10 ходов. Цвета центров после сборки — белый сверху, зелёный спереди.",
+     "module": "TwistForge"
     },
     {
-     "id": "PATTERNS-15",
      "index": 15,
-     "title": "16. Авангардизм",
-     "icon": "assets/images/main3x3/patterns/pattern_16.png",
+     "id": "PATTERNS-15",
      "kind": "article",
-     "source_title_offset": 1853325,
-     "source_offset": 336152,
-     "source_html_sha256": "c3727f86da671db9547b589329bcbf5f81e6000203e7c9db3a0b79ac9e61f70d",
-     "videoId": "l6V7517N_lQ",
-     "html": "    <p>Иногда мне присылают очень непонятные узоры, которые и узорами то не всегда можно назвать, но\n        кого-то может они и сподвигнут на разглядывание кубика часами.</p>\n    <p>Я не буду указывать авторство этих узоров, чтобы не провоцировать новую волну, больше я\n        такие узоры добавлять не буду. Надеюсь, авторы меня за это простят.</p>\n\n    <p>Начну, пожалуй, с \"Больших блоков в окружении\".</p>\n    <p style=\"text-align:center\"><img src=\"assets/images/main3x3/patterns/pattern_16.png\"></p>\n\n    <p>Алгоритм: <b>U B2 D2 L B' L' U' L' B D2 B2 </b></p>\n\n    <p>Или вот еще \"Кубик на дискотеке\".</p>\n    <p style=\"text-align:center\"><img src=\"assets/images/main3x3/patterns/pattern_16_1.png\"></p>\n\n    <p>Алгоритм: <b>R' F' U F2 U' F R' F2 D2 F2 D2 F2 D F2 R2 U2</b></p>\n\n    <p>Ну и два шедевра:</p>\n    <p>\"Порядок в хаосе\".</p>\n    <p style=\"text-align:center\"><img src=\"assets/images/main3x3/patterns/pattern_16_2.png\"></p>\n\n    <p>Алгоритм: <b>B L2 B' U2 B F2 U L U B U' R U' B F U' R D R B' U'</b></p>\n\n    <p>И \"Угловые кольца\"</p>\n    <p style=\"text-align:center\"><img src=\"assets/images/main3x3/patterns/pattern_16_3.png\"></p>\n\n    <p>Алгоритм: <b>D L2 U B2 R2 F2 U' B2 D' L2 B' R2 D' U B2 R' B' F' L F2 U'</b></p>\n    "
+     "pattern": true,
+     "title": "Большие блоки",
+     "group": "Авангард",
+     "patternFaces": "200200400115110110222222113335335331443443442440555555",
+     "variants": [
+      "U B2 D2 L B' L' U' L' B D2 B2",
+      "y2 U F2 D2 R F' R' U' R' F D2 F2 y2"
+     ],
+     "summary": "Авангард · 11 ходов. Цвета центров после сборки — белый сверху, зелёный спереди.",
+     "module": "TwistForge"
     },
     {
      "id": "PATTERNS-16",
      "index": 16,
-     "title": "17. Свой алгоритм/узор",
-     "icon": "assets/images/main3x3/patterns/pattern_17.png",
+     "title": "Конструктор узоров",
+     "module": "TwistForge",
+     "pattern": true,
+     "editor": true,
      "kind": "article",
-     "source_title_offset": 1130777,
-     "source_offset": 1771330,
-     "source_html_sha256": "d2c4a035a783174ed59afc92c4915f15f25aef98d0dad57a7ea5ebfda20bc0e6",
-     "videoId": "l6V7517N_lQ",
-     "html": "    <p>Если у вас есть свой алгоритм для какого-то из выше приведенных узоров, то всегда можете\n        написать его в поле \"Свой комментариий (алгоритм):\" к соответствующему этапу (ниже видео)\n        и он отобразится в списке.</p>\n\n    <p>А если у вас есть какой-то узор и:<br/><br/>\n        1. Узора <b>нет на сайте <a href=https://speedcubing.ru/tutorial/3x3x3/patterns>speedcubing.ru</a></b><br/>\n        2. Узора нет в программе<br/>\n        3. В узоре БОЛЬШЕ 6 ходов<br/>\n        4. Это <b>НЕ простой</b> узор состоящий только из двойных ходов, типа (R2 U2 L2 U2)3 или\n        вращений противоположных граней (RL FB)3 (см. текст к узору \"Молния в точку\")<br/>\n        5. Это <b>НЕ вариации</b> различных \"Букв Н\" или \"Крестов\"<br/>\n        6. Узор состоит <b>НЕ из других</b> простых узоров.<br/>\n        7. В узоре меняются местами НЕ ТОЛЬКО ребра, но и углы.<br/>\n        8. Достаточно Авангарда, узор должен быть узором, а не просто скрамблом.</p>\n\n    <p>И если ваш узор соответствует всем этим требованиям, то присылайте его мне на почту\n    <a href=\"mailto:rubicsguide@yandex.ru?subject=Узоры&body=Здравствуйте,%20Антон.\">rubicsguide@yandex.ru</a>\n    ОБЯЗАТЕЛЬНО с фотографией. Я стараюсь отвечать на все ваши письма.</p>\n\n    <p>P.S. Поймите, что эти требования появились не зря, и придумать простой узор, может каждый, кто хоть\n        немного увлекается этой темой. К сожалению 99% присланных мне узоров - это простые реберные узоры, которые я не\n        добавляю в программу. И таких простых узоров десятки, если не сотни и все их просто\n        невозможно добавить в программу.</p>\n    "
+     "summary": "Нарисуйте узор на шести гранях или введите свою формулу.",
+     "patternFaces": "000000030111111111222222252303333333444444444525555555"
+    },
+    {
+     "index": 17,
+     "id": "PATTERNS-17",
+     "kind": "article",
+     "pattern": true,
+     "title": "Вишня",
+     "group": "Точки",
+     "patternFaces": "144104114555512222330320300144134114222245555330350300",
+     "variants": [
+      "R L U D F' B' R' L'",
+      "R L D U B' F' R' L'"
+     ],
+     "summary": "Точки · 8 ходов. Цвета центров после сборки — белый сверху, зелёный спереди.",
+     "module": "TwistForge"
+    },
+    {
+     "index": 18,
+     "id": "PATTERNS-18",
+     "kind": "article",
+     "pattern": true,
+     "title": "Ход коня",
+     "group": "Точки",
+     "patternFaces": "230000555354114115111520550032032333120144244243253424",
+     "variants": [
+      "R' L2 U M B2 M'",
+      "y2 L' R2 U M' F2 M y2"
+     ],
+     "summary": "Точки · 6 ходов. Цвета центров после сборки — белый сверху, зелёный спереди.",
+     "module": "TwistForge"
+    },
+    {
+     "index": 19,
+     "id": "PATTERNS-19",
+     "kind": "article",
+     "pattern": true,
+     "title": "Шахматы III",
+     "group": "Шахматы",
+     "patternFaces": "242424242404040404020202020515151515131313131353535353",
+     "variants": [
+      "U2 M2 U M2 U2 S2 D' S2 z U2 M2 U M2 U2 S2 D' S2 M' S' M S",
+      "F2 R B2 F2 D2 U2 L U2 L2 U2 R2 F D' U' R L' B' F' R2 L2 U' x y2"
+     ],
+     "summary": "Шахматы · 21 ход. Цвета центров после сборки — зелёный сверху, белый спереди.",
+     "module": "TwistForge"
+    },
+    {
+     "index": 20,
+     "id": "PATTERNS-20",
+     "kind": "article",
+     "pattern": true,
+     "title": "Шахматы VI",
+     "group": "Шахматы",
+     "patternFaces": "212121212434343434050505050545454545101010101323232323",
+     "variants": [
+      "F2 R' B2 F2 D2 U2 L' D2 R2 U2 R2 F D U R L' B F R2 L2 U' x y2",
+      "U2 M2 U M2 U2 S2 D' S2 z U2 M2 U M2 U2 S2 D' S2 M' S' M S M2 E2 S2"
+     ],
+     "summary": "Шахматы · 23 хода. Цвета центров после сборки — зелёный сверху, белый спереди.",
+     "module": "TwistForge"
+    },
+    {
+     "index": 21,
+     "id": "PATTERNS-21",
+     "kind": "article",
+     "pattern": true,
+     "title": "Цветной куб",
+     "group": "Кубики",
+     "patternFaces": "333355355445445222433433111000220550222412415111100400",
+     "variants": [
+      "F2 R2 U' L2 D B R' B R' B R' D' L2 U' y2 x",
+      "x2 B2 R2 D' L2 U F R' F R' F R' U' L2 D' y2 x x2"
+     ],
+     "credit": "Никита",
+     "summary": "Кубики · 16 ходов. Цвета центров после сборки — синий сверху, жёлтый спереди.",
+     "module": "TwistForge"
+    },
+    {
+     "index": 22,
+     "id": "PATTERNS-22",
+     "kind": "article",
+     "pattern": true,
+     "title": "Мезон",
+     "group": "Кубики",
+     "patternFaces": "000000002011111111221222222333333533444444344555555554",
+     "variants": [
+      "U' B2 U L' F2 L U' B2 U L' F2 L",
+      "y' U' L2 U F' R2 F U' L2 U F' R2 F y",
+      "R2 U L2 U' R2 U L2 U' R2 D L D' R2 D L' D'"
+     ],
+     "summary": "Кубики · 12 ходов. Цвета центров после сборки — белый сверху, зелёный спереди.",
+     "module": "TwistForge"
+    },
+    {
+     "index": 23,
+     "id": "PATTERNS-23",
+     "kind": "article",
+     "pattern": true,
+     "title": "Тройной куб",
+     "group": "Кубики",
+     "patternFaces": "111100102012112222021022000444334534555445345333355354",
+     "variants": [
+      "U' L2 F2 D' L' D U2 R U' R' U2 R2 U F' L' U R'",
+      "R2 D2 F2 L D2 R' F2 U2 R D2 R' F D B2 U2 F D' L' R'"
+     ],
+     "summary": "Кубики · 17 ходов. Цвета центров после сборки — белый сверху, зелёный спереди.",
+     "module": "TwistForge"
+    },
+    {
+     "index": 24,
+     "id": "PATTERNS-24",
+     "kind": "article",
+     "pattern": true,
+     "title": "Кольца",
+     "group": "Кубики",
+     "patternFaces": "111100101212112222020022000444334434555445545333355353",
+     "variants": [
+      "B2 U2 R2 L2 D' R2 U B2 R2 U F L U R L U2 R U L' D",
+      "U' L2 F2 D' L' D U2 R U' R' U2 R2 U F' L' U R' U' B2 U L' F2 L U' B2 U L' F2 L"
+     ],
+     "summary": "Кубики · 20 ходов. Цвета центров после сборки — белый сверху, зелёный спереди.",
+     "module": "TwistForge"
+    },
+    {
+     "index": 25,
+     "id": "PATTERNS-25",
+     "kind": "article",
+     "pattern": true,
+     "title": "Вложенные углы",
+     "group": "Кубики",
+     "patternFaces": "222201210120210000102120111555435345333543453444453435",
+     "variants": [
+      "D2 L2 U' L2 D' R2 F2 U2 B L U2 R U2 R' F R2 D R' U",
+      "B D F' B' D L2 U L U' B D' R B R D' R L' F U2 D"
+     ],
+     "credit": "Даниил Хахулин",
+     "summary": "Кубики · 19 ходов. Цвета центров после сборки — белый сверху, зелёный спереди.",
+     "module": "TwistForge"
+    },
+    {
+     "index": 26,
+     "id": "PATTERNS-26",
+     "kind": "article",
+     "pattern": true,
+     "title": "Буквы Р",
+     "group": "Кубики",
+     "patternFaces": "101100100112112212022222000444333334555444445353355355",
+     "variants": [
+      "F R' U L F' L' F U' R U L' U' L F'",
+      "y' R B' U F R' F' R U' B U F' U' F R' y"
+     ],
+     "credit": "Миша Flex",
+     "summary": "Кубики · 14 ходов. Цвета центров после сборки — белый сверху, зелёный спереди.",
+     "module": "TwistForge"
+    },
+    {
+     "index": 27,
+     "id": "PATTERNS-27",
+     "kind": "article",
+     "pattern": true,
+     "title": "Кубоид в кубе",
+     "group": "Кубики",
+     "patternFaces": "333300300112112112122122122033033000555445555444455444",
+     "variants": [
+      "U B U R' F2 R U' B' R2 D' R2 U' L2 D' B2 D B2 L2",
+      "B2 U B2 R2 D' F2 U L2 U' B2 L2 D F' R U' R2 U R' F'",
+      "L2 B2 D' B2 D L2 U R2 D R2 B U R' F2 R U' B' U'"
+     ],
+     "credit": "Виктор Фрост",
+     "summary": "Кубики · 18 ходов. Цвета центров после сборки — белый сверху, зелёный спереди.",
+     "module": "TwistForge"
+    },
+    {
+     "index": 28,
+     "id": "PATTERNS-28",
+     "kind": "article",
+     "pattern": true,
+     "title": "Двойная змея",
+     "group": "Змеи",
+     "patternFaces": "333000333515115555444422424030030030242442222111155151",
+     "variants": [
+      "R F B' D' F2 D B F' R' F2 U R2 U' D F2 D'",
+      "D F2 D' U R2 U' F2 R F B' D' F2 D B F' R'"
+     ],
+     "summary": "Змеи · 16 ходов. Цвета центров после сборки — белый сверху, зелёный спереди.",
+     "module": "TwistForge"
+    },
+    {
+     "index": 29,
+     "id": "PATTERNS-29",
+     "kind": "article",
+     "pattern": true,
+     "title": "Изгиб",
+     "group": "Змеи",
+     "patternFaces": "111000111555111555333222333444334434242244222000550050",
+     "variants": [
+      "D' U2 L D F U' L' R F R' F' U' F'",
+      "y' D' U2 F D R U' F' B R B' R' U' R' y"
+     ],
+     "summary": "Змеи · 13 ходов. Цвета центров после сборки — белый сверху, зелёный спереди.",
+     "module": "TwistForge"
+    },
+    {
+     "index": 30,
+     "id": "PATTERNS-30",
+     "kind": "article",
+     "pattern": true,
+     "title": "Лента",
+     "group": "Змеи",
+     "patternFaces": "010100000111112121222022202343334333454445444535355555",
+     "variants": [
+      "D L' U R' B' R B U2 D B D' B' L U D'",
+      "x2 U L' D R' F' R F D2 U F U' F' L D U' x2"
+     ],
+     "summary": "Змеи · 15 ходов. Цвета центров после сборки — белый сверху, зелёный спереди.",
+     "module": "TwistForge"
+    },
+    {
+     "index": 31,
+     "id": "PATTERNS-31",
+     "kind": "article",
+     "pattern": true,
+     "title": "Угловая змея",
+     "group": "Змеи",
+     "patternFaces": "101002122002011212011221020434533554545344335353554344",
+     "variants": [
+      "L2 D B2 U R2 B2 D L' B2 F' D' U R' D2 R' B2 F' U' F'",
+      "L2 B2 D F2 R2 D L2 U L2 U' R F2 R2 U R' B2 U2 F U' L2 D'"
+     ],
+     "credit": "Савелий Ненастин",
+     "summary": "Змеи · 19 ходов. Цвета центров после сборки — белый сверху, зелёный спереди.",
+     "module": "TwistForge"
+    },
+    {
+     "index": 32,
+     "id": "PATTERNS-32",
+     "kind": "article",
+     "pattern": true,
+     "title": "Короткая змея",
+     "group": "Змеи",
+     "patternFaces": "000000000114411444522225555333333333441144111255552222",
+     "variants": [
+      "U R2 U2 L2 F2 U' R2 F2 D2 R2 F2 D' F2 U2 L2",
+      "L2 U2 F2 D F2 R2 D2 F2 R2 U F2 L2 U2 R2 U'"
+     ],
+     "credit": "Роман Сальников",
+     "summary": "Змеи · 15 ходов. Цвета центров после сборки — белый сверху, зелёный спереди.",
+     "module": "TwistForge"
+    },
+    {
+     "index": 33,
+     "id": "PATTERNS-33",
+     "kind": "article",
+     "pattern": true,
+     "title": "Двойной крест",
+     "group": "Кресты",
+     "patternFaces": "303000303212111212121222121030333030545444545454555454",
+     "variants": [
+      "D2 U' F2 R2 L2 D2 U2 B2 R2 L2 U'",
+      "y' U R L' F2 U2 F2 R' L U2 F2 U y",
+      "U F B' L2 U2 L2 F' B U2 L2 U"
+     ],
+     "summary": "Кресты · 11 ходов. Цвета центров после сборки — белый сверху, зелёный спереди.",
+     "module": "TwistForge"
+    },
+    {
+     "index": 34,
+     "id": "PATTERNS-34",
+     "kind": "article",
+     "pattern": true,
+     "title": "Смещённые углы",
+     "group": "Кресты",
+     "patternFaces": "202000505111111111020222323535333232444444444050555353",
+     "variants": [
+      "B2 F2 L' B2 R2 U2 R2 F2 U2 R2 D2 R U' D' R2 U' D'",
+      "F2 L2 F2 D U B2 R2 F2 L2 D' U' L B2 F2 D2 U2 R'"
+     ],
+     "credit": "Хэкскубер",
+     "summary": "Кресты · 17 ходов. Цвета центров после сборки — белый сверху, зелёный спереди.",
+     "module": "TwistForge"
+    },
+    {
+     "index": 35,
+     "id": "PATTERNS-35",
+     "kind": "article",
+     "pattern": true,
+     "title": "Разряд",
+     "group": "Молнии",
+     "patternFaces": "303000303441414144552525255030333030114141411225252522",
+     "variants": [
+      "R2 F2 U' D' F2 L2 B2 R2 U D R2 F2",
+      "F2 R2 D' U' R2 B2 L2 F2 D U F2 R2"
+     ],
+     "summary": "Молнии · 12 ходов. Цвета центров после сборки — белый сверху, зелёный спереди.",
+     "module": "TwistForge"
+    },
+    {
+     "index": 36,
+     "id": "PATTERNS-36",
+     "kind": "article",
+     "pattern": true,
+     "title": "Зигзаг",
+     "group": "Молнии",
+     "patternFaces": "333303333411111114522222225000030000144444441255555552",
+     "variants": [
+      "U2 B2 U2 F2 L' R' F2 U2 F2 D2 L' R'",
+      "R L U2 F2 D2 F2 R L F2 D2 B2 D2"
+     ],
+     "summary": "Молнии · 12 ходов. Цвета центров после сборки — белый сверху, зелёный спереди.",
+     "module": "TwistForge"
+    },
+    {
+     "index": 37,
+     "id": "PATTERNS-37",
+     "kind": "article",
+     "pattern": true,
+     "title": "Вспышка",
+     "group": "Молнии",
+     "patternFaces": "033303330144414441222222222300030003411141114555555555",
+     "variants": [
+      "R L U D R L U D R L U D",
+      "D' U' L' R' D' U' L' R' D' U' L' R'"
+     ],
+     "summary": "Молнии · 12 ходов. Цвета центров после сборки — белый сверху, зелёный спереди.",
+     "module": "TwistForge"
+    },
+    {
+     "index": 38,
+     "id": "PATTERNS-38",
+     "kind": "article",
+     "pattern": true,
+     "title": "Угловой орнамент",
+     "group": "Уголки",
+     "patternFaces": "000002022001011111211221222333533553444344334555554544",
+     "variants": [
+      "U L2 D F D' B' U L' B2 U2 F U' F' U2 B' U'",
+      "y' U F2 D R D' L' U F' L2 U2 R U' R' U2 L' U' y"
+     ],
+     "summary": "Уголки · 16 ходов. Цвета центров после сборки — белый сверху, зелёный спереди.",
+     "module": "TwistForge"
+    },
+    {
+     "index": 39,
+     "id": "PATTERNS-39",
+     "kind": "article",
+     "pattern": true,
+     "title": "Пропеллер",
+     "group": "Уголки",
+     "patternFaces": "011001111555112222333020000444334344122445455022353355",
+     "variants": [
+      "U' L2 U2 R2 U' B2 L' B D R' B' L' B' D2 B' L D B' U",
+      "y2 U' R2 U2 L2 U' F2 R' F D L' F' R' F' D2 F' R D F' U y2"
+     ],
+     "summary": "Уголки · 19 ходов. Цвета центров после сборки — белый сверху, зелёный спереди.",
+     "module": "TwistForge"
+    },
+    {
+     "index": 40,
+     "id": "PATTERNS-40",
+     "kind": "article",
+     "pattern": true,
+     "title": "Перевёрнутые рёбра",
+     "group": "Уголки",
+     "patternFaces": "000200420111113135042422222333335351402440444555155315",
+     "variants": [
+      "R F2 D2 R' B2 D2 R D2 R U2 R' F' U R' D U' R' L2 D' U L",
+      "F U' D' R' D B' L2 F D B U' F2 D2 F2 R2 B2 R2 F2 U' L2 U'"
+     ],
+     "credit": "Женя Долонов",
+     "summary": "Уголки · 21 ход. Цвета центров после сборки — белый сверху, зелёный спереди.",
+     "module": "TwistForge"
+    },
+    {
+     "index": 41,
+     "id": "PATTERNS-41",
+     "kind": "article",
+     "pattern": true,
+     "title": "Угольник",
+     "group": "Уголки",
+     "patternFaces": "555005005000110110224222422233333332344444443111155155",
+     "variants": [
+      "R D2 R D2 R U2 L F' L2 F L U' R U'",
+      "R' U R' D F D2 F' D R2 U L2 U L2 U"
+     ],
+     "summary": "Уголки · 14 ходов. Цвета центров после сборки — белый сверху, зелёный спереди.",
+     "module": "TwistForge"
+    },
+    {
+     "index": 42,
+     "id": "PATTERNS-42",
+     "kind": "article",
+     "pattern": true,
+     "title": "Встречные углы",
+     "group": "Уголки",
+     "patternFaces": "440401011221213133200420442223235355554543433500150115",
+     "variants": [
+      "U' D B R' F R B' L' F' B L F R' B' R F' U' D",
+      "R2 L2 D R2 U L2 F2 U' R2 D2 L2 U' L' F2 L F R B' D' L' U"
+     ],
+     "credit": "Gros Lep",
+     "summary": "Уголки · 18 ходов. Цвета центров после сборки — белый сверху, зелёный спереди.",
+     "module": "TwistForge"
+    },
+    {
+     "index": 43,
+     "id": "PATTERNS-43",
+     "kind": "article",
+     "pattern": true,
+     "title": "Один уголок",
+     "group": "Уголки",
+     "patternFaces": "002002220100011011112221221335333333443444444455555555",
+     "variants": [
+      "U' R2 D' B' D R' D' B D R' U",
+      "x2 D' R2 U' F' U R' U' F U R' D x2",
+      "F2 L2 F L2 F L2 F' L2 U L F U L' U2"
+     ],
+     "credit": "Пётр Петров",
+     "summary": "Уголки · 11 ходов. Цвета центров после сборки — белый сверху, зелёный спереди.",
+     "module": "TwistForge"
+    },
+    {
+     "index": 44,
+     "id": "PATTERNS-44",
+     "kind": "article",
+     "pattern": true,
+     "title": "Буква М",
+     "group": "Уголки",
+     "patternFaces": "002022220100001011112211221335353333443434444455545555",
+     "variants": [
+      "U' R2 D' B' D R' D' B D R' U M' S' M S",
+      "x2 D' R2 U' F' U R' U' F U R' D M' S M S' x2"
+     ],
+     "summary": "Уголки · 15 ходов. Цвета центров после сборки — зелёный сверху, красный спереди.",
+     "module": "TwistForge"
+    },
+    {
+     "index": 45,
+     "id": "PATTERNS-45",
+     "kind": "article",
+     "pattern": true,
+     "title": "Поворот по кругу",
+     "group": "Буквы П",
+     "patternFaces": "000000000111121121222242242333333333444454454555515515",
+     "variants": [
+      "U2 R2 F' B U2 L' B2 D' U R2 B' D2 L R' B2 y'",
+      "R U R' U' y R U R' U' y R U R' U' y R U R' U' y R U R' U' y R U R' U' y R U R' U' y"
+     ],
+     "summary": "Буквы П · 16 ходов. Цвета центров после сборки — белый сверху, оранжевый спереди.",
+     "module": "TwistForge"
+    },
+    {
+     "index": 46,
+     "id": "PATTERNS-46",
+     "kind": "article",
+     "pattern": true,
+     "title": "Скобы",
+     "group": "Буквы П",
+     "patternFaces": "222202202010010000111122111555535535333343343444455444",
+     "variants": [
+      "U R2 B M' B' L' R' B' D' F' M F U",
+      "x' F R2 U M' U' L' R' U' B' D' M D F x"
+     ],
+     "summary": "Буквы П · 13 ходов. Цвета центров после сборки — белый сверху, зелёный спереди.",
+     "module": "TwistForge"
+    },
+    {
+     "index": 47,
+     "id": "PATTERNS-47",
+     "kind": "article",
+     "pattern": true,
+     "title": "Тетрис",
+     "group": "Буквы П",
+     "patternFaces": "030303030252555222414111444303030303525222555141444111",
+     "variants": [
+      "E2 S2 D' M2 D2 M2 U' S2 E",
+      "L2 U2 R2 F2 D' U' F2 L2 U2 R2 D' U' y"
+     ],
+     "credit": "Вадим",
+     "summary": "Буквы П · 9 ходов. Цвета центров после сборки — белый сверху, красный спереди.",
+     "module": "TwistForge"
+    },
+    {
+     "index": 48,
+     "id": "PATTERNS-48",
+     "kind": "article",
+     "pattern": true,
+     "title": "Цветные полосы",
+     "group": "Полосы",
+     "patternFaces": "000000000215215215124124124333333333542542542451451451",
+     "variants": [
+      "F2 R2 F2 R2 U R2 U' F2 R2 F2 U R' U2 B2 D B' L2 D' B' U R'",
+      "R2 F D R2 D' R B2 R' D R2 D' F' R2 B2 y2 R2 F D R2 D' R B2 R' D R2 D' F' L2 F2 M2 S2"
+     ],
+     "summary": "Полосы · 21 ход. Цвета центров после сборки — белый сверху, зелёный спереди.",
+     "module": "TwistForge"
+    },
+    {
+     "index": 49,
+     "id": "PATTERNS-49",
+     "kind": "article",
+     "pattern": true,
+     "title": "Мозаичные полосы",
+     "group": "Полосы",
+     "patternFaces": "333222000431431431245245245333555000104104104215215215",
+     "variants": [
+      "B2 L2 U' F2 U L2 F2 U L2 F2 L2 U F' B' R' F2 R2 D U' B' y' z'",
+      "U' B2 L2 U M2 U' R2 F2 D F B R E R' B' R' E R2 E' R' F' B2 R2 B2 F2 S"
+     ],
+     "summary": "Полосы · 22 хода. Цвета центров после сборки — зелёный сверху, оранжевый спереди.",
+     "module": "TwistForge"
+    },
+    {
+     "index": 50,
+     "id": "PATTERNS-50",
+     "kind": "article",
+     "pattern": true,
+     "title": "Триколор",
+     "group": "Полосы",
+     "patternFaces": "150150150111111035502202055244222433333440344532530442",
+     "variants": [
+      "M D' F L2 F' L",
+      "L' R F' U L2 U' L x'"
+     ],
+     "credit": "Ренат Каримов",
+     "summary": "Полосы · 6 ходов. Цвета центров после сборки — синий сверху, белый спереди.",
+     "module": "TwistForge"
+    },
+    {
+     "index": 51,
+     "id": "PATTERNS-51",
+     "kind": "article",
+     "pattern": true,
+     "title": "Три стороны",
+     "group": "Полосы",
+     "patternFaces": "000000000111111111222222222343335343454543454545354535",
+     "variants": [
+      "U' D L2 U B2 D2 B2 D2 L F' U D' R U' F2 L F' B'",
+      "D2 B2 F2 U' B2 F2 U R2 F2 U2 L U' B2 F2 U F D2 L2 F2"
+     ],
+     "credit": "Stickman animation",
+     "summary": "Полосы · 18 ходов. Цвета центров после сборки — белый сверху, зелёный спереди.",
+     "module": "TwistForge"
+    },
+    {
+     "index": 52,
+     "id": "PATTERNS-52",
+     "kind": "article",
+     "pattern": true,
+     "title": "Внутренние слои",
+     "group": "Полуобороты",
+     "patternFaces": "030303030444141111555252222303030303111414444222525555",
+     "variants": [
+      "U2 S2 M2",
+      "U2 L2 R2 B2 F2 y2"
+     ],
+     "summary": "Полуобороты · 3 хода. Цвета центров после сборки — белый сверху, синий спереди.",
+     "module": "TwistForge"
+    },
+    {
+     "index": 53,
+     "id": "PATTERNS-53",
+     "kind": "article",
+     "pattern": true,
+     "title": "Стрелки",
+     "group": "Полуобороты",
+     "patternFaces": "000000000441414411255525225333333333114141144522252552",
+     "variants": [
+      "L2 D2 R2 F B L2 U2 R2 U2 F B",
+      "D L2 B2 D2 F2 R2 D2 L2 D' U R2 U'",
+      "y F B L R F B L R F B L R D2 y'"
+     ],
+     "credit": "Адриан Гнура",
+     "summary": "Полуобороты · 11 ходов. Цвета центров после сборки — белый сверху, зелёный спереди.",
+     "module": "TwistForge"
+    },
+    {
+     "index": 54,
+     "id": "PATTERNS-54",
+     "kind": "article",
+     "pattern": true,
+     "title": "Две рыбки",
+     "group": "Рыбки",
+     "patternFaces": "101000100112111212022222020434333334545444445353555355",
+     "variants": [
+      "U F2 U' B' U2 B U' F2 U' R' U2 B' U2 B R",
+      "y U L2 U' R' U2 R U' L2 U' F' U2 R' U2 R F y'"
+     ],
+     "summary": "Рыбки · 15 ходов. Цвета центров после сборки — белый сверху, зелёный спереди.",
+     "module": "TwistForge"
+    },
+    {
+     "index": 55,
+     "id": "PATTERNS-55",
+     "kind": "article",
+     "pattern": true,
+     "title": "Косяк",
+     "group": "Рыбки",
+     "patternFaces": "303000000411111411525222222030333333441444441252555555",
+     "variants": [
+      "U2 F2 U2 R2 U2 R2 F2 R2 U2 R2",
+      "U2 R L' U2 R' L U2 R L' U2 R' L"
+     ],
+     "summary": "Рыбки · 10 ходов. Цвета центров после сборки — белый сверху, зелёный спереди.",
+     "module": "TwistForge"
+    },
+    {
+     "index": 56,
+     "id": "PATTERNS-56",
+     "kind": "article",
+     "pattern": true,
+     "title": "Параллели",
+     "group": "Буквы Н",
+     "patternFaces": "000303000444141444555252555333030333111414111222525222",
+     "variants": [
+      "U2 M' S2 M D2",
+      "D2 M' S2 M U2",
+      "D2 R L' D2 U2 R L' U2 y2"
+     ],
+     "summary": "Буквы Н · 5 ходов. Цвета центров после сборки — белый сверху, синий спереди.",
+     "module": "TwistForge"
+    },
+    {
+     "index": 57,
+     "id": "PATTERNS-57",
+     "kind": "article",
+     "pattern": true,
+     "title": "Две буквы Н",
+     "group": "Буквы Н",
+     "patternFaces": "000000000111111111252225222333333333444444444525255555",
+     "variants": [
+      "R2 U2 R2 U2 R2 U2",
+      "U2 R2 U2 R2 U2 R2"
+     ],
+     "summary": "Буквы Н · 6 ходов. Цвета центров после сборки — белый сверху, зелёный спереди.",
+     "module": "TwistForge"
+    },
+    {
+     "index": 58,
+     "id": "PATTERNS-58",
+     "kind": "article",
+     "pattern": true,
+     "title": "Четыре буквы Н",
+     "group": "Буквы Н",
+     "patternFaces": "000000000111111111222525222333333333444444444555252555",
+     "variants": [
+      "U2 D2 L2 U2 D2 R2",
+      "R2 U2 L2 U2 R2 U2 L2 U2 R2 U2 L2 U2"
+     ],
+     "summary": "Буквы Н · 6 ходов. Цвета центров после сборки — белый сверху, зелёный спереди.",
+     "module": "TwistForge"
+    },
+    {
+     "index": 59,
+     "id": "PATTERNS-59",
+     "kind": "article",
+     "pattern": true,
+     "title": "Перекладины",
+     "group": "Буквы Н",
+     "patternFaces": "000000000111111111252222252333333333444444444525555525",
+     "variants": [
+      "U2 M2 U2 M2",
+      "M2 U2 M2 U2"
+     ],
+     "summary": "Буквы Н · 4 хода. Цвета центров после сборки — белый сверху, зелёный спереди.",
+     "module": "TwistForge"
+    },
+    {
+     "index": 60,
+     "id": "PATTERNS-60",
+     "kind": "article",
+     "pattern": true,
+     "title": "Дискотека",
+     "group": "Авангард",
+     "patternFaces": "333300300442112115155122422033033000555445222444455111",
+     "variants": [
+      "R' F' U F2 U' F R' F2 D2 F2 D2 F2 D F2 R2 U2",
+      "R2 D F2 U F2 U' R2 D R2 D' R2 U2 B L U' L2 U L' B'"
+     ],
+     "summary": "Авангард · 16 ходов. Цвета центров после сборки — белый сверху, зелёный спереди.",
+     "module": "TwistForge"
+    },
+    {
+     "index": 61,
+     "id": "PATTERNS-61",
+     "kind": "article",
+     "pattern": true,
+     "title": "Порядок в хаосе",
+     "group": "Авангард",
+     "patternFaces": "054500454212313132313221312123232131405044505045454050",
+     "variants": [
+      "R2 L2 U2 L2 B2 D F2 R2 L2 U2 D R D2 L B' U2 F' U R2 D",
+      "y R B2 R' U2 R L2 U B U R U' F U' R L U' F D F R' U' y'",
+      "B L2 B' U2 B F2 U L U B U' R U' B F U' R D R B' U'"
+     ],
+     "summary": "Авангард · 20 ходов. Цвета центров после сборки — белый сверху, зелёный спереди.",
+     "module": "TwistForge"
+    },
+    {
+     "index": 62,
+     "id": "PATTERNS-62",
+     "kind": "article",
+     "pattern": true,
+     "title": "Угловые кольца",
+     "group": "Авангард",
+     "patternFaces": "540401012021213135201420342423235351054543432504150315",
+     "variants": [
+      "D R2 U F2 L2 B2 U' F2 D' R2 F' L2 D' U F2 L' F' B' R B2 U'",
+      "D L2 U B2 R2 F2 U' B2 D' L2 B' R2 D' U B2 R' B' F' L F2 U'"
+     ],
+     "summary": "Авангард · 21 ход. Цвета центров после сборки — белый сверху, зелёный спереди.",
+     "module": "TwistForge"
+    },
+    {
+     "index": 63,
+     "id": "PATTERNS-63",
+     "kind": "article",
+     "pattern": true,
+     "title": "Окна по вертикали",
+     "group": "Новая серия",
+     "patternFaces": "030030030111444111252525252303303303444111444525252525",
+     "variants": [
+      "M2 E2",
+      "L2 R2 D2 U2 z2"
+     ],
+     "summary": "Новая серия · 2 хода. Цвета центров после сборки — жёлтый сверху, зелёный спереди.",
+     "module": "TwistForge"
+    },
+    {
+     "index": 64,
+     "id": "PATTERNS-64",
+     "kind": "article",
+     "pattern": true,
+     "title": "Окна по горизонтали",
+     "group": "Новая серия",
+     "patternFaces": "030303030141141141252252252303030303414414414525525525",
+     "variants": [
+      "S2 M2",
+      "M2 S2"
+     ],
+     "summary": "Новая серия · 2 хода. Цвета центров после сборки — белый сверху, синий спереди.",
+     "module": "TwistForge"
+    },
+    {
+     "index": 65,
+     "id": "PATTERNS-65",
+     "kind": "article",
+     "pattern": true,
+     "title": "Встречные окна",
+     "group": "Новая серия",
+     "patternFaces": "000333000141414141222555222333000333414141414555222555",
+     "variants": [
+      "E2 S2",
+      "S2 E2"
+     ],
+     "summary": "Новая серия · 2 хода. Цвета центров после сборки — жёлтый сверху, синий спереди.",
+     "module": "TwistForge"
+    },
+    {
+     "index": 66,
+     "id": "PATTERNS-66",
+     "kind": "article",
+     "pattern": true,
+     "title": "Точки на шахматах",
+     "group": "Новая серия",
+     "patternFaces": "030313030141424141252505252303040303414151414525232525",
+     "variants": [
+      "M2 E2 S2 S' M' S M",
+      "x M2 S2 E2 E M' E' M x'"
+     ],
+     "summary": "Новая серия · 7 ходов. Цвета центров после сборки — красный сверху, белый спереди.",
+     "module": "TwistForge"
+    },
+    {
+     "index": 67,
+     "id": "PATTERNS-67",
+     "kind": "article",
+     "pattern": true,
+     "title": "Переплёт",
+     "group": "Новая серия",
+     "patternFaces": "000000030111111111222222252303333333444444444525555555",
+     "variants": [
+      "R L' U2 R' L F2",
+      "R U2 R' L F2 L'"
+     ],
+     "summary": "Новая серия · 6 ходов. Цвета центров после сборки — белый сверху, зелёный спереди.",
+     "module": "TwistForge"
+    },
+    {
+     "index": 68,
+     "id": "PATTERNS-68",
+     "kind": "article",
+     "pattern": true,
+     "title": "Карусель",
+     "group": "Новая серия",
+     "patternFaces": "000303000151111111242222222303333303424444444515555555",
+     "variants": [
+      "U R2 L2 D R2 L2 U2",
+      "M2 U M2 U M2 U M2 U"
+     ],
+     "summary": "Новая серия · 7 ходов. Цвета центров после сборки — белый сверху, зелёный спереди.",
+     "module": "TwistForge"
+    },
+    {
+     "index": 69,
+     "id": "PATTERNS-69",
+     "kind": "article",
+     "pattern": true,
+     "title": "Орбита",
+     "group": "Новая серия",
+     "patternFaces": "003033003141141141225225225330300330414414414255255255",
+     "variants": [
+      "R2 B2 F2 z2",
+      "S2 R2 S2 R2 S2 R2"
+     ],
+     "summary": "Новая серия · 4 хода. Цвета центров после сборки — жёлтый сверху, зелёный спереди.",
+     "module": "TwistForge"
     }
-   ],
-   "source_arrays": {
-    "titles": 3677478,
-    "icons": 3679470,
-    "descriptions": 3681073,
-    "urls": 3686378
-   },
-   "source_order": "Current APK constant arrays; original reference IDs and bytes retained in migration evidence."
+   ]
   },
   {
    "id": "ROZOV",
@@ -3170,13 +4034,11 @@
      "id": "MAIN3X3-5",
      "index": 5,
      "title": "Узоры на кубике",
-     "icon": "assets/images/main3x3/main_6.png",
      "kind": "submenu",
-     "source_title_offset": 2104552,
-     "source_offset": 1799391,
-     "source_html_sha256": "331be42ad3e4a2481076f261d866102f980ab0a86b43b419af50de12f5fe5edb",
-     "videoId": "",
-     "target_phase": "PATTERNS"
+     "target_phase": "PATTERNS",
+     "summary": "Галерея узоров и конструктор · 2×2 – 50×50",
+     "module": "TwistForge",
+     "patternFaces": "030303030141414141252525252303030303414141414525252525"
     }
    ],
    "source_arrays": {

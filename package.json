@@ -1,8 +1,9 @@
 {
   "name": "twistforge-mobile",
-  "version": "1.22.0",
+  "version": "1.23.0",
   "private": true,
   "scripts": {
+    "test:patterns": "node --test tests/patterns.test.mjs",
     "test:first": "node --test tests/first-*.test.mjs",
     "test:other": "node --test tests/other-*.test.mjs",
     "test:mods": "node --test tests/mods-*.test.mjs",

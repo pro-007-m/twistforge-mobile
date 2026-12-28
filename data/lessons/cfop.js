@@ -1,7 +1,7 @@
 (() => {
   'use strict';
   const {stages, intro}=window.TwistForgeCFOP;
-  const ids=['MAIN3X3-0','FIRST3-menu','MAIN3X3-3','MAIN3X3-4'];
+  const ids=['MAIN3X3-0','FIRST3-menu','MAIN3X3-3','MAIN3X3-4','MAIN3X3-5'];
   const name='КФОП (CFOP)';
   const destinations=['CROSS','F2L_CASES','OLL','PLL','COLL_CASES','ROUX'];
   const practice=['Cross · Уроки креста','41 случай F2L','57 случаев OLL','21 случай PLL','40 случаев COLL','Уроки Roux'];

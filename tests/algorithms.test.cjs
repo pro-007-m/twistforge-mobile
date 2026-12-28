@@ -156,19 +156,17 @@ test('formulas adjacent to Russian text and inside video links remain copyable',
   checkControls(container, 'linked formulas');
 });
 
-test('PATTERNS-8 creates all five independently copyable formulas with no label in the clipboard text', () => {
-  const patternPage = records.find(item => item.id === 'PATTERNS-8');
-  assert.ok(patternPage);
+// Exercise the generic rich-text parser independently of the interactive gallery.
+const sampleMoves = ["R2 F2 M2 B2 L2", "R U R' U'", "F R U R' U' F'", "M D' F L2 F' L", "R2 U D2 F R2"];
+const fixture = {id:'FIXTURE',title:'Примеры',items:[7,8].map(i=>({
+  id:'FIXTURE-'+i,kind:'article',title:'Пример '+i,html:sampleMoves.map(x=>'<p><b>'+x+'</b></p>').join('')
+}))};
+test('article creates five independently copyable formulas without labels', () => {
+  const patternPage = fixture.items[1];
   const container = article(patternPage.html);
   const before = sourceText(container);
   algorithms.prepare(container);
-  assert.deepEqual(formulas(container), [
-  "R2 F2 M2 B2 L2",
-  "(R2 F D R2 D' R B2 R' D R2 D' F') (R2 B2) y2 (R2 F D R2 D' R B2 R' D R2 D' F') (L2 F2) M2 S2",
-  "U' B2 L2 U M2 U' R2 F2 D F B R E R' B' R' E R2 E' R' F' B2 R2 B2 F2 S",
-  "M D' F L2 F' L",
-  "U' D L2 U B2 D2 B2 D2 L F' U D' R U' F2 L F' B'"
-]);
+  assert.deepEqual(formulas(container), sampleMoves);
   assert.equal(sourceText(container), before);
   checkControls(container, patternPage.id);
 });
@@ -201,8 +199,8 @@ test('blind entries match the 39 lessons and stay out of HTML algorithm extracti
   }
 });
 
-test('catalog-wide preparation preserves all 18 article texts, images and prior copyable sequences', async t => {
-  assert.equal(records.length, 18, 'Unexpected article corpus: review source migration before changing this count');
+test('catalog-wide preparation preserves remaining article texts, images and prior copyable sequences', async t => {
+  assert.equal(records.length, 1, 'Unexpected article corpus: review source migration before changing this count');
   const oldCandidate = text => {
     const value = text.trim();
     return value.length >= 7 && value.length <= 500 &&
@@ -275,10 +273,10 @@ test('catalog-wide preparation preserves all 18 article texts, images and prior 
   assert.equal(mods.length, 14);
   assert.equal(mods.flat().length, 105);
   assert.ok(mods.flat().every(lesson => lesson.alg && lesson.setup));
-  assert.equal(priorSequences, 17, 'Check the remaining HTML corpus and interactive replacements');
+  assert.equal(priorSequences, 0, 'Check the remaining HTML corpus and interactive replacements');
   assert.equal(squareSequences, 0, 'Check the remaining HTML corpus and interactive replacements');
-  assert.equal(formulaCount, 67, 'Check the remaining HTML corpus and interactive replacements');
-  assert.equal(pagesWithFormulas, 17, 'Check the remaining HTML corpus and interactive replacements');
+  assert.equal(formulaCount, 0, 'Check the remaining HTML corpus and interactive replacements');
+  assert.equal(pagesWithFormulas, 0, 'Check the remaining HTML corpus and interactive replacements');
   assert.equal(digest(read('catalog.json')), digest(catalogSource), 'Tests or preparation modified the source catalog');
   assert.equal(digest(read('trainer-data.json')), digest(trainerSource), 'Tests or preparation modified trainer source data');
   t.diagnostic(`${records.length} articles; ${pagesWithFormulas} pages with formulas; ${formulaCount} copy blocks; ${priorSequences} legacy, ${squareSequences} numeric and ${linkedSequences} linked sequences retained.`);
@@ -296,7 +294,7 @@ async function application(storage = {}) {
   window.fetch = async url => {
     const name = String(url).split('/').pop();
     assert.ok(name === 'catalog.json' || name === 'trainer-data.json', `Unexpected network request: ${url}`);
-    return { ok: true, json: async () => JSON.parse(name === 'catalog.json' ? catalogSource : trainerSource) };
+    return { ok: true, json: async () => {const data=JSON.parse(name === 'catalog.json' ? catalogSource : trainerSource); if(data.phases)data.phases.push(structuredClone(fixture)); return data;} };
   };
   for (const [key, value] of Object.entries(storage)) window.localStorage.setItem(key, value);
   window.eval(algorithmSource);
@@ -309,7 +307,7 @@ async function application(storage = {}) {
 test('real article integration copies exact selected formula and supplies focus controls', async () => {
   const { dom, window, copied } = await application();
   try {
-    window.RG2App.openItem('PATTERNS-8');
+    window.RG2App.openItem('FIXTURE-8');
     const container = window.document.querySelector('#article-body');
     assert.equal(blocks(container).length, 5);
     const expected = formulas(container)[2];
@@ -349,7 +347,7 @@ function assertFocused(container, index) {
 test('focus selects exactly one formula, switches and clears while all other formulas stay on the page', async () => {
   const { dom, window, copied } = await application();
   try {
-    window.RG2App.openItem('PATTERNS-8');
+    window.RG2App.openItem('FIXTURE-8');
     const container = window.document.querySelector('#article-body');
     const originalFormulas = formulas(container);
     const originalText = sourceText(container);
@@ -367,7 +365,7 @@ test('focus selects exactly one formula, switches and clears while all other for
     container.querySelectorAll('.focus-algorithm')[4].click();
     assertFocused(container, null);
     const stored = JSON.parse(window.localStorage.getItem('rg2.focusedAlgorithms'));
-    assert.equal(stored['item:PATTERNS-8'], undefined, 'Toggling off must remove the saved focus');
+    assert.equal(stored['item:FIXTURE-8'], undefined, 'Toggling off must remove the saved focus');
   } finally { dom.window.close(); }
 });
 
@@ -377,20 +375,20 @@ test('the first formula focus persists per article, survives reader size changes
   const expected = "R2 F2 M2 B2 L2";
   try {
     const { window } = first;
-    window.RG2App.openItem('PATTERNS-8');
+    window.RG2App.openItem('FIXTURE-8');
     let container = window.document.querySelector('#article-body');
     container.querySelector('.focus-algorithm').click(); // The stable index is the string "0".
     assertFocused(container, 0);
     const stored = JSON.parse(window.localStorage.getItem('rg2.focusedAlgorithms'));
-    assert.equal(stored['item:PATTERNS-8'].id, '0');
-    assert.equal(stored['item:PATTERNS-8'].formula, expected);
+    assert.equal(stored['item:FIXTURE-8'].id, '0');
+    assert.equal(stored['item:FIXTURE-8'].formula, expected);
     window.document.querySelector('[data-reader="large"]').click();
     assert.ok(container.classList.contains('reader-large'));
     assertFocused(container, 0);
-    window.RG2App.navigate({ type: 'phase', id: 'PATTERNS' });
-    window.RG2App.openItem('PATTERNS-7');
+    window.RG2App.navigate({ type: 'phase', id: 'FIXTURE' });
+    window.RG2App.openItem('FIXTURE-7');
     assertFocused(window.document.querySelector('#article-body'), null);
-    window.RG2App.openItem('PATTERNS-8');
+    window.RG2App.openItem('FIXTURE-8');
     container = window.document.querySelector('#article-body');
     assertFocused(container, 0);
     assert.equal(container.querySelector('.is-focused .algorithm-code').textContent, expected);
@@ -401,7 +399,7 @@ test('the first formula focus persists per article, survives reader size changes
   } finally { first.dom.window.close(); }
   const reloaded = await application(storage);
   try {
-    reloaded.window.RG2App.openItem('PATTERNS-8');
+    reloaded.window.RG2App.openItem('FIXTURE-8');
     const container = reloaded.window.document.querySelector('#article-body');
     assertFocused(container, 0);
     assert.equal(container.querySelector('.is-focused .algorithm-code').textContent, expected);
@@ -410,19 +408,19 @@ test('the first formula focus persists per article, survives reader size changes
 });
 
 test('saved focus follows an exact formula when its index changes and ignores stale move text', async () => {
-  const expected = "U' D L2 U B2 D2 B2 D2 L F' U D' R U' F2 L F' B'";
+  const expected = sampleMoves[4];
   const moved = await application({
-    'rg2.focusedAlgorithms': JSON.stringify({ 'item:PATTERNS-8': { id: '99', formula: expected } }),
+    'rg2.focusedAlgorithms': JSON.stringify({ 'item:FIXTURE-8': { id: '99', formula: expected } }),
   });
   try {
-    moved.window.RG2App.openItem('PATTERNS-8');
+    moved.window.RG2App.openItem('FIXTURE-8');
     assertFocused(moved.window.document.querySelector('#article-body'), 4);
   } finally { moved.dom.window.close(); }
   const stale = await application({
-    'rg2.focusedAlgorithms': JSON.stringify({ 'item:PATTERNS-8': { id: '0', formula: 'R U changed source' } }),
+    'rg2.focusedAlgorithms': JSON.stringify({ 'item:FIXTURE-8': { id: '0', formula: 'R U changed source' } }),
   });
   try {
-    stale.window.RG2App.openItem('PATTERNS-8');
+    stale.window.RG2App.openItem('FIXTURE-8');
     assertFocused(stale.window.document.querySelector('#article-body'), null);
   } finally { stale.dom.window.close(); }
 });

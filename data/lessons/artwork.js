@@ -204,6 +204,10 @@
     });
   }
   function tile(item){
+    if(item.patternFaces){
+      const faces=[0,2,1].map(f=>item.patternFaces.slice(9*f,9*f+9).split('').map(v=>'WRGYOB'[v]).join(''));
+      return render('pattern:'+item.patternFaces,()=>cube({faces}));
+    }
     if(item.firstFaces)return render('first:'+item.id,()=>cube({faces:item.firstFaces}));
     if(item.other)return 'other/art/'+(item.target_phase||item.id)+'.png';
     if(item.mods)return 'mods/art/'+(item.target_phase||item.id)+'.png';
