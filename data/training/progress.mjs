@@ -48,7 +48,7 @@ export function mountProgress(host,ctx){
   }
   if(timed.length){$('[data-sub]').onchange=refresh;refresh();}
   for(const el of host.querySelectorAll('[data-day]'))el.onfocus=el.onpointerenter=el.onclick=()=>{$('[data-day-label]').textContent=el.dataset.day;};
-  for(const el of host.querySelectorAll('[data-repeat]'))el.onclick=()=>{const {last}=topics[+el.dataset.repeat];go(last.id,last.params);};
+  for(const el of host.querySelectorAll('[data-repeat]'))el.onclick=()=>{const {last}=topics[+el.dataset.repeat];if(last.mode==='library'&&last.libraryId)globalThis.RG2App.openItem(last.libraryId);else go(last.id,last.params);};
   if($('[data-start]'))$('[data-start]').onclick=()=>go('recognition',{});
   $('[data-save]').onclick=()=>download(ctx);
   $('[data-load]').onclick=()=>upload(ctx);

@@ -52,7 +52,7 @@ def check(root=ROOT, apply=False):
     assets = data / "assets"
     records_path = root / "tests/reference/lessons.json"
     manifest_path = root / "tests/reference/assets/original-assets-manifest.json"
-    for path in (records_path, manifest_path, assets, data / "catalog.json", data / "trainer-data.json"):
+    for path in (records_path, manifest_path, data / "catalog.json", data / "trainer-data.json"):
         plain(root, path)
 
     def read(path):
@@ -63,6 +63,8 @@ def check(root=ROOT, apply=False):
     baseline, manifest = read(records_path), read(manifest_path)
     known = baseline["lessons"]
     retired = set(baseline.get("retired", []))
+    if assets.exists() or assets.is_symlink() or manifest:
+        plain(root, assets)
     inventory = {row["path"]: row for row in manifest}
     require(len(inventory) == len(manifest), "Duplicate resource")
     require({p.relative_to(assets).as_posix() for p in assets.rglob("*") if p.is_file()} == inventory.keys(),

@@ -165,6 +165,7 @@ def main():
     by_offset = {page["source_offset"]: page["source_html_sha256"] for page in pages}
     assert all(by_offset[page["source_offset"]] == page["source_html_sha256"] for page in pages)
     assert len(pages) == sum("visibleTextSha256" in row for row in originals.values())
+    assert not originals and not manifest and not reference["reserved"] and not pages
     assert len(originals) + len(retired) == 302
     assert all(not row["path"].startswith(("images/main3x3/begin/", "images/main3x3/rozov/", "images/main3x3/accel/", "images/main3x3/blind/", "images/azbuka/", "images/main_other/megaminx"))
                and row["path"] != "images/main3x3/main_5.png" for row in manifest)

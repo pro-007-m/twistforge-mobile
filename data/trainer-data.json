@@ -1,9 +1,4 @@
 {
- "provenance": {
-  "apk": "base.apk",
-  "geometry_reference": "https://github.com/Tohaman/RG2.kotlin.new",
-  "note": "Источники названий PLL, азбук и таблиц соответствия наклеек для сборки вслепую."
- },
  "pll": [
   {
    "name": "Ua",

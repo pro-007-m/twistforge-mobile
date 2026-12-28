@@ -1,7 +1,6 @@
 {
  "schemaVersion": 1,
  "appName": "TwistForge",
- "sourceVersion": "RG2F 4.241017.6",
  "categories": [
   {
    "title": "2X2",
@@ -9813,12 +9812,10 @@
   {
    "id": "ABOUT-0",
    "index": 0,
-   "title": "О программе и авторах",
-   "icon": "assets/icons/icon_rg2.png",
    "kind": "article",
-   "html": "    <p>Эта программа поможет вам научиться собирать кубик Рубика и многие другие шарнирные головоломки\n    разными методами.</p>\n    \n    <p>В программе использованы обучающие видео с моего канала\n    <a href=https://www.youtube.com/channel/UCpSUF7w376aCRRvzkoNoAfQ>RubicsGuide</a> в ютубе,\n    а также каналов\n    <a href=https://www.youtube.com/channel/UCcPBYu6k4XQPTxu2keyUDWw>Максима Чечнева,</a>\n    <a href=https://www.youtube.com/channel/UCtaSSWS3QfyhZWyNwoTalKQ>Яна Корзюка,</a>\n    <a href=https://www.youtube.com/user/fazrulz1/about>Феликса Земдегса</a>,\n    <a href=https://www.youtube.com/channel/UCqTVfT9JQqhA6_Hi_h_h97Q>Дилана Ванга</a> и\n    <a href=https://www.youtube.com/channel/UCgeAeUW_cb_avda0sBMUTmQ>Криса Олсона</a>.\n    Заходите, подписывайтесь и ставьте лайки.\n    </p>\n    \n    <p>Программа позволяет легче ориентироваться в используемых обучающих видео благодаря текстовому описанию, \n    в котором содержатся ссылки, позволяющие просматривать видео с определенного момента. А также содержаит алгоритмы \n    в виде формул, для быстрого их поиска в оффлайн режиме. Также вы можете делать для себя заметки (комментарии) к \n    каждому этапу.</p>\n    \n    <p>Даже если вы уже умеете собирать кубик, рекомендую изучить мою методику\n    или методику Максима для начинающих. Это поможет вам понять тот язык (\n    <a href=\"rg2://ytplay?time=11:15&link=8VCsFNFa5yM\"><b>\"Лондон\",</b></a>\n    <a href=\"rg2://ytplay?time=8:16&link=ku-FyZvD48Q\"><b>\"свет\"</b></a> и\n    <a href=\"rg2://ytplay?time=7:58&link=8VCsFNFa5yM\"><b>\"крыша\"</b></a>), который лежит\n    в основе видео и применяется в данной программе.</p>\n    \n    <p>Спасибо всем приславшим свои замечания и предложения по работе\n    программы, особенно Ивану Полканову, Денису Бондаревскому, Антону Очаковскому и Илье Богданову.\n    Отдельное спасибо Никите Степанову и Демиду Метельникову за помощь в написании гайдов.\n    Ну и конечно же Глебу Любичу, главному корректору текстов и просто генератору хороших идей. Надеюсь, что его проект\n    <a href=\"https://www.instagram.com/legkoporossii/\">#ЛегкоПоРоссии</a> будет развиваться.\n    Ребята, благодаря вам и вашей помощи, я сделал эту замечательную обучалку!\n    А так же, продолжаю её совершенствовать, улучшать и дополнять! Вместе мы сделаем её ещё лучше!\n    </p>\n    \n    <p>Информацию об ошибках, а так же свои пожелания по развитию программы, ссылки на интересные\n    видео, которые вы бы хотели видеть в программе, можете присылать мне на адрес\n    <a href=\"mailto:rubicsguide@yandex.ru?subject=RG2&body=Здравствуйте,%20Антон.\">rubicsguide@yandex.ru</a>.\n    </p>\n    \n    <p>Если вы хотите увидеть с чего все начиналось, можете скачать вот\n    <a href=\"https://www.dropbox.com/s/zoiiwewwkoalwmg/rg1.apk?dl=0\">по этой ссылке</a>\n    самую первую версию программы для Android (от 11.07.2017).</p>\n    \n    <br/>\n    <br/>\n    <p>Антон Розов<br/>\n    <a href=\"mailto:rubicsguide@yandex.ru?subject=Вопрос%20по%20RG2&body=Здравствуйте,%20Антон.\">rubicsguide@yandex.ru</a></p>\n    <br/>\n    <br/>\n    <br/>\n    \n  ",
-   "source_offset": 263796,
-   "source_html_sha256": "6720a79b7442f0525061c216f5b8d57d1d15563bbd0d28c9d96b248163665ecd"
+   "module": "TwistForge",
+   "title": "О TwistForge",
+   "summary": "Павел · Автор приложения TwistForge. Библиотека головоломок, пошаговые разборы и тренировки."
   }
  ],
  "phaseAliases": {
@@ -9835,16 +9832,6 @@
  },
  "toolsPhase": "GAMES",
  "defaultPhase": "MAIN3X3",
- "provenance": {
-  "apkSha256": "401C4AED132F05A773A68FC61D2003F00FB5DF6035BD03F7855757988B7396F7",
-  "dataSource": "Exact serialized strings and ordered String arrays from original APK Dart2.17.6 snapshot",
-  "stringReferenceBase": 1026,
-  "stringTypeArgumentsReference": 46085,
-  "categoryArrayOffsets": [
-   3671413,
-   3671432
-  ]
- },
  "course": {
   "name": "CFOP",
   "author": "Павел",

@@ -395,38 +395,51 @@ public final class OfflineSmokeInstrumentation extends Instrumentation {
                     getContext().getAssets().open("original-assets-manifest.json"), "UTF-8")) {
                 inventory = new JSONArray(reader.useDelimiter("\\A").next());
             }
-            if (inventory.length() == 0) throw new AssertionError("Empty asset inventory");
-            JSONArray sample = new JSONArray();
-            for (int i = 0; i < 6; i++) sample.put(inventory.getJSONObject(i * (inventory.length() - 1) / 5));
-            JSONObject catalogDetails = runJs("const sample=" + sample + ";const assetCount=" + inventory.length() + ";" + """
+            if (inventory.length() != 0 || getTargetContext().getAssets().list("www/assets").length != 0) throw new AssertionError("Legacy assets shipped");
+            JSONObject catalogDetails = runJs("""
                 const a=RG2App,c=a.catalog;
                 const pairs=c.phases.some(p=>p.id==='F2L_CASES');
                 const coll=c.phases.some(p=>p.id==='COLL_CASES');
                 const phaseCount=86+Number(pairs)+Number(coll);
                 const itemCount=912+(pairs?42:0)+(coll?40:0);
                 if(c.phases.length!==phaseCount||a.items.size!==itemCount)throw Error('catalog counts '+c.phases.length+'/'+a.items.size);
-                const checked=[];
-                for(const asset of sample){
-                  const url=new URL('assets/'+asset.path,location.href),r=await fetch(url);
-                  if(!r.ok||url.origin!==location.origin)throw Error('local image '+asset.path+' HTTP '+r.status);
-                  const bytes=await r.arrayBuffer();if(bytes.byteLength!==asset.bytes)throw Error('image length '+asset.path);
-                  const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
-                  if(hash!==asset.sha256)throw Error('image hash '+asset.path);checked.push(asset.path);
-                }
+                const about=a.items.get('ABOUT-0');
+                if(!about||about.module!=='TwistForge'||about.html||about.icon)throw Error('Legacy About page');
                 const modules=[];
                 for(const path of ['trainer-data.json','solver/core.mjs','solver/tool.mjs','solver/worker.mjs','solver/vendor/three.module.js',
-                    'patterns/studio.mjs','patterns/view.mjs','patterns/player.mjs','patterns/editor.mjs','patterns/engine.mjs','patterns/short.mjs','patterns/worker.mjs','first/engine.mjs','first/course.mjs','first/lessons.mjs','first/player.mjs','pocket/advanced.json','pocket/player.mjs','pocket/blind.mjs']){
+                    'library/view.mjs','library/model.mjs','library/portable.mjs','library/sources.mjs','library/style.css','patterns/studio.mjs','patterns/view.mjs','patterns/player.mjs','patterns/editor.mjs','patterns/engine.mjs','patterns/short.mjs','patterns/worker.mjs','first/engine.mjs','first/course.mjs','first/lessons.mjs','first/player.mjs','pocket/advanced.json','pocket/player.mjs','pocket/blind.mjs']){
                   const r=await fetch(path);if(!r.ok)throw Error(path+' HTTP '+r.status);
                   const type=r.headers.get('content-type')||'',text=await r.text();
                   if(!text.length||(/\\.(mjs|js)$/.test(path)&&!/(javascript|ecmascript)/i.test(type)))throw Error('module MIME '+path+': '+type);
                   modules.push({path,type,bytes:text.length});
                 }
-                return {phases:c.phases.length,items:a.items.size,assetManifest:assetCount,sampledImageSha256:checked,modules};
+                return {phases:c.phases.length,items:a.items.size,assetManifest:0,modules};
                 """, 16000);
             if (targetVersionCode >= 10) {
                 catalogDetails.put("training3x3", verifyTrainingMenu());
                 screenshot("01-cfop-guide-portrait");
             }
+            catalogDetails.put("library", runJs("""
+                const field=document.querySelector('#global-search');
+                field.click();
+                const queries=['снеж','Снежинка','снежинк','нежин','3x3 снеж','snowf','олл20'];
+                for(const q of queries){
+                  field.value=q;
+                  field.dispatchEvent(new Event('input',{bubbles:true}));
+                  if(!document.querySelector('.lib-output [data-open-item="OLL-0"]'))throw Error('Live search '+q);
+                }
+                field.value='F2L';
+                field.dispatchEvent(new Event('input',{bubbles:true}));
+                if(!document.querySelector('.lib-output [data-open-item^="F2L"]'))throw Error('F2L search');
+                document.querySelector('[data-lib="visual"]').click();
+                if(document.querySelectorAll('.lib-cell').length!==54)throw Error('3x3 search');
+                const size=document.querySelector('.lib-visual [data-field="n"]');
+                size.value='2';size.dispatchEvent(new Event('change',{bubbles:true}));
+                if(document.querySelectorAll('.lib-cell').length!==24)throw Error('2x2 search');
+                document.querySelector('[data-lib="saved"]').click();
+                if(!document.querySelector('[data-local]'))throw Error('Favorites entry');
+                return {live:queries.length+1,visual:[54,24],favorites:true};
+                """, 15000));
             record("catalog-and-local-resources", catalogDetails);
 
             JSONObject homeDetails = runJs("""

@@ -344,3 +344,23 @@ body.mobile-device .fv-flat button{min-height:0;min-width:0;width:100%;padding:0
 body.mobile-device .four-sol-face>div{aspect-ratio:1}
 body.mobile-device .four-sol-net:not(.four-sol-single) .four-sol-face button{font-size:clamp(8px,2.4vw,14px)}
 body.mobile-device .four-sol-net.four-sol-single{max-width:260px}
+
+/* A sticker must fit its own grid track even at compact phone widths. */
+body.mobile-device .tf-library .lib-cell,
+body.mobile-device .tf-library .lib-colors button{min-height:0;min-width:0;width:100%;height:auto;align-self:start;line-height:1}
+body.mobile-device .lib-net{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+body.mobile-device .lib-face{grid-template-columns:repeat(var(--n),minmax(0,1fr));padding:2px;gap:2px}
+body.mobile-device .lib-colors{grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
+body.mobile-device .lib-visual{padding:10px}
+body.mobile-device .lib-visual .lib-paint h3{margin:8px 0 3px}
+body.mobile-device .lib-paint p{font-size:13px;line-height:1.4}
+body.mobile-device:has(.tf-library) .tf-review-launcher{top:9px;bottom:auto;right:12px;width:44px;height:44px;padding:5px;border-radius:12px;justify-content:center;box-shadow:none}
+body.mobile-device:has(.tf-library) .tf-review-launcher :is(span,small){position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+body.mobile-device:has(.tf-library):has(.tf-review-launcher:not([hidden])) .toolbar-leading{padding-right:52px}
+
+body.mobile-device .tf-library .lib-cell.no-yellow{background-color:var(--lib-blank);background-image:linear-gradient(135deg,transparent 45%,#202839 46% 54%,transparent 55%)}
+body.mobile-device .lib-visual .lib-colors{margin-top:11px;margin-bottom:0}
+body.mobile-device .tf-library .lib-paint .primary{margin-top:0}
+body.mobile-device .lib-head:has(.lib-visual) .eyebrow{display:none}
+body.mobile-device .lib-head:has(.lib-visual) h1{margin-top:0}
+body.mobile-device .lib-head:has(.lib-visual) .lib-visual{margin-top:12px}

@@ -128,7 +128,7 @@ public final class MainActivity extends Activity {
             getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
                 android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT, this::handleBack);
         }
-        webView.loadUrl(START_URL + (BuildConfig.DEBUG && getPackageName().endsWith(".preview") ? "#view=phase&id=PATTERNS" : ""));
+        webView.loadUrl(START_URL + (BuildConfig.DEBUG && getPackageName().endsWith(".preview") ? "#view=search" : ""));
     }
 
     @SuppressWarnings("deprecation")
@@ -283,7 +283,7 @@ public final class MainActivity extends Activity {
                 if (!openExternal(data.getString("url"))) throw new IllegalArgumentException();
                 break;
             case "export-training":
-                beginExport(data.getString("text"), "TwistForge-progress.json", DocumentKind.TRAINING);
+                beginExport(data.getString("text"), data.optBoolean("libraryOnly") ? "TwistForge-library.json" : "TwistForge-progress.json", DocumentKind.TRAINING);
                 break;
             case "import-training":
                 beginImport(DocumentKind.TRAINING);

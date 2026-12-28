@@ -1,22 +1,8 @@
 {
-  "lessons": {
-    "ABOUT-0": {
-      "sha256": "3ba2b72a0873704d7ae2ead04a6b7a6a82d198a639d12b51f758cf651eedf7fd",
-      "assets": [
-        "icons/icon_rg2.png"
-      ],
-      "visibleTextSha256": "4b667404aaa9820e25eaec8b981d0579a6655804e8e27fe5c43e108b8916a0a3"
-    }
-  },
-  "reserved": [
-    "images/big_main/begin_5x5/v5x5_begin_10.png",
-    "images/big_main/begin_5x5/v5x5_begin_9_2.png",
-    "images/big_main/big_cubes/freeslice_10.png",
-    "images/big_main/big_cubes/paritet_4.png",
-    "images/main_other/main_pyraminx/pyraminx.png",
-    "sounds/metronom.mp3"
-  ],
+  "lessons": {},
+  "reserved": [],
   "retired": [
+    "ABOUT-0",
     "ACCEL-0",
     "ACCEL-1",
     "ACCEL-10",

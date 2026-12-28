@@ -64,3 +64,7 @@ The separately attributed **RCube** backend adapts ShellPuppy/RCube revision `c0
 ## Packaged notices and scope
 
 The Android build includes `data/licenses/NOTICE.txt` and copies of component licenses. It keeps attribution for imported materials. Replaced lessons use TwistForge modules. These notices document identified sources and the limits of the audit. Distribution requirements still depend on the channel.
+
+## Trainer reference data
+
+Russian PLL aliases, blindfold alphabets and sticker mapping retain the historical RG2F 4.241017.6 reference (Rozov Anton, https://github.com/Tohaman/RG2.kotlin.new). Legacy lesson pages and bundled illustrations have been retired. Existing identifiers are retained for compatibility.

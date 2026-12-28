@@ -55,12 +55,12 @@ export function mount(host,ctx){
     const params=base?.own?{edit:base.id}:base?{base:base.id,variant:base.options.findIndex(o=>o.formula===formula)}:{};
     navigate({type:'item',id:'PATTERNS-16',size:base?.n||n,params});
   }
-  const star=row=>row.own?'':`<button class="pt-star card-favorite" aria-label="Избранное · ${ctx.esc(row.title)}" aria-pressed="${favorites.has(row.id)}" data-favorite="${row.id}">${icon('star')}</button>`;
+  const star=row=>`<button class="pt-star card-favorite" aria-label="Избранное · ${ctx.esc(row.title)}" aria-pressed="${favorites.has(row.id)}" data-favorite="${row.id}">${icon('star')}</button>`;
   const env={...ctx,n,built,mine,host,gallery,open,create,star,filters,
     q:sel=>host.querySelector(sel),all:sel=>[...host.querySelectorAll(sel)],
     back:`<button class="pt-back" data-gallery>${icon('back')} Все узоры</button>`,
     goCube:(size,scramble)=>navigate({type:'tool',id:'virtual-puzzles',kind:'cube',size,source:'patterns',scramble}),
-    remove(id){saveOwn(getOwn().filter(r=>r.id!==id));filters.tab='mine';gallery();},
+    remove(id){if(favorites.has(id))ctx.toggleFavorite?.(id);saveOwn(getOwn().filter(r=>r.id!==id));filters.tab='mine';gallery();},
     store(data){
       const rows=getOwn().filter(r=>r.id!==data.id);
       saveOwn([data,...rows]);

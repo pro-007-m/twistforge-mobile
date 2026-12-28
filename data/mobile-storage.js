@@ -86,7 +86,7 @@
     for(const entry of entries){
       if(!Array.isArray(entry)||entry.length!==2)fail('содержимое копии');
       const [key,raw]=entry;
-      if(!backupKey(key)||key.split('.').some(part=>!part||forbidden.has(part))||seen.has(key))fail('ключи RG2');
+      if(!backupKey(key)||key.split('.').some(part=>!part||forbidden.has(part))||seen.has(key))fail('ключи резервной копии');
       if(typeof raw!=='string'||raw.length>MAX_VALUE_CHARS||(total+=key.length+raw.length)>MAX_TOTAL_CHARS)fail('размер копии');
       seen.add(key);
       if(key==='twistforge.patterns.v1'){
@@ -105,6 +105,11 @@
       if(key.startsWith('twistforge.training.')){
         const v=json(raw,'тренировки');
         if(!isObject(v)&&!Array.isArray(v))fail('тренировки');
+        if(key==='twistforge.training.library.v1'){
+          if(!Array.isArray(v.groups)||v.groups.length>100||!v.groups.every(g=>isObject(g)&&/^g-[\w-]{1,60}$/.test(g.id)&&text(g.name,48,false)&&arrayOf(id)(g.ids)&&g.ids.length<=2500)||
+            !arrayOf(id)(v.recent)||v.recent.length>24||!arrayOf(id)(v.queries)||v.queries.length>10||!isObject(v.marks)||
+            Object.keys(v.marks).length>2500||!Object.values(v.marks).every(m=>isObject(m)&&integerIn(m.stage,0,3)&&finite(m.at)))fail('личная библиотека');
+        }
         if(key.endsWith('.journal.v1')&&(!Array.isArray(v)||v.length>2400||!v.every(x=>isObject(x)&&finite(x.at)&&text(x.id,64,false)&&text(x.label,140))))fail('журнал тренировок');
         if(key.endsWith('.totals.v1')&&(!isObject(v)||!Object.values(v).every(x=>isObject(x)&&[x.tries,x.hits,x.judged,x.time].every(n=>finite(n)&&n>=0))))fail('итоги тренировок');
         if(key.endsWith('.bookmarks.v1')&&(!isObject(v)||!Object.values(v).every(x=>isObject(x)&&text(x.title,142)&&isObject(x.params)&&text(x.id,64,false))))fail('закладки');
@@ -127,7 +132,7 @@
       else if(/^[\s]*[\[{]/.test(raw)){
         // Unknown keys may use raw strings, but a JSON object must not hide
         // prototype pollution or an excessively nested structure for future code.
-        try{safeTree(JSON.parse(raw),'дополнительные данные RG2');}catch(error){if(error.message?.startsWith('В копии'))throw error;}
+        try{safeTree(JSON.parse(raw),'дополнительные данные TwistForge');}catch(error){if(error.message?.startsWith('В копии'))throw error;}
       }
     }
     return entries;

@@ -1,4 +1,4 @@
-RG2 MOBILE — THIRD-PARTY SOURCE NOTICES
+TwistForge Mobile — Third-party source notices
 
 This is a component attribution summary, not a blanket license for the APK.
 
@@ -6,7 +6,7 @@ Desktop foundation:
 RG2 Desktop commit 533007b98fa815fc77762dac8e2008ac639b4e53
 https://github.com/pro-007-m/rg2-desktop/tree/533007b98fa815fc77762dac8e2008ac639b4e53
 
-Original library snapshot:
+Historical library reference for PLL aliases, blindfold alphabets and sticker mapping:
 RG2F 4.241017.6, package ru.tohaman.rg2.
 Original public author attribution: Copyright Rozov Anton.
 Apache-licensed reference: Tohaman/RG2.kotlin, commit
@@ -17,7 +17,7 @@ The original license is included as Apache-2.0-RG2.txt, without modification.
 Audit scope: 442 of 505 unique teaching strings correspond to that older
 Apache-licensed snapshot under limited normalization; 63 later HTML lessons
 were not matched. The audit covered 2,063 assets in the original APK.
-Retained assets are verified against their original SHA-256 digests.
+The legacy pages and illustrations have since been removed.
 Their correspondence to older licensed drawable XML has not been verified
 by geometry or pixels. Same filenames alone do not prove that correspondence.
 No blanket Apache license is asserted for the unmatched lessons or images.

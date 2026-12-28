@@ -8,7 +8,7 @@
   const icon = (name, cls = '') => `<svg class="${esc(cls)}" aria-hidden="true"><use href="#i-${esc(name)}"/></svg>`;
   const read = (key, fallback) => { try { const value=localStorage.getItem(key); return value === null ? fallback : JSON.parse(value); } catch { return fallback; } };
   const write = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch {} };
-  const APP_VERSION='1.23.0';
+  const APP_VERSION='1.24.0';
   const UPDATE_RELEASE_URL='https://github.com/pro-007-m/twistforge-mobile/releases/latest';
   const updateState={status:'idle',currentVersion:APP_VERSION};
   function refreshUpdateControls(){const label=$('#app-version');if(label)label.textContent='TwistForge · Android '+APP_VERSION;}
@@ -33,7 +33,7 @@
   }
   let modelImageSettings=normalizeModelImageSettings(read(MODEL_IMAGE_KEY,{}));
   write(MODEL_IMAGE_KEY,modelImageSettings);
-  let catalog = null, trainerData = null, route = null, toolDisposer = null, toastTimer = null, searchTimer = null;
+  let catalog = null, trainerData = null, route = null, toolDisposer = null, toastTimer = null, liveSearch = null;
   let historyIndex = 0, historyMax = 0, nativeDark, searchIndex = [], bootError = null;
   let favorites = new Set(read('rg2.favorites', []));
   if(favorites.delete('BIG_CUBES-1'))favorites.add('BEGIN_5X5-8');
@@ -166,7 +166,12 @@
       const item={...entry,id:String(entry.id ?? `extra-${index}`),index:entry.index ?? index,kind:entry.kind || 'article',phaseId:entry.phaseId || '__EXTRAS__',title:entry.title || `Материал ${index+1}`};
       extraItems.push(item);if(!items.has(item.id))items.set(item.id,item);
     });
-    searchIndex=[...items.values()].filter(item=>!course?.hidden.has(item.id)&&item.id!=='BIG_CUBES-1'&&item.id!=='MAIN_OTHER-0'&&item.id!=='MAIN_OTHER-1').map(item=>({item,title:norm(item.title),text:plain(item.summary||item.html),path:(isAboutItem(item)?[{title:'Настройки'},{title:'О программе и авторах'}]:phaseTrail(item.phaseId)).map(p=>p.title).join(' / ')}));
+    searchIndex=[...items.values()].filter(item=>!course?.hidden.has(item.id)&&item.id!=='BIG_CUBES-1'&&item.id!=='MAIN_OTHER-0'&&item.id!=='MAIN_OTHER-1'&&(!training||item.id!=='GAMES-3')).map(item=>({item,title:norm(item.title),text:plain([item.summary,item.html].filter(Boolean).join(' ')),path:(isAboutItem(item)?[{title:'Настройки'},{title:'О TwistForge'}]:phaseTrail(item.phaseId)).map(p=>p.title).join(' / ')}));
+    for(const {id,description} of training?.definitions||[]){
+      if(['scramble','timer'].includes(id))continue;
+      const item=savedLesson('practice:'+id);
+      searchIndex.push({item,text:description,path:'Тренажёры'});
+    }
     for(const entry of searchIndex.slice()){
       const it=entry.item;
       if(it.dodeca&&it.bySize){
@@ -183,7 +188,7 @@
       entry.title=norm('6×6 '+it.title);
       searchIndex.push({item:odd,title:norm(odd.title),text:plain(it.oddSummary),path:'Большие кубы / 7×7 · Все нечётные'});
     }
-    searchIndex.forEach(entry=>{entry.normalizedText=norm(entry.text);});
+
   }
   function phaseTrail(phaseId) {
     if(phaseId==='COLL_CASES' && route?.source==='tools')return [{title:'Тренажёры',route:{type:'tools'}},{title:phases.get(phaseId).title,route:{type:'phase',id:phaseId}}];
@@ -239,14 +244,16 @@
     try{const p=JSON.parse(params.get('practice'));if(p&&typeof p==='object'&&!Array.isArray(p))result.params=p;}catch{}
     return result;
   }
-  function navigate(value,{replace=false,restoreScroll=false}={}) {
+  function navigate(value,{replace=false,restoreScroll=false,typing=false}={}) {
     if(!catalog)return;const next=normalizeRoute(value);
     if(route?.source==='tools' && (next.id==='COLL_CASES'||items.get(next.id)?.phaseId==='COLL_CASES'))next.source='tools';
     if(route && JSON.stringify(route)===JSON.stringify(next)){if(!restoreScroll)$('#workspace').scrollTop=0;return;}
     route=next;
     if(!replace){historyIndex++;historyMax=historyIndex;}
     history[replace?'replaceState':'pushState']({rg2:true,route,index:historyIndex},'',hashFor(route));
-    write('rg2.lastRoute',route);render();
+    write('rg2.lastRoute',route);
+    if(typing&&liveSearch&&route.type==='search')liveSearch.updateQuery(route.q);
+    else render();
     $('#sidebar').classList.remove('expanded');
     if(!restoreScroll)$('#workspace').scrollTop=0;
   }
@@ -256,6 +263,12 @@
     return title.replace(/[67]×[67]/g,`${size}×${size}`).replace(/[67]BLD/g,size+'BLD');
   }
   function savedLesson(key) {
+    if(String(key).startsWith('practice:')){
+      const tool=training?.def?.(key.slice(9));
+      if(tool)return {id:key,title:tool.title,summary:tool.description,kind:'training',dest:tool.id,tool:tool.art};
+      return;
+    }
+    if(String(key).startsWith('own-'))return training?.ownPattern?.(read,key);
     if(String(key).startsWith('exercise:'))return training?.saved(String(key));
     const dd=/^dd:(\d+):([\w-]+)$/.exec(key);
     if(dd){
@@ -280,6 +293,7 @@
   }
   function openItem(id) {
     const item=savedLesson(String(id));if(!item){toast('Материал не найден.');return;}
+    if(item.own)return navigate({type:'item',id:'PATTERNS-16',size:item.n,params:{own:item.id}});
     if(item.kind==='training')return goTraining(item.dest,item.params);
     if(item.dodeca){
       const size=item.dodecaSize||undefined;
@@ -429,7 +443,7 @@
     toolDisposer=()=>controller.abort();
     $('#content').replaceChildren(host);
     import('./patterns/studio.mjs').then(mod=>{
-      if(!signal.aborted)mod.mount(host,{phase,item,route,signal,icon,esc,toast,favorites,navigate,copy:copyText});
+      if(!signal.aborted)mod.mount(host,{phase,item,route,signal,icon,esc,toast,favorites,navigate,toggleFavorite,copy:copyText});
     }).catch(error=>{if(!signal.aborted)host.textContent='Не удалось открыть узоры. '+error.message;});
   }
   function renderFirst(phase,item){
@@ -559,9 +573,21 @@
     setBreadcrumbs([{title:'Материал не найден'}]);
     $('#content').innerHTML=`<div class="page-heading"><h1 class="page-title">Материал не найден</h1></div>`+emptyState('Вернёмся к обучалкам','Этот материал сейчас недоступен. Другие разделы можно открыть в меню.',`<button class="action-button" data-route="${esc(JSON.stringify(defaultRoute()))}">${icon('back')} К обучалкам</button>`);
   }
-  function renderFavorites() {
-    setBreadcrumbs([{title:'Избранное'}]);const saved=[...favorites].map(savedLesson).filter(Boolean);
-    $('#content').innerHTML=hero('Избранное','Любимые обучалки и алгоритмы — всегда под рукой.','favorites','Личная библиотека')+(saved.length?`<div class="section-heading"><h2>Сохранённые материалы</h2><span>${saved.length}</span></div><div class="menu-grid">${saved.map((item,index)=>card(item,index)).join('')}</div>`:emptyState('Сохраните первый алгоритм','Нажмите на звёздочку у обучалки или статьи. Сохранённые материалы появятся здесь.',`<button class="action-button" data-route="${esc(JSON.stringify(defaultRoute()))}">Открыть обучалки ${icon('arrow')}</button>`));
+  const libraryState={};
+  function renderLibrary(){
+    const saved=route.type==='favorites';
+    setBreadcrumbs([{title:saved?'Избранное':'Поиск'}]);
+    const host=document.createElement('section');
+    host.className='tf-library';
+    $('#content').replaceChildren(host);
+    const library=training.library(host,{...trainingContext(),route,read,write,savedLesson,lessonsUI,
+      state:libraryState,entries:searchIndex,search:$('#global-search'),fetchData:async url=>{
+        const result=await fetch(url);
+        if(!result.ok)throw Error('Не удалось открыть '+url);
+        return result.json();
+      }});
+    liveSearch=saved?null:library;
+    toolDisposer=()=>{liveSearch=null;library.dispose();};
   }
   function renderExtras() {
     setBreadcrumbs([{title:'Дополнительные материалы'}]);
@@ -684,7 +710,7 @@
     if(item.phaseId==='BLIND')return renderBlindCourse(item);
     const backRoute=isAboutItem(item)?{type:'settings'}:item.phaseId==='__EXTRAS__'?{type:'extras'}:{type:'phase',id:item.phaseId};
     const saved=favorites.has(item.id),video=videoLink(item);
-    $('#content').innerHTML=`<div class="article-layout"><button class="back-link" data-route="${esc(JSON.stringify(backRoute))}">${icon('back')} ${esc(trail.slice(-1)[0]?.title || 'К разделу')}</button><header class="page-heading article-heading"><div><div class="eyebrow">${esc(trail.slice(-1)[0]?.title || 'Обучалка')}</div><h1 class="page-title">${esc(item.title)}</h1></div><div class="article-actions"><div class="page-size-controls" aria-label="Размер текста"><button class="icon-button" data-reader="small" title="Мелкий текст" aria-label="Мелкий текст">A−</button><button class="icon-button" data-reader="normal" title="Обычный текст" aria-label="Обычный текст">A</button><button class="icon-button" data-reader="large" title="Крупный текст" aria-label="Крупный текст">A+</button></div><button class="action-button ${saved?'saved':''}" data-favorite="${esc(item.id)}" aria-pressed="${saved}">${icon(saved?'check':'star')}<span>${saved?'В избранном':'В избранное'}</span></button></div></header>${video?`<div class="article-video"><a class="action-button" href="${esc(video)}" target="_blank" rel="noopener noreferrer">${icon('play')} Открыть видеоурок ${icon('arrow')}</a></div>`:''}<article class="article-body reader-${esc(readerSize)}" id="article-body"></article><div id="article-pagination"></div><div class="article-source">${icon('book')} ${isAboutItem(item)?'Исходная библиотека · RG2 / RubicsGuide. Автор гайда TwistForge · Павел':'Материалы · RubicsGuide'}</div></div>`;
+    $('#content').innerHTML=`<div class="article-layout"><button class="back-link" data-route="${esc(JSON.stringify(backRoute))}">${icon('back')} ${esc(trail.slice(-1)[0]?.title || 'К разделу')}</button><header class="page-heading article-heading"><div><div class="eyebrow">${esc(trail.slice(-1)[0]?.title || 'Обучалка')}</div><h1 class="page-title">${esc(item.title)}</h1></div><div class="article-actions"><div class="page-size-controls" aria-label="Размер текста"><button class="icon-button" data-reader="small" title="Мелкий текст" aria-label="Мелкий текст">A−</button><button class="icon-button" data-reader="normal" title="Обычный текст" aria-label="Обычный текст">A</button><button class="icon-button" data-reader="large" title="Крупный текст" aria-label="Крупный текст">A+</button></div><button class="action-button ${saved?'saved':''}" data-favorite="${esc(item.id)}" aria-pressed="${saved}">${icon(saved?'check':'star')}<span>${saved?'В избранном':'В избранное'}</span></button></div></header>${video?`<div class="article-video"><a class="action-button" href="${esc(video)}" target="_blank" rel="noopener noreferrer">${icon('play')} Открыть видеоурок ${icon('arrow')}</a></div>`:''}<article class="article-body reader-${esc(readerSize)}" id="article-body"></article><div id="article-pagination"></div><div class="article-source">${icon('book')} TwistForge · Павел</div></div>`;
     if(item.lesson && lessonsUI){
       const {lesson}=item, family=lesson.family??'OLL',links=phases.get(item.phaseId).items;
       if(family in lessonFilters && lessonFilters[family]!==lessonGroup(lesson))lessonFilters[family]=-1;
@@ -738,6 +764,8 @@
       interactiveArticles.set(host,{show,stop});
       toolDisposer=stop;
       show();
+    }else if(isAboutItem(item)){
+      $('#article-body').innerHTML='<p>Автор TwistForge — Павел.</p><p>Здесь можно освоить сборку головоломок, разобрать алгоритм по ходам и собрать личную коллекцию для повторения. Избранное и результаты сохраняются на устройстве. Для переноса используйте файл прогресса.</p>';
     }else if(item.html)prepareArticle($('#article-body'),item.html);
     else $('#article-body').innerHTML=`<p>${video?'К этому разделу доступен видеоурок. Откройте его по ссылке выше.':'В этом разделе нет текстового описания.'}</p>`;
     const siblings=phases.get(item.phaseId)?.items || extraItems;
@@ -746,6 +774,7 @@
   }
   function toggleFavorite(id) {
     if(!savedLesson(id))return;const adding=!favorites.has(id);if(adding)favorites.add(id);else favorites.delete(id);
+    if(!adding)training?.forgetItem?.(read,write,id);
     write('rg2.favorites',[...favorites]);toast(adding?'Добавлено в избранное':'Удалено из избранного');
     if(route.type==='favorites'){render();return;}
     renderNavigation();document.querySelectorAll('[data-favorite]').forEach(button=>{
@@ -754,24 +783,6 @@
       else if(button.classList.contains('card-favorite')){button.title=adding?'Убрать из избранного':'В избранное';button.setAttribute('aria-label',`${button.title}: ${savedLesson(id).title}`);}
       else {button.classList.toggle('saved',adding);button.innerHTML=icon(adding?'check':'star')+`<span>${adding?'В избранном':'В избранное'}</span>`;}
     });
-  }
-  function highlighter(text,terms) {
-    let result=esc(text);const sorted=[...new Set(terms)].filter(Boolean).sort((a,b)=>b.length-a.length);
-    if(!sorted.length)return result;
-    const pattern=sorted.map(term=>term.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|');
-    try {return result.replace(new RegExp(pattern,'giu'),match=>`<mark>${match}</mark>`);}catch{return result;}
-  }
-  function renderSearch() {
-    const q=String(route.q || '').trim();setBreadcrumbs([{title:'Поиск'}]);const tokens=norm(q).split(/\s+/).filter(Boolean);
-    const results=tokens.length?searchIndex.map(entry=>{
-      const titleMatch=tokens.every(token=>entry.title.includes(token));const allMatch=tokens.every(token=>entry.title.includes(token)||entry.normalizedText.includes(token));
-      return {...entry,score:allMatch?(titleMatch?100:20)+(entry.title===norm(q)?100:0)+(entry.normalizedText.includes(tokens.join(' '))?60:0):0};
-    }).filter(entry=>entry.score>0).sort((a,b)=>b.score-a.score || a.item.title.localeCompare(b.item.title,'ru')):[];
-    $('#content').innerHTML=`<div class="page-heading"><div class="eyebrow">По всей библиотеке</div><h1 class="page-title">Поиск</h1><p>Названия разделов, алгоритмы и текст обучалок.</p></div>`+(q?`<div class="search-meta"><span>«${esc(q)}» · найдено ${results.length}</span>${results.length>120?'<span>Показаны первые 120</span>':''}</div>`:'')+(results.length?`<div class="search-results">${results.slice(0,120).map(entry=>{
-      let start=tokens.map(token=>entry.normalizedText.indexOf(token)).filter(index=>index>=0).sort((a,b)=>a-b)[0] || 0;start=Math.max(0,start-65);
-      const snippet=(start?'…':'')+entry.text.slice(start,start+240)+(entry.text.length>start+240?'…':'');
-      return `<article class="search-result"><button class="result-open" data-open-item="${esc(entry.item.id)}"><span class="result-icon">${entry.item.lesson?lessonsUI.diagram(entry.item.lesson.pattern):illustration(entry.item)}</span><span class="result-copy"><span class="result-path">${esc(entry.path || 'Дополнительные материалы')}</span><strong class="result-title">${highlighter(entry.item.title,tokens)}</strong>${snippet?`<p class="result-snippet">${highlighter(snippet,tokens)}</p>`:''}</span></button><button class="card-favorite" data-favorite="${esc(entry.item.id)}" aria-pressed="${favorites.has(entry.item.id)}" title="В избранное" aria-label="В избранное: ${esc(entry.item.title)}">${icon('star')}</button></article>`;
-    }).join('')}</div>`:emptyState(q?'Ничего не найдено':'Что будем искать?',q?'Попробуйте другое название, формулу или короткую фразу.':'Введите название головоломки, алгоритм или фразу в строке поиска.'));
   }
   function modelImageControls() {
     return `<section class="model-image-settings" aria-labelledby="model-image-heading"><div class="model-image-heading"><h3 id="model-image-heading">Изображение 3D-куба</h3><button type="button" class="action-button" id="model-image-reset">Как в развёртке</button></div><div class="model-image-layout"><div><div class="model-image-preview" id="model-image-preview"></div><p class="model-image-preview-note">Предпросмотр · перетащи куб для поворота</p></div><div class="model-image-grid">${Object.entries(MODEL_IMAGE_FIELDS).map(([key,field])=>`<div class="model-image-control" data-model-image-row="${key}" ${key==='glow'?'hidden':''}><div class="model-image-label"><label for="model-image-${key}">${field.label}</label><output id="model-image-${key}-value" for="model-image-${key}">${modelImageValue(key,modelImageSettings[key])}</output></div><input type="range" id="model-image-${key}" data-model-image-key="${key}" data-model-image="${key}" min="${field.min}" max="${field.max}" step="${field.step}" value="${modelImageSettings[key]}" aria-valuetext="${modelImageValue(key,modelImageSettings[key])}"></div>`).join('')}</div></div></section>`;
@@ -878,9 +889,17 @@
   }
   function render() {
     if(typeof toolDisposer==='function'){toolDisposer();toolDisposer=null;}
+    if(route.type==='item'&&items.has(route.id)&&!isAboutItem(items.get(route.id))){
+      const current=items.get(route.id);
+      const id=current.editor&&route.params?.own?route.params.own:
+        current.nxn&&route.size>=7?'nxn:'+route.size+':'+route.id:
+        current.dodeca&&route.size?'dd:'+route.size+':'+route.id:
+        current.pyramid&&route.size?'pyr:'+route.size+':'+route.id:route.id;
+      if(savedLesson(id))training?.rememberItem?.(read,write,id);
+    }
     renderNavigation();$('#global-search').value=route.type==='search'?route.q || '':'';
     document.title='TwistForge · Android';
-    ({phase:renderPhase,item:renderArticle,favorites:renderFavorites,search:renderSearch,settings:renderSettings,tools:renderTools,tool:renderTool,notation:renderNotation,extras:renderExtras}[route.type] || renderMissing)();
+    ({phase:renderPhase,item:renderArticle,favorites:renderLibrary,search:renderLibrary,settings:renderSettings,tools:renderTools,tool:renderTool,notation:renderNotation,extras:renderExtras}[route.type] || renderMissing)();
     if(route.type==='phase' && window.TwistForgeCourse && route.source!=='tools'){
       $('#content').insertAdjacentHTML('beforeend',window.TwistForgeCourse.navigation(route.id,esc,icon));
     }
@@ -935,9 +954,28 @@
   $('#sidebar-toggle').addEventListener('click',()=>$('#sidebar').classList.toggle('expanded'));
   $('#zoom-close').addEventListener('click',()=>$('#image-dialog').close());
   $('#image-dialog').addEventListener('click',event=>{if(event.target===$('#image-dialog'))$('#image-dialog').close();});
-  $('#global-search').addEventListener('input',event=>{
-    const value=event.target.value;clearTimeout(searchTimer);searchTimer=setTimeout(()=>{navigate({type:'search',q:value},{replace:route?.type==='search'});$('#global-search').focus();},160);
+  $('#global-search').addEventListener('click',()=>{
+    if(route.type!=='search'&&!$('#global-search').value){
+      libraryState.search=undefined;
+      navigate({type:'search',q:''});
+      $('#global-search').focus();
+    }
   });
+  $('#global-search').addEventListener('keydown',event=>{
+    if(event.key==='Enter'&&!event.isComposing){
+      event.preventDefault();
+      const q=event.target.value.trim();
+      navigate({type:'search',q},{replace:route?.type==='search'});
+      liveSearch?.commit();
+      $('#content .result-open')?.focus();
+    }
+  });
+  function updateSearch(event){
+    // Mobile keyboards send the current word before compositionend.
+    navigate({type:'search',q:event.target.value},{replace:route?.type==='search',typing:true});
+  }
+  $('#global-search').addEventListener('input',updateSearch);
+  $('#global-search').addEventListener('compositionend',updateSearch);
   document.addEventListener('keydown',event=>{
     const editable=/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName || '') || document.activeElement?.isContentEditable;
     if(event.key==='/' && !document.querySelector('.sk-movebox:not([hidden]) .sk-ring-keys') && !editable && !event.ctrlKey && !event.altKey){event.preventDefault();$('#global-search').focus();$('#global-search').select();return;}
@@ -945,7 +983,7 @@
     if(event.altKey && event.key==='ArrowRight'){event.preventDefault();if(historyIndex<historyMax)history.forward();return;}
     if(event.key==='Escape'){
       if(window.TwistForgeReview?.handleBack?.()){event.preventDefault();return;}
-      if($('#image-dialog').open)return;
+      if($('#image-dialog').open||$('.lib-dialog[open]'))return;
       if($('#sidebar').classList.contains('expanded')){$('#sidebar').classList.remove('expanded');return;}
       if(editable){document.activeElement.blur();return;}
       if(route?.type==='item'){const item=items.get(route.id);navigate(isAboutItem(item)?{type:'settings'}:item?.phaseId==='__EXTRAS__'?{type:'extras'}:{type:'phase',id:item?.phaseId || defaultRoute().id});}

@@ -199,8 +199,8 @@ test('blind entries match the 39 lessons and stay out of HTML algorithm extracti
   }
 });
 
-test('catalog-wide preparation preserves remaining article texts, images and prior copyable sequences', async t => {
-  assert.equal(records.length, 1, 'Unexpected article corpus: review source migration before changing this count');
+test('all static articles have interactive replacements with validated setups', async t => {
+  assert.equal(records.length, 0, 'All legacy HTML, including the former About page, must stay retired');
   const oldCandidate = text => {
     const value = text.trim();
     return value.length >= 7 && value.length <= 500 &&

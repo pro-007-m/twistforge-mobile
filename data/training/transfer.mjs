@@ -1,5 +1,6 @@
+import {collectionFile,mergePlan,mergeWrite} from '../library/portable.mjs';
 // Only practice data moves between profiles. Device, updater and developer settings stay local.
-const allowed=/^(?:rg2\.(?:favorites$|desktop\.(?:timer|alphabet)\.|(?:oll|pll|cross|f2l|coll|roux|blind|pocket|dodeca)\.)|twistforge\.(?:training|oll|py|pyramid|four|five|nxn)\.)/;
+const allowed=/^(?:twistforge\.patterns\.v1$|rg2\.(?:favorites$|desktop\.(?:timer|alphabet)\.|(?:oll|pll|cross|f2l|coll|roux|blind|pocket|dodeca)\.)|twistforge\.(?:training|oll|py|pyramid|four|five|nxn)\.)/;
 const maxBytes=8*1024*1024;
 function keys(storage){
   return Array.from({length:storage.length},(_,i)=>storage.key(i)).filter(k=>allowed.test(k));
@@ -21,7 +22,7 @@ export function pack(storage=localStorage,validator=globalThis.RG2Storage){
   return result;
 }
 export function apply(storage,list){
-  const previous=keys(storage).map(k=>[k,storage.getItem(k)]);
+  const previous=keys(storage).filter(k=>k!=='twistforge.patterns.v1'||list.some(([key])=>key===k)).map(k=>[k,storage.getItem(k)]);
   try{
     for(const [k] of previous)storage.removeItem(k);
     for(const [k,v] of list)storage.setItem(k,v);
@@ -34,10 +35,15 @@ export function apply(storage,list){
 function reason(e){return e instanceof SyntaxError?'Ошибка в JSON. Проверьте файл прогресса.':e.message;}
 export function receiveTraining(text){
   try{
+    if(typeof text==='string'&&text.length<=maxBytes&&JSON.parse(text.replace(/^\uFEFF/,''))?.format==='twistforge-library'){
+      const plan=mergePlan(text);
+      if(!confirm('Объединить библиотеки? В файле сохранено карточек — '+plan.count+', коллекций — '+plan.groups+'. Текущие тренировки сохранятся.'))return false;
+      mergeWrite(localStorage,plan);location.reload();return true;
+    }
     const list=unpack(text);
     const sessions=JSON.parse(list.find(([k])=>k==='rg2.desktop.timer.v1')?.[1]||'{}').sessions||[];
     const n=sessions.reduce((sum,s)=>sum+s.results.length,0);
-    if(!confirm('Сборок в файле — '+n+'. Данные тренировок, замеры, словари и избранное на этом устройстве будут заменены. Сначала сохраните текущий прогресс, если хотите оставить его копию. Загрузить файл?'))return false;
+    if(!confirm('Сборок в файле — '+n+'. Данные тренировок, замеры, словари, коллекции, узоры и избранное на этом устройстве будут заменены. Сначала сохраните текущий прогресс, если хотите оставить его копию. Загрузить файл?'))return false;
     apply(localStorage,list);location.reload();return true;
   }catch(e){globalThis.RG2App?.toast(reason(e));return false;}
 }
@@ -47,11 +53,11 @@ function send(type,values={}){
   if(globalThis.chrome?.webview?.postMessage){globalThis.chrome.webview.postMessage(data);return true;}
   return false;
 }
-export function download({toast}){
+export function download({toast,libraryOnly=false}){
   try{
-    const text=pack();if(send('export-training',{text}))return;
+    const text=libraryOnly?collectionFile():pack();if(send('export-training',{text,libraryOnly}))return;
     const url=URL.createObjectURL(new Blob([text],{type:'application/json'})),a=document.createElement('a');
-    a.href=url;a.download='TwistForge-progress.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
+    a.href=url;a.download=libraryOnly?'TwistForge-library.json':'TwistForge-progress.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
   }catch(e){toast(reason(e));}
 }
 export function upload({toast}){
